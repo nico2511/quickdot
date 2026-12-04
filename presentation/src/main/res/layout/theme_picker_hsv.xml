@@ -106,6 +106,7 @@
         android:layout_width="56dp"
         android:layout_height="56dp"
         android:background="?attr/selectableItemBackground"
+        android:contentDescription="@string/theme_hex_clear_cd"
         android:padding="16dp"
         android:src="@drawable/qd_clear"
         app:tint="?android:attr/textColorSecondary"

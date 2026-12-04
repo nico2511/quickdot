@@ -60,6 +60,7 @@
         android:layout_alignBottom="@id/toolbar"
         android:layout_alignParentEnd="true"
         android:background="@drawable/ripple"
+        android:contentDescription="@string/widget_compose_cd"
         android:padding="12dp"
         android:src="@drawable/qd_add"
         tools:tint="@color/tools_theme" />

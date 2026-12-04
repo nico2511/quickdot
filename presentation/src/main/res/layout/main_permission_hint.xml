@@ -53,7 +53,7 @@
         android:layout_marginTop="4dp"
         style="@style/TextStamp"
         android:textColor="?android:attr/textColorPrimary"
-        app:layout_constraintEnd_toStartOf="@id/snackbarButton"
+        app:layout_constraintEnd_toStartOf="@id/snackbarDismiss"
         app:layout_constraintStart_toEndOf="@id/sprocket"
         app:layout_constraintTop_toBottomOf="@id/rule"
         app:textSize="primary"
@@ -66,12 +66,33 @@
         android:layout_marginStart="16dp"
         android:paddingBottom="12dp"
         android:textColor="?android:attr/textColorSecondary"
-        app:layout_constraintEnd_toStartOf="@id/snackbarButton"
+        app:layout_constraintEnd_toStartOf="@id/snackbarDismiss"
         app:layout_constraintStart_toEndOf="@id/sprocket"
         app:layout_constraintTop_toBottomOf="@id/snackbarTitle"
         app:textFont="body"
         app:textSize="secondary"
         tools:text="Make Quickdot your default SMS app" />
+
+    <dev.octoshrimpy.quik.common.widget.QkTextView
+        android:id="@+id/snackbarDismiss"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/square_outline"
+        android:letterSpacing="0.08"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp"
+        style="@style/TextStamp"
+        android:text="@string/main_permission_dismiss"
+        android:textColor="?android:attr/textColorSecondary"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/snackbarButton"
+        app:layout_constraintTop_toTopOf="parent"
+        app:textSize="secondary"
+        tools:visibility="visible" />
 
     <dev.octoshrimpy.quik.common.widget.QkTextView
         android:id="@+id/snackbarButton"

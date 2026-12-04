@@ -60,15 +60,16 @@
     <string name="inbox_empty_text">Vos conversations apparaîtront ici</string>
     <string name="inbox_search_empty_text">Aucun résultat</string>
     <string name="archived_empty_text">Vos conversations archivées apparaîtront ici</string>
-    <string name="main_fab_cd">Débuter une nouvelle conversation</string>
-    <string name="main_default_sms_title">Réapprenez à aimer les textos</string>
-    <string name="main_default_sms_message">Faire de Quickdot votre appli SMS par défaut</string>
+    <string name="main_fab_cd">Commencer une nouvelle conversation</string>
+    <string name="main_default_sms_title">Appli SMS par défaut</string>
+    <string name="main_default_sms_message">Définissez Quickdot comme appli SMS par défaut</string>
     <string name="main_default_sms_change">Changer</string>
     <string name="main_permission_required">Autorisation requise</string>
     <string name="main_permission_sms">Quickdot a besoin de l’autorisation d’envoyer et de consulter les messages SMS</string>
     <string name="main_permission_contacts">Quickdot a besoin de l’autorisation d’accéder aux contacts</string>
     <string name="main_permission_notifications">Quickdot a besoin de l’autorisation d’afficher des notifications</string>
     <string name="main_permission_allow">Autoriser</string>
+    <string name="main_permission_dismiss">Fermer</string>
     <string name="scheduled_menu_send_now">Envoyer maintenant</string>
     <string name="scheduled_menu_edit_message">Modifier le message</string>
     <string name="drawer_inbox">Boîte de réception</string>
@@ -164,7 +165,7 @@
     <string name="compose_record_audio_msg_cd">Enregistrer un message audio</string>
     <string name="compose_record_audio_msg_abort_cd">Annuler le message audio</string>
     <string name="compose_record_audio_msg_attach_cd">Joindre un message audio</string>
-    <string name="compose_record_audio_msg_play_pause_cd">Jouer ou mettre en pause le message audio</string>
+    <string name="compose_record_audio_msg_play_pause_cd">Lire ou mettre en pause le message audio</string>
     <string name="compose_message_cancel">Annuler</string>
     <string name="compose_message_send_now">Envoyer maintenant</string>
     <string name="compose_message_sim">Numéro SIM</string>
@@ -253,7 +254,7 @@
     <string name="settings_notification_previews_summary">Afficher le nom et le message</string>
     <string name="settings_notification_wake_title">Réveiller l’écran</string>
     <string name="settings_notification_silent_title">Notifier seulement pour les contacts</string>
-    <string name="settings_notification_silent_summary">Rendre muet les notifications pour les messages sans entrée dans les contacts</string>
+    <string name="settings_notification_silent_summary">Couper les notifications des messages dont l’expéditeur n’est pas dans les contacts</string>
     <string name="settings_vibration_title">Vibration</string>
     <string name="settings_ringtone_title">Son</string>
     <string name="settings_ringtone_none">Aucun</string>
@@ -355,6 +356,9 @@
     <string name="about_contact_title">Contact</string>
     <string name="about_license_title">Licence</string>
     <string name="about_open_source_licenses_title">Licences open source</string>
+    <string name="about_credits">Quickdot est un fork de Quik, qui poursuit QKSMS. Quik et QKSMS sont des logiciels libres sous licence GNU GPL v3.</string>
+    <string name="about_fonts_credits">Polices : Geist (Vercel, OFL 1.1), Doto (Oliver Lalan, OFL 1.1), Space Mono (Colophon Foundry, OFL 1.1).</string>
+    <string name="about_open_source_licenses_summary">Licences des polices incluses (OFL 1.1)</string>
     <string name="about_copyright_title">Droits d’auteur</string>
     <string name="widget_loading">Chargement…</string>
     <string name="widget_more">Afficher plus de conversations</string>
@@ -365,7 +369,7 @@
     <string name="qkreply_menu_collapse">Afficher moins</string>
     <string name="qkreply_menu_view">Ouvrir la conversation</string>
     <string name="theme_material">Material</string>
-    <string name="theme_plus" translatable="false">Custom Color</string>
+    <string name="theme_plus">Couleur personnalisée</string>
     <string name="theme_hex">HEX</string>
     <string name="theme_apply">Appliquer</string>
     <string name="accent_signal">Signal</string>
@@ -456,14 +460,21 @@
     <string name="about_contact" translatable="false">https://github.com/nico2511/quickdot/issues</string>
     <string name="about_license" translatable="false">https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_copyright" translatable="false">© 2014–2026</string>
-    <string name="changelog_title" translatable="false">New in Quickdot</string>
-    <string name="changelog_version" translatable="false">Version %s</string>
-    <string name="changelog_added" translatable="false">Added</string>
-    <string name="changelog_improved" translatable="false">Improved</string>
-    <string name="changelog_fixed" translatable="false">Fixed</string>
-    <string name="changelog_removed" translatable="false">Removed</string>
-    <string name="changelog_more" translatable="false">More</string>
-    <string name="changelog_dismiss" translatable="false">Dismiss</string>
+    <string name="changelog_title">Nouveautés de Quickdot</string>
+    <string name="changelog_added">Ajouts</string>
+    <string name="changelog_improved">Améliorations</string>
+    <string name="changelog_fixed">Corrections</string>
+    <string name="changelog_removed">Suppressions</string>
+    <string name="changelog_more">Plus</string>
+    <string name="changelog_dismiss">Fermer</string>
+    <string name="attachment_detach_cd">Retirer la pièce jointe</string>
+    <string name="conversation_recipient_add_cd">Ajouter le contact</string>
+    <string name="conversation_recipient_theme_cd">Choisir la couleur d’accent</string>
+    <string name="message_content_filter_remove_cd">Retirer le filtre</string>
+    <string name="backup_progress_cancel_cd">Annuler la restauration</string>
+    <string name="contact_chip_delete_cd">Retirer le contact</string>
+    <string name="theme_hex_clear_cd">Effacer la couleur</string>
+    <string name="widget_compose_cd">Commencer une nouvelle conversation</string>
     <string-array name="notification_actions">
         <item>Aucune</item>
         <item>Archiver</item>
@@ -566,13 +577,13 @@
         <item>C’est d’accord</item>
     </string-array>
     <string name="speak_no_messages">Aucun message</string>
-    <string name="speak_unseen_messages">Exprimer les messages non vus</string>
+    <string name="speak_unseen_messages">Lire les messages non lus</string>
     <string name="messageLinkHandling_dialog_title">Alerte de lien extérieur</string>
     <string name="messageLinkHandling_dialog_body">Certains liens pourraient être non sécurisés ou vous rediriger frauduleusement. Vérifiez le lien ci-dessous avant de continuer :\n\n%1$s\n\nVoulez-vous continuer ?</string>
     <string name="messageLinkHandling_dialog_positive">Oui, ouvrir le lien</string>
     <string name="messageLinkHandling_dialog_negative">Non</string>
     <string name="error_stt_toast">Désolé, il y a eu une erreur au chargement du fournisseur de saisie vocale.</string>
-    <string name="stt_toast_extra_prompt">Exprimez votre message</string>
+    <string name="stt_toast_extra_prompt">Dictez votre message</string>
     <string name="messages_text_share_file_error">Oups ! Quelque chose s’est mal déroulé pendant le partage</string>
     <string name="main_sender_draft">Brouillon : %s</string>
     <string name="compose_scheduled_view">Messages programmés pour cette conversation</string>
@@ -609,5 +620,5 @@
     <string name="deduplicating_messages_no_messages">Aucun message dupliqué trouvé.</string>
     <string name="deduplicating_messages_failed">La déduplication des messages a échoué, veuillez réessayer</string>
     <string name="auto_deduplicate_messages_summary">La déduplication sera réalisée pendant la synchronisation. Notez que cela supprimera automatiquement des messages, et bien que les chances de détection d\'un duplicata erroné sont faibles, une erreur n\'est pas impossible.\nFaites preuve de prudence.</string>
-    <string name="notification_foreground_worker_channel_name">Message recevant une notification de travail</string>
+    <string name="notification_foreground_worker_channel_name">Notification de réception des messages</string>
 </resources>

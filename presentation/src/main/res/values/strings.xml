@@ -513,16 +513,16 @@
     <string name="qkreply_menu_view">Open conversation</string>
 
     <string name="theme_material">Material</string>
-    <string name="theme_plus" translatable="false">Custom Color</string>
+    <string name="theme_plus">Custom Color</string>
     <string name="theme_hex">HEX</string>
     <string name="theme_apply">Apply</string>
 
     <string name="about_developer">Quickdot</string>
     <string name="about_credits_names" translatable="false">Quik · QKSMS</string>
-    <string name="about_credits" translatable="false">Quickdot is a fork of Quik, which continues QKSMS. Quik and QKSMS are free software under the GNU General Public License v3.</string>
-    <string name="about_fonts_credits" translatable="false">Typefaces: Geist (Vercel, OFL 1.1), Doto (Oliver Lalan, OFL 1.1), Space Mono (Colophon Foundry, OFL 1.1).</string>
+    <string name="about_credits">Quickdot is a fork of Quik, which continues QKSMS. Quik and QKSMS are free software under the GNU General Public License v3.</string>
+    <string name="about_fonts_credits">Typefaces: Geist (Vercel, OFL 1.1), Doto (Oliver Lalan, OFL 1.1), Space Mono (Colophon Foundry, OFL 1.1).</string>
     <string name="about_open_source_licenses_title">Open-source licenses</string>
-    <string name="about_open_source_licenses_summary" translatable="false">Bundled font licenses (OFL 1.1)</string>
+    <string name="about_open_source_licenses_summary">Bundled font licenses (OFL 1.1)</string>
     <string name="about_source" translatable="false">https://github.com/nico2511/quickdot</string>
     <string name="about_upstream" translatable="false">https://github.com/quik-sms/quik</string>
     <string name="about_changelog" translatable="false">https://github.com/nico2511/quickdot/commits/master</string>
@@ -530,14 +530,23 @@
     <string name="about_license" translatable="false">https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_copyright" translatable="false">© 2014–2026</string>
 
-    <string name="changelog_title" translatable="false">New in Quickdot</string>
+    <string name="changelog_title">New in Quickdot</string>
     <string name="changelog_version" translatable="false">Version %s</string>
-    <string name="changelog_added" translatable="false">Added</string>
-    <string name="changelog_improved" translatable="false">Improved</string>
-    <string name="changelog_fixed" translatable="false">Fixed</string>
-    <string name="changelog_removed" translatable="false">Removed</string>
-    <string name="changelog_more" translatable="false">More</string>
-    <string name="changelog_dismiss" translatable="false">Dismiss</string>
+    <string name="changelog_added">Added</string>
+    <string name="changelog_improved">Improved</string>
+    <string name="changelog_fixed">Fixed</string>
+    <string name="changelog_removed">Removed</string>
+    <string name="changelog_more">More</string>
+    <string name="changelog_dismiss">Dismiss</string>
+
+    <string name="attachment_detach_cd">Remove attachment</string>
+    <string name="conversation_recipient_add_cd">Add contact</string>
+    <string name="conversation_recipient_theme_cd">Choose accent color</string>
+    <string name="message_content_filter_remove_cd">Remove filter</string>
+    <string name="backup_progress_cancel_cd">Cancel restore</string>
+    <string name="contact_chip_delete_cd">Remove contact</string>
+    <string name="theme_hex_clear_cd">Clear color</string>
+    <string name="widget_compose_cd">Start new conversation</string>
 
     <string-array name="notification_actions">
         <item>None</item>

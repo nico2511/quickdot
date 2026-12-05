@@ -28,8 +28,6 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="-36dp"
-        android:layout_marginEnd="-12dp"
         android:orientation="vertical">
 
 
@@ -81,6 +79,13 @@
                 tools:text="1" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="36dp"
+            android:layout_marginEnd="12dp"
+            android:orientation="vertical">
 
         <dev.octoshrimpy.quik.common.widget.QkContextMenuRecyclerViewLongMmsPart
             android:id="@+id/parts"
@@ -335,6 +340,8 @@
                 android:visibility="gone"
                 tools:tint="@color/tools_theme"
                 tools:visibility="visible" />
+
+        </LinearLayout>
 
         </LinearLayout>
 

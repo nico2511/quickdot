@@ -178,6 +178,7 @@ class MessagesAdapter @Inject constructor(
         }
 
         body.hyphenationFrequency = Layout.HYPHENATION_FREQUENCY_NONE
+        body.maxWidth = BubbleUtils.bodyMaxWidthPx(parent.context)
 
         // register recycler view with compose activity for context menus
         partContextMenuRegistrar.onNext(parts)
@@ -465,17 +466,19 @@ class MessagesAdapter @Inject constructor(
             setVisible(if (quoted != null) spanString.isNotBlank() else message.isSms() || spanString.isNotBlank())
             minHeight = if (quoted != null) 0 else 36.dpToPx(context)
             if (!emojiOnly) {
-                setTextColor(when {
-                    isOutgoing && customOutgoingInk != null ->
-                        customOutgoingInk
-                    isOutgoing ->
-                        context.getColorCompat(R.color.bubbleOutgoingText)
-                    // Body text stays the theme primary so it clears AA on the page.
+                val ink = when {
+                    isOutgoing && customOutgoingInk != null -> customOutgoingInk
+                    isOutgoing -> context.getColorCompat(R.color.bubbleOutgoingText)
                     else -> context.resolveThemeColor(android.R.attr.textColorPrimary)
-                })
-                if (night) {
-                    setLinkTextColor(accentText)
                 }
+                setTextColor(ink)
+                setLinkTextColor(
+                    when {
+                        isOutgoing -> ink
+                        night -> accentText
+                        else -> ink
+                    }
+                )
             }
         }
 

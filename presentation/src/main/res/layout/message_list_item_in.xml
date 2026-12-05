@@ -111,7 +111,7 @@
 
                 <View
                     android:id="@+id/identity"
-                    android:layout_width="4dp"
+                    android:layout_width="3dp"
                     android:layout_height="wrap_content"
                     android:layout_alignTop="@id/parts"
                     android:layout_alignBottom="@id/bubble"

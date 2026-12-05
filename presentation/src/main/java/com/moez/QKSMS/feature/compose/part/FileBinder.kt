@@ -24,13 +24,12 @@ import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.Navigator
 import dev.octoshrimpy.quik.common.base.QkViewHolder
 import dev.octoshrimpy.quik.common.util.Colors
-import dev.octoshrimpy.quik.common.util.extensions.applySpeakerStroke
-import dev.octoshrimpy.quik.common.util.extensions.getColorCompat
 import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
-import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 import dev.octoshrimpy.quik.common.util.extensions.setTint
 import dev.octoshrimpy.quik.databinding.MmsFileListItemBinding
 import dev.octoshrimpy.quik.extensions.mapNotNull
+import dev.octoshrimpy.quik.feature.compose.BubblePartStyle.applyPartBubbleBackground
+import dev.octoshrimpy.quik.feature.compose.BubblePartStyle.forMessage
 import dev.octoshrimpy.quik.feature.compose.BubbleUtils
 import dev.octoshrimpy.quik.model.Message
 import dev.octoshrimpy.quik.model.MmsPart
@@ -40,7 +39,10 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import javax.inject.Inject
 
-class FileBinder @Inject constructor(colors: Colors, private val context: Context) : PartBinder() {
+class FileBinder @Inject constructor(
+    private val colors: Colors,
+    private val context: Context,
+) : PartBinder() {
 
     @Inject lateinit var navigator: Navigator
 
@@ -85,13 +87,13 @@ class FileBinder @Inject constructor(colors: Colors, private val context: Contex
         }
 
         val ctx = holder.itemView.context
+        val bubble = forMessage(colors, ctx, message)
+        binding.fileBackground.applyPartBubbleBackground(ctx, message, bubble)
         if (message.isMe()) {
-            binding.fileBackground.setBackgroundTint(theme.theme)
-            binding.icon.setTint(theme.textPrimary)
-            binding.filename.setTextColor(theme.textPrimary)
-            binding.size.setTextColor(theme.textPrimary)
+            binding.icon.setTint(bubble.outgoingInk)
+            binding.filename.setTextColor(bubble.outgoingInk)
+            binding.size.setTextColor(bubble.outgoingInk)
         } else {
-            binding.fileBackground.applySpeakerStroke(theme.theme)
             binding.icon.setTint(ctx.resolveThemeColor(android.R.attr.textColorSecondary))
             binding.filename.setTextColor(ctx.resolveThemeColor(android.R.attr.textColorPrimary))
             binding.size.setTextColor(ctx.resolveThemeColor(android.R.attr.textColorTertiary))

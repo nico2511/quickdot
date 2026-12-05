@@ -23,15 +23,14 @@ import androidx.core.view.isVisible
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.base.QkViewHolder
 import dev.octoshrimpy.quik.common.util.Colors
-import dev.octoshrimpy.quik.common.util.extensions.applySpeakerStroke
-import dev.octoshrimpy.quik.common.util.extensions.getColorCompat
 import dev.octoshrimpy.quik.common.util.extensions.getDisplayName
 import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
-import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 import dev.octoshrimpy.quik.common.util.extensions.setTint
 import dev.octoshrimpy.quik.databinding.MmsVcardListItemBinding
 import dev.octoshrimpy.quik.extensions.isVCard
 import dev.octoshrimpy.quik.extensions.mapNotNull
+import dev.octoshrimpy.quik.feature.compose.BubblePartStyle.applyPartBubbleBackground
+import dev.octoshrimpy.quik.feature.compose.BubblePartStyle.forMessage
 import dev.octoshrimpy.quik.feature.compose.BubbleUtils
 import dev.octoshrimpy.quik.model.Message
 import dev.octoshrimpy.quik.model.MmsPart
@@ -42,7 +41,10 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import javax.inject.Inject
 
-class VCardBinder @Inject constructor(colors: Colors, private val context: Context) : PartBinder() {
+class VCardBinder @Inject constructor(
+    private val colors: Colors,
+    private val context: Context,
+) : PartBinder() {
 
     override val partLayout = R.layout.mms_vcard_list_item
     override var theme = colors.theme()
@@ -76,13 +78,13 @@ class VCardBinder @Inject constructor(colors: Colors, private val context: Conte
         }
 
         val ctx = holder.itemView.context
+        val bubble = forMessage(colors, ctx, message)
+        binding.vCardBackground.applyPartBubbleBackground(ctx, message, bubble)
         if (message.isMe()) {
-            binding.vCardBackground.setBackgroundTint(theme.theme)
-            binding.vCardAvatar.setTint(theme.textPrimary)
-            binding.name.setTextColor(theme.textPrimary)
-            binding.label.setTextColor(theme.textPrimary)
+            binding.vCardAvatar.setTint(bubble.outgoingInk)
+            binding.name.setTextColor(bubble.outgoingInk)
+            binding.label.setTextColor(bubble.outgoingInk)
         } else {
-            binding.vCardBackground.applySpeakerStroke(theme.theme)
             binding.vCardAvatar.setTint(ctx.resolveThemeColor(android.R.attr.textColorSecondary))
             binding.name.setTextColor(ctx.resolveThemeColor(android.R.attr.textColorPrimary))
             binding.label.setTextColor(ctx.resolveThemeColor(android.R.attr.textColorTertiary))

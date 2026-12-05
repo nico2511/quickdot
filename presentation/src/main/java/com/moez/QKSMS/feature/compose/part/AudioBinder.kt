@@ -39,11 +39,11 @@ import dev.octoshrimpy.quik.common.widget.BubbleImageView
 import dev.octoshrimpy.quik.databinding.MmsAudioPreviewListItemBinding
 import dev.octoshrimpy.quik.extensions.isAudio
 import dev.octoshrimpy.quik.extensions.resourceExists
+import dev.octoshrimpy.quik.feature.compose.BubblePartStyle
 import dev.octoshrimpy.quik.feature.compose.MessagesAdapter
 import dev.octoshrimpy.quik.model.Message
 import dev.octoshrimpy.quik.model.MmsPart
 import dev.octoshrimpy.quik.util.GlideApp
-import dev.octoshrimpy.quik.util.textColorOnAccent
 import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
@@ -200,22 +200,30 @@ class AudioBinder @Inject constructor(
 
         // tint colours
         val ctx = holder.itemView.context
-        val threadAccent = colors.accentForThread(message.threadId)
-        val secondaryColor = if (message.isMe())
-            threadAccent
-        else
+        val bubble = BubblePartStyle.forMessage(colors, ctx, message)
+        val secondaryColor = if (message.isMe()) {
+            bubble.customOutgoingFill ?: ctx.getColorCompat(R.color.bubbleOutgoing)
+        } else {
             ctx.resolveThemeColor(R.attr.bubbleColor)
-        val primaryColor = if (message.isMe())
-            textColorOnAccent(threadAccent)
-        else
+        }
+        val primaryColor = if (message.isMe()) {
+            bubble.outgoingInk
+        } else {
             ctx.resolveThemeColor(android.R.attr.textColorPrimary)
+        }
+        val seekTint = when {
+            message.isMe() && bubble.bubbleCustom -> bubble.accent
+            message.isMe() -> bubble.outgoingInk
+            bubble.bubbleCustom -> bubble.accent
+            else -> ctx.resolveThemeColor(android.R.attr.textColorSecondary)
+        }
 
         // sound wave
         binding.soundWave.setTint(primaryColor)
 
         // seek bar
         binding.seekBar.apply {
-            setTint(colors.accentForThread(message.threadId))
+            setTint(seekTint)
             thumbTintList = ColorStateList.valueOf(primaryColor)
 
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {

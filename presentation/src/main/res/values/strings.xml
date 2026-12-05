@@ -45,6 +45,26 @@
     <string name="contacts_permission_title">Contacts are off</string>
     <string name="contacts_clear">Clear search</string>
 
+    <string name="camera_pill_rest_cd">Camera area indicator</string>
+    <string name="camera_pill_incoming_cd">New message from %1$s</string>
+    <string name="camera_pill_otp_cd">Verification code %1$s</string>
+    <string name="camera_pill_copy_cd">Copy code</string>
+    <string name="camera_pill_copied_cd">Copied</string>
+    <string name="camera_pill_sent_cd">Message sent</string>
+    <string name="camera_pill_send_failed_cd">Send failed</string>
+    <string name="camera_pill_sending_cd">Sending message</string>
+    <string name="camera_pill_sending_label">Sending…</string>
+    <string name="camera_pill_sent_label">Sent</string>
+    <string name="camera_pill_send_failed_label">Send failed</string>
+    <string name="camera_pill_send_failed_compact_label">Failed</string>
+    <string name="camera_pill_otp_label">Code</string>
+    <string name="camera_pill_otp_tap_to_copy">Tap to copy</string>
+    <string name="camera_pill_code_copied_label">Code copied</string>
+    <string name="camera_pill_reply">Reply</string>
+    <string name="camera_pill_reply_cd">Reply to conversation</string>
+    <string name="camera_pill_scrim_cd">Close preview</string>
+    <string name="camera_cutout_diag_copied">Camera info copied</string>
+
     <string name="setup_skip">Skip</string>
     <string name="setup_next">Continue</string>
 
@@ -421,6 +441,8 @@
     <string name="settings_long_as_mms_summary">If your longer text messages are failing to send, or sending in the wrong order, you can send them as MMS messages instead. Additional charges may apply</string>
     <string name="settings_mms_size_title">Auto-compress MMS image attachments</string>
     <string name="settings_mms_weblink_title">Link handling in messages</string>
+    <string name="settings_camera_pill_title">Camera island</string>
+    <string name="settings_camera_pill_summary">Animated notifications around the front camera cutout while you use the app.</string>
     <string name="settings_disable_screenshots_title">Disable Screenshots</string>
     <string name="settings_diable_screenshots_summary">Prevent your OS and other apps from taking screenshots of the app.</string>
     <string name="settings_sync_title">Sync messages</string>

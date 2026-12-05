@@ -23,6 +23,7 @@ import androidx.work.ForegroundInfo
 import androidx.work.Worker
 import androidx.work.WorkerParameters
 import dev.octoshrimpy.quik.blocking.BlockingClient
+import dev.octoshrimpy.quik.camerapill.CameraPillBridge
 import dev.octoshrimpy.quik.interactor.UpdateBadge
 import dev.octoshrimpy.quik.manager.NotificationManager
 import dev.octoshrimpy.quik.manager.ShortcutManager
@@ -49,6 +50,7 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
     @Inject lateinit var shortcutManager: ShortcutManager
     @Inject lateinit var filterRepo: MessageContentFilterRepository
     @Inject lateinit var contactsRepo: ContactRepository
+    @Inject lateinit var cameraPillBridge: CameraPillBridge
 
     override fun doWork(): Result {
         Timber.v("started")
@@ -125,6 +127,14 @@ class ReceiveSmsWorker(appContext: Context, workerParams: WorkerParameters)
         // update the badge and widget
         Timber.v("update badge and widget")
         updateBadge.execute(Unit)
+
+        if (prefs.cameraPillEnabled.get() && !message.isMe()) {
+            cameraPillBridge.notifyIncomingMessage(
+                conversation.id,
+                conversation.getTitle(),
+                message.getText(),
+            )
+        }
 
         Timber.v("finished")
 

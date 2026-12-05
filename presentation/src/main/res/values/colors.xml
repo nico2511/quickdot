@@ -37,6 +37,12 @@
     <!-- Own signal red. Not a third-party brand colour. -->
     <color name="accent">#E10600</color>
 
+    <color name="qd_camera_pill_ink">#111111</color>
+    <color name="qd_camera_pill_paper">#FFFFFF</color>
+    <color name="qd_camera_pill_error">#E10600</color>
+    <color name="qd_camera_pill_ring">#38111111</color>
+    <color name="qd_camera_pill_success">#FFFFFF</color>
+
     <color name="textPrimary">#111111</color>
     <color name="textPrimaryDisabled">#4C111111</color>
     <color name="textSecondary">#5C5C5C</color>

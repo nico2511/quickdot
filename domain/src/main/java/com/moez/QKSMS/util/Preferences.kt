@@ -25,6 +25,7 @@ import android.os.Build
 import android.provider.Settings
 import com.f2prateek.rx.preferences2.Preference
 import com.f2prateek.rx.preferences2.RxSharedPreferences
+import dev.octoshrimpy.quik.camerapill.CameraPillNothing3aDevice
 import dev.octoshrimpy.quik.common.util.extensions.versionCode
 import io.reactivex.Observable
 import javax.inject.Inject
@@ -149,6 +150,10 @@ class Preferences @Inject constructor(
     val longAsMms = rxPrefs.getBoolean("longAsMms", false)
     val mmsSize = rxPrefs.getInteger("mmsSize", 300)
     val messageLinkHandling = rxPrefs.getInteger("messageLinkHandling", MESSAGE_LINK_HANDLING_ASK)
+    val cameraPillEnabled = rxPrefs.getBoolean(
+        "cameraPillEnabled",
+        CameraPillNothing3aDevice.isNothingPhone3a(),
+    )
     val disableScreenshots = rxPrefs.getBoolean("disableScreenshots", false)
     val logging = rxPrefs.getBoolean("logging", false)
     val unreadAtTop = rxPrefs.getBoolean("unreadAtTop", false)

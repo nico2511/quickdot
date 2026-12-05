@@ -27,6 +27,10 @@
     <color name="conversationSnippet">#C0C0C0</color>
     <color name="bubbleColor80">#CC2A2A2A</color>
 
+    <color name="qd_camera_pill_ink">#FFFFFF</color>
+    <color name="qd_camera_pill_paper">#111111</color>
+    <color name="qd_camera_pill_error">#FF5C5C</color>
+
     <!-- Monochrome speaker inks. #111111 initials stay at 10:1 or better. -->
     <color name="speakerInk0">#F4F4F4</color>
     <color name="speakerInk1">#E6E6E6</color>

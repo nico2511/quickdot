@@ -44,6 +44,7 @@ import com.klinker.android.send_message.MmsSentReceiver
 import com.klinker.android.send_message.SmsManagerFactory
 import com.klinker.android.send_message.Utils
 import dev.octoshrimpy.quik.blocking.BlockingClient
+import dev.octoshrimpy.quik.camerapill.CameraPillBridge
 import dev.octoshrimpy.quik.interactor.UpdateBadge
 import dev.octoshrimpy.quik.manager.ActiveConversationManager
 import dev.octoshrimpy.quik.manager.NotificationManager
@@ -88,6 +89,7 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
     @Inject lateinit var shortcutManager: ShortcutManager
     @Inject lateinit var filterRepo: MessageContentFilterRepository
     @Inject lateinit var contactsRepo: ContactRepository
+    @Inject lateinit var cameraPillBridge: CameraPillBridge
 
     override fun doWork(): Result {
         Timber.v("started")
@@ -228,6 +230,14 @@ class ReceiveMmsWorker(appContext: Context, workerParams: WorkerParameters)
                         // update the badge and widget
                         Timber.v("update badge and widget")
                         updateBadge.execute(Unit)
+
+                        if (prefs.cameraPillEnabled.get() && !message.isMe()) {
+                            cameraPillBridge.notifyIncomingMessage(
+                                conversation.id,
+                                conversation.getTitle(),
+                                message.getText(),
+                            )
+                        }
                     }
 
                     // send ack to mmsc

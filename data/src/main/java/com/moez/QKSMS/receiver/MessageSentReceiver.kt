@@ -24,6 +24,8 @@ import android.content.Context
 import android.content.Intent
 import com.klinker.android.send_message.MmsSentReceiver.EXTRA_FILE_PATH
 import dagger.android.AndroidInjection
+import dev.octoshrimpy.quik.camerapill.CameraPillBridge
+import dev.octoshrimpy.quik.util.Preferences
 import dev.octoshrimpy.quik.interactor.MarkFailed
 import dev.octoshrimpy.quik.interactor.MarkSent
 import dev.octoshrimpy.quik.repository.MessageRepository
@@ -40,6 +42,8 @@ class MessageSentReceiver : BroadcastReceiver() {
     @Inject lateinit var markSent: MarkSent
     @Inject lateinit var markFailed: MarkFailed
     @Inject lateinit var messageRepo: MessageRepository
+    @Inject lateinit var cameraPillBridge: CameraPillBridge
+    @Inject lateinit var prefs: Preferences
 
     override fun onReceive(context: Context?, intent: Intent) {
         AndroidInjection.inject(this, context)
@@ -63,13 +67,18 @@ class MessageSentReceiver : BroadcastReceiver() {
 
                 val pendingResult = goAsync()
 
+                val pillActive = prefs.cameraPillEnabled.get()
                 when (pendingResult.resultCode) {
                     Activity.RESULT_OK ->
-                        markSent.execute(messageId) { pendingResult.finish() }
+                        markSent.execute(messageId) {
+                            if (pillActive) cameraPillBridge.notifySendFinished(true)
+                            pendingResult.finish()
+                        }
 
                     else -> markFailed.execute(
                         MarkFailed.Params(messageId, pendingResult.resultCode)
                     ) {
+                        if (pillActive) cameraPillBridge.notifySendFinished(false)
                         pendingResult.finish()
                     }
                 }

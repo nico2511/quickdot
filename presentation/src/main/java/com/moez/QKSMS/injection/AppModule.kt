@@ -89,6 +89,8 @@ import dev.octoshrimpy.quik.repository.ScheduledMessageRepository
 import dev.octoshrimpy.quik.repository.ScheduledMessageRepositoryImpl
 import dev.octoshrimpy.quik.repository.SyncRepository
 import dev.octoshrimpy.quik.repository.SyncRepositoryImpl
+import dev.octoshrimpy.quik.camerapill.CameraPillBridge
+import dev.octoshrimpy.quik.camerapill.CameraPillBridgeImpl
 import dev.octoshrimpy.quik.worker.InjectionWorkerFactory
 import javax.inject.Singleton
 
@@ -223,4 +225,8 @@ class AppModule(private var application: Application) {
     // worker factory
     @Provides
     fun provideWorkerFactory(workerFactory: InjectionWorkerFactory): WorkerFactory = workerFactory
+
+    @Provides
+    @Singleton
+    fun provideCameraPillBridge(impl: CameraPillBridgeImpl): CameraPillBridge = impl
 }

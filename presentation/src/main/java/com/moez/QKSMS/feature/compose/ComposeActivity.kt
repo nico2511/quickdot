@@ -87,6 +87,7 @@ import dev.octoshrimpy.quik.common.util.extensions.setVisible
 import dev.octoshrimpy.quik.common.util.extensions.showKeyboard
 import dev.octoshrimpy.quik.common.widget.MicInputCloudView
 import dev.octoshrimpy.quik.extensions.mapNotNull
+import dev.octoshrimpy.quik.feature.camerapill.CameraPillActivityDelegate
 import dev.octoshrimpy.quik.feature.compose.editing.ChipsAdapter
 import dev.octoshrimpy.quik.feature.contacts.ContactsActivity
 import dev.octoshrimpy.quik.model.Attachment
@@ -116,6 +117,7 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
     @Inject lateinit var externalNavigator : ExternalNavigator
     @Inject lateinit var viewModelFactory: ViewModelProvider.Factory
     @Inject lateinit var navigator: Navigator
+    @Inject lateinit var cameraPillDelegate: CameraPillActivityDelegate
     @Inject lateinit var attachmentGalleryBinder: ConversationAttachmentGalleryBinder
 
     private lateinit var binding: ComposeActivityBinding
@@ -293,6 +295,7 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
         super.onCreate(savedInstanceState)
         binding = ComposeActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        cameraPillDelegate.attachIfEnabled(this)
         consumeBackPress {
             backPressedIntent.onNext(Unit)
             true

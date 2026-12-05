@@ -116,8 +116,11 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
     @Inject lateinit var externalNavigator : ExternalNavigator
     @Inject lateinit var viewModelFactory: ViewModelProvider.Factory
     @Inject lateinit var navigator: Navigator
+    @Inject lateinit var attachmentGalleryBinder: ConversationAttachmentGalleryBinder
 
     private lateinit var binding: ComposeActivityBinding
+    private val galleryStripCoordinator = ConversationGalleryStripCoordinator()
+    private var renderState: ComposeState? = null
     private var replyProLocked = false
     private var replyActionView: View? = null
 
@@ -314,6 +317,12 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
 
             binding.messageList.setHasFixedSize(true)
             binding.messageList.adapter = messageAdapter
+            galleryStripCoordinator.onResultsChanged = { realmResults ->
+                val state = renderState
+                if (state != null) {
+                    applyAttachmentGalleryStrip(state, realmResults)
+                }
+            }
             ItemTouchHelper(replySwipeCallback).attachToRecyclerView(binding.messageList)
 
             binding.messageAttachments.adapter = composeAttachmentAdapter
@@ -517,6 +526,8 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
     override fun onDestroy() {
         super.onDestroy()
 
+        galleryStripCoordinator.detach()
+
         // stop any playing audio
         QkMediaPlayer.reset()
 
@@ -604,6 +615,9 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
         binding.messageList.setVisible(!state.editingMode || state.sendAsGroup || state.selectedChips.size == 1)
         messageAdapter.data = state.messages
         messageAdapter.highlight = state.searchSelectionId
+        renderState = state
+        galleryStripCoordinator.attach(state.messages?.second, state.threadId)
+        applyAttachmentGalleryStrip(state, state.messages?.second)
 
         binding.scheduledGroup.isVisible = state.scheduled != 0L
         binding.scheduledTime.text = dateFormatter.getScheduledTimestamp(state.scheduled)
@@ -828,6 +842,25 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
     override fun setDraft(draft: String) {
         binding.message.setText(draft)
         binding.message.setSelection(draft.length)
+    }
+
+    private fun applyAttachmentGalleryStrip(
+        state: ComposeState,
+        results: io.realm.RealmResults<dev.octoshrimpy.quik.model.Message>?,
+    ) {
+        ComposeAttachmentGalleryStripApplier.apply(
+            content = binding.contentView,
+            strip = binding.conversationAttachmentGallery,
+            galleryBinder = attachmentGalleryBinder,
+            coordinator = galleryStripCoordinator,
+            state = state,
+            results = results,
+            onGalleryItemClick = { item ->
+                scrollToMessage(item.messageId)
+                item.partId?.let(messagePartClickIntent::onNext)
+            },
+            sendAsGroupBarVisible = binding.sendAsGroup.isVisible,
+        )
     }
 
     override fun scrollToMessage(id: Long) {

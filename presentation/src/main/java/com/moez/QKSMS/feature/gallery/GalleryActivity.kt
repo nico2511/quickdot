@@ -60,6 +60,7 @@ class GalleryActivity : QkActivity(), GalleryView {
         super.onCreate(savedInstanceState)
         binding = GalleryActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        GalleryViewerInsets.applyMediaPadding(binding)
         showBackButton(true)
         viewModel.bindView(this)
 

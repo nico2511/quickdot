@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plus rotated 45° — icon only, for the attach close state. -->
+<rotate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/qd_add"
+    android:fromDegrees="45"
+    android:pivotX="50%"
+    android:pivotY="50%"
+    android:toDegrees="45" />

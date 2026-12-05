@@ -53,7 +53,7 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
-class QKApplication : Application(), HasActivityInjector, HasBroadcastReceiverInjector, HasServiceInjector {
+open class QKApplication : Application(), HasActivityInjector, HasBroadcastReceiverInjector, HasServiceInjector {
 
     /**
      * Inject these so that they are forced to initialize
@@ -81,7 +81,7 @@ class QKApplication : Application(), HasActivityInjector, HasBroadcastReceiverIn
     @Inject
     lateinit var proBillingClient: ProBillingClient
 
-    override fun onCreate() {
+    override open fun onCreate() {
         super.onCreate()
 
         // set translated "no messages" string for speakThreads interactor

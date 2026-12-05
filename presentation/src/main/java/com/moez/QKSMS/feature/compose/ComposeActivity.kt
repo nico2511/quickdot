@@ -344,22 +344,8 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
                     binding.scheduledSend.setTint(textColorOnAccent(accent))
                     binding.scheduledAccentRule.setBackgroundTint(accent)
                     binding.composeQuoteRule.setBackgroundTint(accent)
-                    // Attach stays an outline. The menu behind it is monochrome.
-                    // Red is reserved for send and failure.
-                    binding.attach.backgroundTintList = null
-                    binding.attach.setTint(onSurface)
-                    binding.contact.backgroundTintList = null; binding.contact.setTint(onSurface)
-                    binding.contactLabel.backgroundTintList = null; binding.contactLabel.setTextColor(onSurface)
-                    binding.schedule.backgroundTintList = null; binding.schedule.setTint(onSurface)
-                    binding.scheduleLabel.backgroundTintList = null; binding.scheduleLabel.setTextColor(onSurface)
-                    binding.attachAFileIcon.backgroundTintList = null; binding.attachAFileIcon.setTint(onSurface)
-                    binding.attachAFileLabel.backgroundTintList = null; binding.attachAFileLabel.setTextColor(onSurface)
-                    binding.attachAnAudioMessageIcon.backgroundTintList = null; binding.attachAnAudioMessageIcon.setTint(onSurface)
-                    binding.attachAnAudioMessageLabel.backgroundTintList = null; binding.attachAnAudioMessageLabel.setTextColor(onSurface)
-                    binding.gallery.backgroundTintList = null; binding.gallery.setTint(onSurface)
-                    binding.galleryLabel.backgroundTintList = null; binding.galleryLabel.setTextColor(onSurface)
-                    binding.camera.backgroundTintList = null; binding.camera.setTint(onSurface)
-                    binding.cameraLabel.backgroundTintList = null; binding.cameraLabel.setTextColor(onSurface)
+                    // Attach menu: opaque chips on a light scrim. Red is reserved for send and failure.
+                    ComposeAttachMenuChrome.applyTheme(binding, onSurface)
 
                     // Speech-to-text stays a monochrome square. Red is reserved for send.
                     binding.speechToTextIcon.setTint(onSurface)
@@ -628,24 +614,25 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
         binding.messageAttachments.setVisible(state.attachments.isNotEmpty())
         composeAttachmentAdapter.data = state.attachments
 
-        binding.attach.animate().rotation(if (state.attaching) 135f else 0f).start()
         binding.attaching.isVisible = state.attaching
 
         binding.shadeBackground.apply {
             when {
-                state.attaching -> {
-                    visibility = View.VISIBLE
-                    elevation = 4.dpToPx(context).toFloat() // below attach menu
-                }
-
+                state.attaching -> visibility = View.VISIBLE
                 state.audioMsgRecording -> {
                     visibility = View.VISIBLE
-                    elevation = 5.dpToPx(context).toFloat() // above attach menu
+                    elevation = 5.dpToPx(this@ComposeActivity).toFloat()
                 }
-
-                else-> visibility = View.GONE
+                else -> visibility = View.GONE
             }
         }
+
+        ComposeAttachMenuChrome.applyOpenState(
+            binding = binding,
+            attaching = state.attaching,
+            menuElevationPx = 6.dpToPx(this).toFloat(),
+            shadeElevationPx = if (state.attaching) 2.dpToPx(this).toFloat() else 0f,
+        )
 
         // show or hide audio message recording panel and shade background
         binding.audioMsgBackground.isVisible = state.audioMsgRecording

@@ -18,6 +18,7 @@
  */
 package dev.octoshrimpy.quik.feature.compose
 
+import android.content.Context
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.model.Message
 import java.util.concurrent.TimeUnit
@@ -26,6 +27,12 @@ import kotlin.math.abs
 object BubbleUtils {
 
     const val TIMESTAMP_THRESHOLD = 10
+
+    /** Cap text width so link-only lines do not stretch a bubble across the row. */
+    fun bodyMaxWidthPx(context: Context): Int {
+        val screen = context.resources.displayMetrics.widthPixels
+        return (screen * 0.75f).toInt()
+    }
 
     fun canGroup(message: Message, other: Message?): Boolean {
         if (other == null) return false

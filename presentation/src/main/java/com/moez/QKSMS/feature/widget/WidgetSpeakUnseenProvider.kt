@@ -29,6 +29,9 @@ import android.widget.RemoteViews
 import dagger.android.AndroidInjection
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.util.AccentPaint
+import dev.octoshrimpy.quik.common.util.Colors
+import dev.octoshrimpy.quik.common.util.QdIconLayers
+import dev.octoshrimpy.quik.common.util.extensions.dpToPx
 import dev.octoshrimpy.quik.common.util.extensions.getColorCompat
 import dev.octoshrimpy.quik.receiver.SpeakThreadsReceiver
 import dev.octoshrimpy.quik.util.Preferences
@@ -37,6 +40,7 @@ import javax.inject.Inject
 class WidgetSpeakUnseenProvider : AppWidgetProvider() {
 
     @Inject lateinit var prefs: Preferences
+    @Inject lateinit var colors: Colors
 
     override fun onReceive(context: Context, intent: Intent) {
         AndroidInjection.inject(this, context)
@@ -61,11 +65,21 @@ class WidgetSpeakUnseenProvider : AppWidgetProvider() {
             true -> R.color.backgroundDark
             false -> R.color.white
         }))
-        remoteViews.setInt(R.id.speakUnseenImage, "setColorFilter", context.getColorCompat(when (night) {
+        val iconTint = context.getColorCompat(when (night) {
             true -> R.color.textPrimaryDark
             false -> R.color.textPrimary
-        }))
-        remoteViews.setImageViewResource(R.id.speakUnseenImage, R.drawable.ic_speak_unseen_widget)
+        })
+        val accent = colors.accentColor()
+        val iconSize = 72.dpToPx(context)
+        val layered = QdIconLayers.layeredBitmap(
+            context,
+            QdIconLayers.speakUnseenAccent.first,
+            QdIconLayers.speakUnseenAccent.second,
+            iconTint,
+            accent,
+            iconSize,
+        )
+        remoteViews.setImageViewBitmap(R.id.speakUnseenImage, layered)
 
         val speakUnseenPendingIntent = PendingIntent.getBroadcast(
             context,

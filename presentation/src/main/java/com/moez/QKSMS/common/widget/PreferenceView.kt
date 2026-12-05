@@ -31,6 +31,8 @@ import dev.octoshrimpy.quik.common.util.extensions.resolveThemeAttribute
 import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColorStateList
 import dev.octoshrimpy.quik.common.util.extensions.setVisible
 import dev.octoshrimpy.quik.databinding.PreferenceViewBinding
+import androidx.annotation.DrawableRes
+import dev.octoshrimpy.quik.common.util.QdIconLayers.setLayeredQdIcon
 import dev.octoshrimpy.quik.injection.appComponent
 
 class PreferenceView @JvmOverloads constructor(
@@ -105,6 +107,16 @@ class PreferenceView @JvmOverloads constructor(
 
     fun setIconTint(color: Int) {
         layout.icon.imageTintList = ColorStateList.valueOf(color)
+    }
+
+    fun setLayeredIcon(
+        @DrawableRes base: Int,
+        @DrawableRes accent: Int,
+        baseTint: Int,
+        accentTint: Int,
+    ) {
+        layout.icon.setVisible(true)
+        layout.icon.setLayeredQdIcon(base, accent, baseTint, accentTint)
     }
 
 }

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Quickdot : icône pixel 24 dp, trait 2 dp. Teinter par code ou android:tint (aucune couleur d'accent codée). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
@@ -6,5 +7,5 @@
     android:viewportHeight="24">
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M0,0h4v2h-4zM0,2h8v2h-8zM0,4h12v2h-12zM0,6h4v2h-4zM8,6h4v2h-4zM0,8h4v2h-4zM12,8h4v2h-4zM0,10h4v2h-4zM16,10h4v2h-4zM0,12h4v2h-4zM12,12h4v2h-4zM0,14h4v2h-4zM8,14h4v2h-4zM0,16h12v2h-12zM0,18h8v2h-8zM0,20h4v2h-4z" />
+        android:pathData="M2,3h1v1h-1zM2,4h3v1h-3zM2,5h6v1h-6zM2,6h8v1h-8zM2,7h10v1h-10zM2,8h12v1h-12zM2,9h14v1h-14zM2,10h17v1h-17zM12,11h9v2h-9zM2,13h17v1h-17zM2,14h14v1h-14zM2,15h12v1h-12zM2,16h10v1h-10zM2,17h8v1h-8zM2,18h6v1h-6zM2,19h3v1h-3zM2,20h1v1h-1z" />
 </vector>

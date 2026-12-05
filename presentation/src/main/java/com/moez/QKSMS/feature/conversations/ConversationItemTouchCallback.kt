@@ -28,6 +28,7 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.util.Colors
+import dev.octoshrimpy.quik.common.util.QdIconLayers
 import dev.octoshrimpy.quik.common.util.extensions.dpToPx
 import dev.octoshrimpy.quik.util.Preferences
 import io.reactivex.disposables.CompositeDisposable
@@ -41,7 +42,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 class ConversationItemTouchCallback @Inject constructor(
-    colors: Colors,
+    private val colors: Colors,
     disposables: CompositeDisposable,
     prefs: Preferences,
     private val context: Context
@@ -157,9 +158,21 @@ class ConversationItemTouchCallback @Inject constructor(
             else -> null
         }
 
-        return res?.let(context.resources::getDrawable)
+        if (res == null) return null
+        return if (action == Preferences.SWIPE_ACTION_UNREAD) {
+            QdIconLayers.layeredBitmap(
+                context,
+                QdIconLayers.unreadAccent.first,
+                QdIconLayers.unreadAccent.second,
+                tint,
+                colors.accentColor(),
+                iconLength,
+            )
+        } else {
+            context.resources.getDrawable(res, null)
                 ?.apply { setTint(tint) }
                 ?.toBitmap(iconLength, iconLength)
+        }
     }
 
 }

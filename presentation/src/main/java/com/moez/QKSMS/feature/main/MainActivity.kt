@@ -48,6 +48,7 @@ import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.ExternalNavigator
 import dev.octoshrimpy.quik.common.androidxcompat.drawerOpen
 import dev.octoshrimpy.quik.common.base.QkThemedActivity
+import dev.octoshrimpy.quik.common.util.QdIconLayers
 import dev.octoshrimpy.quik.common.util.extensions.autoScrollToStart
 import dev.octoshrimpy.quik.common.util.extensions.dismissKeyboard
 import dev.octoshrimpy.quik.common.util.extensions.getColorCompat
@@ -215,6 +216,16 @@ class MainActivity : QkThemedActivity(), MainView {
                     binding.compose.setBackgroundTint(accent)
                     binding.compose.setTint(theme.textPrimary)
                     snackbarBinding.snackbarButton.setTextColor(accent)
+                    binding.toolbar.menu.findItem(R.id.unread)?.let { item ->
+                        item.icon = QdIconLayers.layeredDrawable(
+                            this@MainActivity,
+                            QdIconLayers.unreadAccent.first,
+                            QdIconLayers.unreadAccent.second,
+                            resolveThemeColor(android.R.attr.textColorSecondary),
+                            accent,
+                        )
+                        item.iconTintList = null
+                    }
                     conversationsAdapter.notifyDataSetChanged()
                 }
     }

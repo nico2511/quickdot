@@ -31,7 +31,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="36dp"
+        android:layout_marginEnd="-36dp"
         android:orientation="vertical"
         android:clipChildren="false"
         android:clipToPadding="false">
@@ -219,9 +219,8 @@
                         style="@style/TextStamp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/message_only"
+                        android:background="@drawable/reaction_pill"
                         android:backgroundTint="?android:attr/colorBackground"
-                        android:elevation="2dp"
                         android:maxLines="1"
                         android:paddingStart="8dp"
                         android:paddingTop="4dp"

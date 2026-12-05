@@ -28,8 +28,8 @@ android {
         applicationId 'app.quickdot.sms'
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 22
-        versionName '0.1.21'
+        versionCode 23
+        versionName '0.1.22'
         setProperty("archivesBaseName", "Quickdot-v${versionName}")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

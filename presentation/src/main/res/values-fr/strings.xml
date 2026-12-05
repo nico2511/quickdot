@@ -174,7 +174,7 @@
     <string name="compose_toast_drag_stt">Déplacez le bouton de saisie vocale où vous le souhaitez</string>
     <string name="message_status_sending">Envoi…</string>
     <string name="message_status_delivered">Livré %s</string>
-    <string name="message_status_failed">Échec de l’envoi. Appuyer pour réessayer</string>
+    <string name="message_status_failed">Échec. Appuyer pour réessayer</string>
     <string name="message_body_too_long_to_display">⚠ Le message est long. Copiez ou sauvegardez pour le texte entier</string>
     <string name="info_title">Détails</string>
     <string name="info_copied_address">Adresse copiée</string>

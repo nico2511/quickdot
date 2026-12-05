@@ -34,6 +34,7 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
+import dev.octoshrimpy.quik.common.widget.PixelLoadingView
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager.widget.ViewPager
 
@@ -74,6 +75,10 @@ fun ProgressBar.setTint(color: Int?) {
     progressTintList =
         if (color == null) null
         else ColorStateList.valueOf(color)
+}
+
+fun PixelLoadingView.setTint(color: Int?) {
+    if (color != null) setMarkColor(color)
 }
 
 fun View.setBackgroundTint(color: Int?) {

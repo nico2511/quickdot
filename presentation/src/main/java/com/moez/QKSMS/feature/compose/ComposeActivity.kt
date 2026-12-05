@@ -355,10 +355,11 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
                     // Recording controls stay monochrome, same as the floating mic.
                     binding.audioMsgRecord.setColor(onSurface)
                     binding.audioMsgPlayerPlayPause.setTint(onSurface)
+                    val quiet = resolveThemeColor(android.R.attr.textColorTertiary)
                     binding.audioMsgPlayerSeekBar.apply {
-                        thumbTintList = ColorStateList.valueOf(onSurface)
-                        progressBackgroundTintList = ColorStateList.valueOf(onSurface)
-                        progressTintList = ColorStateList.valueOf(onSurface)
+                        thumbTintList = ColorStateList.valueOf(accent)
+                        progressTintList = ColorStateList.valueOf(accent)
+                        progressBackgroundTintList = ColorStateList.valueOf(quiet)
                     }
 
                     messageAdapter.theme = it

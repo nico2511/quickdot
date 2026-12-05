@@ -2,7 +2,9 @@ package dev.octoshrimpy.quik.common.util
 
 import dev.octoshrimpy.quik.util.AccentPresets
 import dev.octoshrimpy.quik.util.Preferences
+import dev.octoshrimpy.quik.util.NIGHT_PAGE_RGB
 import dev.octoshrimpy.quik.util.WCAG_ACCENT_SURFACE_MIN_RATIO
+import dev.octoshrimpy.quik.util.WCAG_ACCENT_TEXT_MIN_RATIO
 import dev.octoshrimpy.quik.util.accentContrastRatio
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -63,6 +65,33 @@ class AccentPaintTest {
     @Test
     fun signalStaysUnchangedInDay() {
         assertEquals(signal, AccentPaint.display(signal, night = false))
+    }
+
+    @Test
+    fun signalTextOnNightMeetsAaOnPage() {
+        val text = AccentPaint.displayText(signal, night = true)
+        assertEquals(AccentPaint.SIGNAL_TEXT_ON_NIGHT, text)
+        val ratio = accentContrastRatio(text and 0xFFFFFF, NIGHT_PAGE_RGB)
+        assertTrue("Signal text contrast $ratio", ratio >= WCAG_ACCENT_TEXT_MIN_RATIO)
+    }
+
+    @Test
+    fun presetAccentTextMeetsContrastOnNightPage() {
+        for (preset in AccentPresets.colors) {
+            val text = AccentPaint.displayText(preset, night = true)
+            val ratio = accentContrastRatio(text and 0xFFFFFF, NIGHT_PAGE_RGB)
+            assertTrue(
+                "preset ${preset.toString(16)} text ${text.toString(16)} ratio $ratio",
+                ratio >= WCAG_ACCENT_TEXT_MIN_RATIO,
+            )
+        }
+    }
+
+    @Test
+    fun accentTextUnchangedInDay() {
+        for (preset in AccentPresets.colors) {
+            assertEquals(preset, AccentPaint.displayText(preset, night = false))
+        }
     }
 
     @Test

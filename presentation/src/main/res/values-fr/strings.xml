@@ -152,6 +152,8 @@
     <string name="compose_attach_cd">Ajouter une pièce jointe</string>
     <string name="compose_attach_file_cd">Joindre un fichier</string>
     <string name="compose_gallery_cd">Joindre une photo</string>
+    <string name="compose_gallery_label">PJ</string>
+    <string name="compose_gallery_thumb_cd">Vignette de pièce jointe</string>
     <string name="compose_audio_message_cd">Enregistrer un message audio</string>
     <string name="compose_camera_cd">Prendre une photo</string>
     <string name="compose_schedule_cd">Programmer un message</string>

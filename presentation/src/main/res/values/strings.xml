@@ -187,6 +187,8 @@
     <string name="compose_attach_cd">Add an attachment</string>
     <string name="compose_attach_file_cd">Attach any file</string>
     <string name="compose_gallery_cd">Attach a photo</string>
+    <string name="compose_gallery_label">Gallery</string>
+    <string name="compose_gallery_thumb_cd">Attachment thumbnail</string>
     <string name="compose_audio_message_cd">Record an audio message</string>
     <string name="compose_camera_cd">Take a photo</string>
     <string name="compose_schedule_cd">Schedule message</string>

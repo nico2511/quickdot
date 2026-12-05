@@ -127,13 +127,23 @@
         app:constraint_referenced_ids="sendAsGroupBackground,sendAsGroupTitle,sendAsGroupSummary,sendAsGroupSwitch,sendAsGroupShadow"
         tools:visibility="visible" />
 
+    <include
+        android:id="@+id/conversationAttachmentGallery"
+        layout="@layout/conversation_attachment_gallery_strip"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titleBarShadow" />
+
     <View
         android:id="@+id/sendAsGroupBackground"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:background="?attr/colorPrimary"
         app:layout_constraintBottom_toBottomOf="@id/sendAsGroupSummary"
-        app:layout_constraintTop_toBottomOf="@id/toolbar" />
+        app:layout_constraintTop_toBottomOf="@id/conversationAttachmentGallery" />
 
     <dev.octoshrimpy.quik.common.widget.QkTextView
         android:id="@+id/sendAsGroupTitle"

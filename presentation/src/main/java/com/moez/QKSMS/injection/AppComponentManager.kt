@@ -18,14 +18,14 @@
  */
 package dev.octoshrimpy.quik.injection
 
-import dev.octoshrimpy.quik.common.QKApplication
+import android.app.Application
 
 internal lateinit var appComponent: AppComponent
     private set
 
 internal object AppComponentManager {
 
-    fun init(application: QKApplication) {
+    fun init(application: Application) {
         appComponent = DaggerAppComponent.builder()
                 .appModule(AppModule(application))
                 .build()

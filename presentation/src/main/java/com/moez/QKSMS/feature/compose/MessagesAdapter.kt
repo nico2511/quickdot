@@ -337,11 +337,12 @@ class MessagesAdapter @Inject constructor(
             status = binding.status
             meters = listOf(binding.meter1, binding.meter2, binding.meter3)
 
-            // Bind the avatar and bubble colour
+            // Incoming thread avatars stay neutral; the identity rail carries accent.
             binding.avatar.apply {
                 square = true
                 speakerInk = false
-                threadId = message.threadId
+                monochrome = true
+                threadId = 0
                 setRecipient(contactCache[message.address])
                 setVisible(!canGroup(message, next), View.INVISIBLE)
             }

@@ -69,7 +69,7 @@
 
     <View
         android:id="@+id/sprocket"
-        android:layout_width="8dp"
+        android:layout_width="3dp"
         android:layout_height="0dp"
         android:background="@drawable/sprocket_rail_subtle"
         android:importantForAccessibility="no"

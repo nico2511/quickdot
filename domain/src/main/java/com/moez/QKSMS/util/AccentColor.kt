@@ -57,6 +57,71 @@ fun accentContrastTooLow(accent: Int, surface: Int, minRatio: Double = WCAG_ACCE
 /** Minimum contrast for accent fills against the page background (WCAG 1.4.11 non-text). */
 const val WCAG_ACCENT_SURFACE_MIN_RATIO = 3.0
 
+/** Minimum contrast for accent ink on the night page (#1B1B1B) and in message status text. */
+const val WCAG_ACCENT_TEXT_MIN_RATIO = 4.5
+
+/** Night conversation page background; pairs with [WCAG_ACCENT_TEXT_MIN_RATIO]. */
+const val NIGHT_PAGE_RGB = 0x1B1B1B
+
+/**
+ * Lightens [foreground] until it meets [minRatio] against [background] (opaque RGB).
+ * Used when painting accent-coloured text on the night page.
+ */
+fun accentTextOnSurface(foreground: Int, background: Int = NIGHT_PAGE_RGB, minRatio: Double = WCAG_ACCENT_TEXT_MIN_RATIO): Int {
+    val bg = background and 0xFFFFFF
+    var rgb = foreground and 0xFFFFFF
+    if (accentContrastRatio(rgb, bg) >= minRatio) {
+        return 0xFF000000.toInt() or rgb
+    }
+    val hsv = rgbToHsv(rgb)
+    repeat(48) {
+        hsv[2] = min(1f, hsv[2] + 0.02f)
+        rgb = hsvToRgb(hsv)
+        if (accentContrastRatio(rgb, bg) >= minRatio) {
+            return 0xFF000000.toInt() or rgb
+        }
+    }
+    return 0xFF000000.toInt() or rgb
+}
+
+/** Returns [h, s, v] with h in 0–360, s and v in 0–1. */
+internal fun rgbToHsv(rgb: Int): FloatArray {
+    val r = ((rgb shr 16) and 0xFF) / 255f
+    val g = ((rgb shr 8) and 0xFF) / 255f
+    val b = (rgb and 0xFF) / 255f
+    val max = max(max(r, g), b)
+    val minCh = min(min(r, g), b)
+    val delta = max - minCh
+    val h = when {
+        delta < 1e-6f -> 0f
+        max == r -> 60f * (((g - b) / delta) % 6f)
+        max == g -> 60f * (((b - r) / delta) + 2f)
+        else -> 60f * (((r - g) / delta) + 4f)
+    }
+    val hue = if (h < 0f) h + 360f else h
+    val sat = if (max < 1e-6f) 0f else delta / max
+    return floatArrayOf(hue, sat, max)
+}
+
+internal fun hsvToRgb(hsv: FloatArray): Int {
+    val h = hsv[0]
+    val s = hsv[1]
+    val v = hsv[2]
+    val c = v * s
+    val x = c * (1 - kotlin.math.abs((h / 60f) % 2f - 1))
+    val m = v - c
+    val (r1, g1, b1) = when {
+        h < 60f -> Triple(c, x, 0f)
+        h < 120f -> Triple(x, c, 0f)
+        h < 180f -> Triple(0f, c, x)
+        h < 240f -> Triple(0f, x, c)
+        h < 300f -> Triple(x, 0f, c)
+        else -> Triple(c, 0f, x)
+    }
+    fun ch(v: Float) = ((v + m) * 255f).toInt().coerceIn(0, 255)
+    return (ch(r1) shl 16) or (ch(g1) shl 8) or ch(b1)
+}
+
 /** Preset swatches shown on the theme screen (Signal first). */
 object AccentPresets {
     const val SIGNAL = 0xFFE10600.toInt()

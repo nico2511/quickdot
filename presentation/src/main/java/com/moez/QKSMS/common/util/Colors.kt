@@ -147,6 +147,24 @@ class Colors @Inject constructor(
         return AccentPaint.display(snapAccent(effective), night())
     }
 
+    /**
+     * Accent ink for failure status, retry glyphs, and bubble links at night.
+     * Stored accent values are not changed; only the painted text colour shifts.
+     */
+    fun accentTextForThread(threadId: Long, proUnlocked: Boolean = proBillingHook.isUnlocked()): Int {
+        val global = prefs.theme().get()
+        val hasConversation = threadId != 0L && prefs.hasThreadTheme(threadId)
+        val conversation = if (hasConversation) prefs.threadTheme(threadId).get() else global
+        val effective = resolveEffectiveAccentForThread(
+            hasConversation,
+            conversation,
+            global,
+            proBillingHook.enforcementEnabled,
+            proUnlocked
+        )
+        return AccentPaint.displayText(snapAccent(effective), night())
+    }
+
     /** True when custom accents are painted (Pro on Play, or FOSS). */
     fun styleIsAppWide(): Boolean {
         return !proBillingHook.enforcementEnabled || proBillingHook.isUnlocked()

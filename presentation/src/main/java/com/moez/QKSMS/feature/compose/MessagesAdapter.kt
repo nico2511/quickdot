@@ -163,9 +163,10 @@ class MessagesAdapter @Inject constructor(
             body = binding.body
             parts = binding.parts
             status = binding.status
+            val ink = parent.context.resolveThemeColor(android.R.attr.textColorPrimary)
+            binding.cancelIcon.setTint(ink)
+            binding.cancel.setTint(ink)
             val accent = colors.accentColor()
-            binding.cancelIcon.setTint(accent)
-            binding.cancel.setTint(accent)
             binding.sendNowIcon.setTint(accent)
             binding.resendIcon.setTint(accent)
         } else {
@@ -211,6 +212,7 @@ class MessagesAdapter @Inject constructor(
         // Update the selected state
         val rowSelected = isSelected(message.id) || highlight == message.id
         val accent = colors.accentForThread(message.threadId)
+        val accentText = colors.accentTextForThread(message.threadId)
         val night = colors.accentNight()
         holder.itemView.background = messageRowSelectionBackground(accent, night)
         holder.itemView.isActivated = rowSelected
@@ -305,9 +307,11 @@ class MessagesAdapter @Inject constructor(
                 binding.resendIcon.visibility = View.GONE
             }
 
-            binding.cancelIcon.setTint(accent)
+            val ink = context.resolveThemeColor(android.R.attr.textColorPrimary)
+            binding.cancelIcon.setTint(ink)
+            binding.cancel.setTint(ink)
             binding.sendNowIcon.setTint(accent)
-            binding.resendIcon.setTint(accent)
+            binding.resendIcon.setTint(accentText)
             body.apply {
                 highlightColor = accent.withAlpha(0x33)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -380,7 +384,7 @@ class MessagesAdapter @Inject constructor(
         }
 
         // Bind the message status
-        bindStatus(status, meters, isMsgTextTruncated, message, next, speaker)
+        bindStatus(status, meters, isMsgTextTruncated, message, next, speaker, accentText)
 
         // Bind the timestamp
         val subscription = subs.find { it.subscriptionId == message.subId }
@@ -468,6 +472,9 @@ class MessagesAdapter @Inject constructor(
                     // Body text stays the theme primary so it clears AA on the page.
                     else -> context.resolveThemeColor(android.R.attr.textColorPrimary)
                 })
+                if (night) {
+                    setLinkTextColor(accentText)
+                }
             }
         }
 
@@ -563,14 +570,14 @@ class MessagesAdapter @Inject constructor(
         bodyTextTruncated: Boolean,
         message: Message,
         next: Message?,
-        speaker: Int
+        speaker: Int,
+        accentText: Int,
     ) {
         val quiet = context.resolveThemeColor(android.R.attr.textColorTertiary)
-        val red = colors.accentForThread(message.threadId)
         val groupName = !message.isMe() && (conversation?.recipients?.size ?: 0) > 1
         statusView.apply {
             setTextColor(when {
-                message.isFailedMessage() -> red
+                message.isFailedMessage() -> accentText
                 groupName && speaker != 0 -> speaker
                 else -> quiet
             })
@@ -616,8 +623,8 @@ class MessagesAdapter @Inject constructor(
             }
             setVisible(visible)
             val marks = when {
-                message.isFailedMessage() -> listOf(red, red, red)
-                message.isDelivered() -> listOf(quiet, quiet, red)
+                message.isFailedMessage() -> listOf(accentText, accentText, accentText)
+                message.isDelivered() -> listOf(quiet, quiet, accentText)
                 message.isSending() -> listOf(quiet, quiet.withAlpha(0x66), quiet.withAlpha(0x33))
                 else -> listOf(quiet, quiet, quiet)
             }

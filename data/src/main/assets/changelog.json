@@ -1,5 +1,17 @@
 [
   {
+    "versionCode": 22,
+    "versionName": "0.1.21",
+    "fixed": [
+      "## What's Changed",
+      "* sync: cinq correctifs amont Quik (Realm, IDs thread-safe, MMS)",
+      "* Sync amont Quik : affichage SIM, filtres, bandeau permissions, contacts",
+      "* Textes FR (changelog, à propos) et accessibilité 48dp",
+      "* Bascule Nuit / Jour / Auto fiable et widgets alignés",
+      "* Intégrer les nouvelles icônes pixel et l’icône adaptive Quickdot"
+    ]
+  },
+  {
     "versionCode": 21,
     "versionName": "0.1.20",
     "fixed": [

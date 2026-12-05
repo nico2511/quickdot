@@ -42,7 +42,12 @@ import dagger.android.AndroidInjection
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.base.QkThemedActivity
 import dev.octoshrimpy.quik.common.util.extensions.autoScrollToStart
+import com.uber.autodispose.android.lifecycle.scope
+import com.uber.autodispose.autoDisposable
+import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
+import dev.octoshrimpy.quik.common.util.extensions.setTint
 import dev.octoshrimpy.quik.common.util.extensions.setVisible
+import dev.octoshrimpy.quik.util.textColorOnAccent
 import dev.octoshrimpy.quik.common.util.extensions.showKeyboard
 import dev.octoshrimpy.quik.common.widget.QkEditText
 import dev.octoshrimpy.quik.databinding.QkreplyActivityBinding
@@ -105,6 +110,15 @@ class QkReplyActivity : QkThemedActivity(), QkReplyView {
         binding.messages.adapter?.registerAdapterDataObserver(object : RecyclerView.AdapterDataObserver() {
             override fun onChanged() = binding.messages.scrollToPosition(adapter.itemCount - 1)
         })
+
+        threadId.onNext(intent.extras?.getLong("threadId") ?: 0L)
+        theme
+            .autoDisposable(scope())
+            .subscribe {
+                val accent = colors.accentForThread(threadId.blockingFirst())
+                binding.send.setBackgroundTint(accent)
+                binding.send.setTint(textColorOnAccent(accent))
+            }
 
         binding.message.setOnTouchListener(object : OnTouchListener {
             private val gestureDetector =

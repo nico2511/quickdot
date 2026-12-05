@@ -23,14 +23,18 @@ import android.content.Context
 import android.content.Intent
 import dagger.android.AndroidInjection
 import dev.octoshrimpy.quik.interactor.UpdateScheduledMessageAlarms
+import dev.octoshrimpy.quik.util.NightModeManager
 import javax.inject.Inject
 
 class BootReceiver : BroadcastReceiver() {
 
     @Inject lateinit var updateScheduledMessageAlarms: UpdateScheduledMessageAlarms
+    @Inject lateinit var nightModeManager: NightModeManager
 
     override fun onReceive(context: Context, intent: Intent?) {
         AndroidInjection.inject(this, context)
+
+        nightModeManager.updateCurrentTheme()
 
         val result = goAsync()
         updateScheduledMessageAlarms.execute(Unit) { result.finish() }

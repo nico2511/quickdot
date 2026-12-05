@@ -228,14 +228,9 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
     private val replySwipeCallback by lazy { object : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.RIGHT) {
         private val iconLength = 24.dpToPx(this@ComposeActivity)
         private val iconLeft = 16.dpToPx(this@ComposeActivity)
-        private val replyIcon: Bitmap by lazy {
-            ContextCompat.getDrawable(this@ComposeActivity, R.drawable.qd_reply)!!
-                .apply { setTint(getColorCompat(R.color.accent)) }
-                .toBitmap(iconLength, iconLength)
-        }
-        private val replyLockIcon: Bitmap by lazy {
-            ContextCompat.getDrawable(this@ComposeActivity, R.drawable.qd_lock)!!
-                .apply { setTint(getColorCompat(R.color.accent)) }
+        private fun swipeActionIcon(drawableRes: Int, accent: Int): Bitmap {
+            return ContextCompat.getDrawable(this@ComposeActivity, drawableRes)!!
+                .apply { setTint(accent) }
                 .toBitmap(iconLength, iconLength)
         }
 
@@ -273,7 +268,15 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
         ) {
             if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE && dX > 0f) {
                 val item = viewHolder.itemView
-                val icon = if (replyProLocked) replyLockIcon else replyIcon
+                val position = viewHolder.adapterPosition
+                val threadAccent = messageAdapter.getItem(position)?.let {
+                    colors.accentForThread(it.threadId)
+                } ?: colors.accentColor()
+                val icon = if (replyProLocked) {
+                    swipeActionIcon(R.drawable.qd_lock, threadAccent)
+                } else {
+                    swipeActionIcon(R.drawable.qd_reply, threadAccent)
+                }
                 val top = item.top + (item.height - icon.height) / 2f
                 c.drawBitmap(icon, item.left + iconLeft.toFloat(), top, null)
             }

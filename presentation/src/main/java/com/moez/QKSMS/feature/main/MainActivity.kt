@@ -213,7 +213,8 @@ class MainActivity : QkThemedActivity(), MainView {
                         ColorStateList.valueOf(accent)
                     binding.drawer.rateIcon.setTint(accent)
                     binding.compose.setBackgroundTint(accent)
-                    binding.compose.setTint(getColorCompat(android.R.color.white))
+                    binding.compose.setTint(theme.textPrimary)
+                    snackbarBinding.snackbarButton.setTextColor(accent)
                     conversationsAdapter.notifyDataSetChanged()
                 }
     }

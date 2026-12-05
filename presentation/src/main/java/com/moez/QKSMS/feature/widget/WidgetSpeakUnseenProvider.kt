@@ -26,33 +26,37 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.widget.RemoteViews
+import dagger.android.AndroidInjection
 import dev.octoshrimpy.quik.R
+import dev.octoshrimpy.quik.common.util.AccentPaint
 import dev.octoshrimpy.quik.common.util.extensions.getColorCompat
 import dev.octoshrimpy.quik.receiver.SpeakThreadsReceiver
+import dev.octoshrimpy.quik.util.Preferences
+import javax.inject.Inject
 
 class WidgetSpeakUnseenProvider : AppWidgetProvider() {
 
+    @Inject lateinit var prefs: Preferences
+
     override fun onReceive(context: Context, intent: Intent) {
+        AndroidInjection.inject(this, context)
         super.onReceive(context, intent)
     }
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         super.onUpdate(context, appWidgetManager, appWidgetIds)
 
-        for (appWidgetId in appWidgetIds)
+        for (appWidgetId in appWidgetIds) {
             updateWidget(context, appWidgetId)
+        }
     }
 
-    private fun updateWidget(context: Context?, appWidgetId: Int) {
-        super.onEnabled(context)
-
-        if (context == null)
-            return
-
+    private fun updateWidget(context: Context, appWidgetId: Int) {
         val remoteViews = RemoteViews(context.packageName, R.layout.widget_speak_unseen)
 
-        val night = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
+        val systemNight = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
                 Configuration.UI_MODE_NIGHT_YES
+        val night = AccentPaint.night(prefs.nightMode.get(), prefs.night.get(), systemNight)
         remoteViews.setInt(R.id.speakUnseenBackground, "setColorFilter", context.getColorCompat(when (night) {
             true -> R.color.backgroundDark
             false -> R.color.white
@@ -63,7 +67,6 @@ class WidgetSpeakUnseenProvider : AppWidgetProvider() {
         }))
         remoteViews.setImageViewResource(R.id.speakUnseenImage, R.drawable.ic_speak_unseen_widget)
 
-        // speak unseen intent
         val speakUnseenPendingIntent = PendingIntent.getBroadcast(
             context,
             0,

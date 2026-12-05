@@ -40,6 +40,7 @@ import com.uber.autodispose.android.lifecycle.scope
 import com.uber.autodispose.autoDisposable
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.ExternalNavigator
+import dev.octoshrimpy.quik.camerapill.CameraPillBridge
 import dev.octoshrimpy.quik.common.Navigator
 import dev.octoshrimpy.quik.common.base.QkViewModel
 import dev.octoshrimpy.quik.common.util.ClipboardUtils
@@ -132,6 +133,7 @@ class ComposeViewModel @Inject constructor(
     private val subscriptionManager: SubscriptionManagerCompat,
     private val saveImage: SaveImage,
     private val proBillingHook: ProBillingHook,
+    private val cameraPillBridge: CameraPillBridge,
 ) : QkViewModel<ComposeView, ComposeState>(ComposeState(
         editingMode = threadId == 0L && addresses.isEmpty(),
         threadId = threadId,
@@ -1279,6 +1281,9 @@ class ComposeViewModel @Inject constructor(
 
                     // send message
                     else -> {
+                        if (prefs.cameraPillEnabled.get()) {
+                            cameraPillBridge.notifySendStarted()
+                        }
                         sendNewMessage.execute(
                             SendNewMessage.Params(subId, 0, addresses, outgoing,
                                 sendAsGroup, state.attachments.toList(), delay)

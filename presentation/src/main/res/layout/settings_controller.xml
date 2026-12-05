@@ -301,6 +301,15 @@
             tools:summary="100KB" />
 
         <dev.octoshrimpy.quik.common.widget.PreferenceView
+            android:id="@+id/cameraPill"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/qd_camera"
+            app:summary="@string/settings_camera_pill_summary"
+            app:title="@string/settings_camera_pill_title"
+            app:widget="@layout/settings_switch_widget" />
+
+        <dev.octoshrimpy.quik.common.widget.PreferenceView
             android:id="@+id/disableScreenshots"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

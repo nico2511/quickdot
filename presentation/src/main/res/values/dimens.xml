@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="camera_pill_touch_height">48dp</dimen>
+    <dimen name="camera_pill_head_height">36dp</dimen>
+    <dimen name="camera_pill_send_ring">52dp</dimen>
+    <dimen name="camera_pill_offset_x">8dp</dimen>
+</resources>

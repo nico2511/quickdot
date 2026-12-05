@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    tools:parentTag="android.widget.FrameLayout">
+
+    <View
+        android:id="@+id/cameraPillDismissScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/camera_pill_scrim_cd"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:id="@+id/cameraPillTouch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clipChildren="true"
+        android:clipToOutline="true"
+        android:clipToPadding="false"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        tools:layout_gravity="center_horizontal">
+
+        <View
+            android:id="@+id/cameraPillIslandInk"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:visibility="gone"
+            tools:visibility="gone" />
+
+        <View
+            android:id="@+id/cameraPillRing"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/camera_pill_rest_ring" />
+
+        <FrameLayout
+            android:id="@+id/cameraPillCompactRow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <FrameLayout
+                android:id="@+id/cameraPillLeading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical|start" />
+
+            <View
+                android:id="@+id/cameraPillHoleGap"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="invisible"
+                tools:layout_width="48dp"
+                tools:layout_height="8dp" />
+
+            <FrameLayout
+                android:id="@+id/cameraPillTrailing"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical|end" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/cameraPillIslandColumn"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <Space
+                android:id="@+id/cameraPillHoleWell"
+                android:layout_width="match_parent"
+                android:layout_height="0dp" />
+
+            <FrameLayout
+                android:id="@+id/cameraPillContentSlot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal">
+
+                <FrameLayout
+                    android:id="@+id/cameraPillSurface"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <LinearLayout
+                        android:id="@+id/cameraPillIncomingCompact"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="@dimen/camera_pill_head_height"
+                        android:orientation="horizontal"
+                        android:paddingStart="10dp"
+                        android:paddingTop="8dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="8dp"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <FrameLayout
+                            android:id="@+id/cameraPillCompactAvatar"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:background="@drawable/camera_pill_avatar_circle">
+
+                            <dev.octoshrimpy.quik.common.widget.QkTextView
+                                android:id="@+id/cameraPillInitials"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:ellipsize="none"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:textColor="@color/qd_camera_pill_paper"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                tools:text="CR" />
+                        </FrameLayout>
+
+                        <View
+                            android:id="@+id/cameraPillDot"
+                            android:layout_width="6dp"
+                            android:layout_height="6dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/camera_pill_orange_dot" />
+
+                        <dev.octoshrimpy.quik.common.widget.QkTextView
+                            android:id="@+id/cameraPillFirstName"
+                            style="@style/TextPrimary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="none"
+                            android:maxLines="1"
+                            android:textColor="@color/qd_camera_pill_paper"
+                            android:textSize="14sp"
+                            tools:text="Camille" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cameraPillIncomingExpand"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:maxWidth="320dp"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="8dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="14dp"
+                        android:visibility="gone">
+
+                        <FrameLayout
+                            android:id="@+id/cameraPillExpandAvatar"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/camera_pill_avatar_circle">
+
+                            <dev.octoshrimpy.quik.common.widget.QkTextView
+                                android:id="@+id/cameraPillExpandAvatarInitials"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:ellipsize="none"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:textColor="@color/qd_camera_pill_paper"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                tools:text="CR" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <dev.octoshrimpy.quik.common.widget.QkTextView
+                                android:id="@+id/cameraPillExpandName"
+                                style="@style/TextPrimary"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textColor="@color/qd_camera_pill_paper"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                tools:text="Camille Roux" />
+
+                            <dev.octoshrimpy.quik.common.widget.QkTextView
+                                android:id="@+id/cameraPillExpandPreview"
+                                style="@style/TextSecondary"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:ellipsize="end"
+                                android:gravity="start"
+                                android:maxLines="3"
+                                android:textAlignment="viewStart"
+                                android:textColor="@color/qd_camera_pill_paper"
+                                android:textSize="14sp"
+                                tools:text="Terrasse demain au café de la gare ?" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cameraPillOtpRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:paddingStart="20dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="20dp"
+                        android:paddingBottom="12dp"
+                        android:visibility="gone">
+
+                        <dev.octoshrimpy.quik.common.widget.QkTextView
+                            android:id="@+id/cameraPillOtpCode"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="none"
+                            android:fontFamily="@font/geist"
+                            android:gravity="center"
+                            android:fontFeatureSettings="tnum"
+                            android:letterSpacing="0.08"
+                            android:maxLines="1"
+                            android:textColor="@color/accent"
+                            android:textSize="28sp"
+                            tools:text="482915" />
+
+                        <dev.octoshrimpy.quik.common.widget.QkTextView
+                            android:id="@+id/cameraPillOtpTapHint"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:ellipsize="none"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:text="@string/camera_pill_otp_tap_to_copy"
+                            android:textColor="@color/qd_camera_pill_paper"
+                            android:textSize="14sp" />
+
+                        <ImageView
+                            android:id="@+id/cameraPillCopyIcon"
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:contentDescription="@string/camera_pill_copy_cd"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cameraPillStatusRow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="@dimen/camera_pill_head_height"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingTop="8dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="8dp"
+                        android:visibility="gone">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/cameraPillSendingIcon"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="@string/camera_pill_sending_cd"
+                            android:visibility="gone"
+                            app:srcCompat="@drawable/qd_notif_send" />
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/cameraPillSentCheck"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="@string/camera_pill_sent_cd"
+                            android:visibility="gone"
+                            app:srcCompat="@drawable/qd_check" />
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/cameraPillSendFailedIcon"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="@string/camera_pill_send_failed_cd"
+                            android:visibility="gone"
+                            app:srcCompat="@drawable/qd_notif_failed" />
+
+                        <dev.octoshrimpy.quik.common.widget.QkTextView
+                            android:id="@+id/cameraPillStatusLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:ellipsize="none"
+                            android:maxLines="1"
+                            android:textColor="@color/qd_camera_pill_paper"
+                            android:textSize="14sp"
+                            tools:text="Envoi…" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cameraPillOtpCopiedRow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="@dimen/camera_pill_head_height"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingTop="8dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="8dp"
+                        android:visibility="gone">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/cameraPillOtpCopiedIcon"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="@string/camera_pill_copied_cd"
+                            app:srcCompat="@drawable/qd_check" />
+
+                        <dev.octoshrimpy.quik.common.widget.QkTextView
+                            android:id="@+id/cameraPillOtpCopiedLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:ellipsize="none"
+                            android:maxLines="1"
+                            android:text="@string/camera_pill_code_copied_label"
+                            android:textColor="@color/qd_camera_pill_paper"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </FrameLayout>
+
+                <LinearLayout
+                    android:id="@+id/cameraPillCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:gravity="start"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="16dp"
+                    android:visibility="gone"
+                    tools:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:id="@+id/cameraPillCardAvatar"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/camera_pill_avatar_circle">
+
+                            <dev.octoshrimpy.quik.common.widget.QkTextView
+                                android:id="@+id/cameraPillCardAvatarInitials"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:ellipsize="none"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:textColor="@color/qd_camera_pill_paper"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                tools:text="CR" />
+                        </FrameLayout>
+
+                        <dev.octoshrimpy.quik.common.widget.QkTextView
+                            android:id="@+id/cameraPillCardName"
+                            style="@style/TextPrimary"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:ellipsize="end"
+                            android:gravity="start"
+                            android:maxLines="1"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/qd_camera_pill_paper"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:visibility="gone"
+                            tools:text="Camille Roux"
+                            tools:visibility="visible" />
+                    </LinearLayout>
+
+                    <dev.octoshrimpy.quik.common.widget.QkTextView
+                        android:id="@+id/cameraPillPreview"
+                        style="@style/TextSecondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:ellipsize="end"
+                        android:gravity="start"
+                        android:maxLines="3"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/qd_camera_pill_paper"
+                        android:textSize="14sp"
+                        tools:text="Aperçu du message…" />
+
+                    <dev.octoshrimpy.quik.common.widget.QkTextView
+                        android:id="@+id/cameraPillReply"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/camera_pill_reply_pill"
+                        android:contentDescription="@string/camera_pill_reply_cd"
+                        android:ellipsize="none"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:minHeight="36dp"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:text="@string/camera_pill_reply"
+                        android:textColor="@color/qd_camera_pill_paper"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

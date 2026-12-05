@@ -157,6 +157,9 @@ class SettingsPresenter @Inject constructor(
                     )
                 }
             }
+        disposables += prefs.cameraPillEnabled.asObservable()
+            .subscribe { enabled -> newState { copy(cameraPillEnabled = enabled) } }
+
         disposables += prefs.disableScreenshots.asObservable()
             .subscribe { enabled -> newState { copy(disableScreenshotsEnabled = enabled) } }
 
@@ -234,6 +237,8 @@ class SettingsPresenter @Inject constructor(
                         R.id.mmsSize -> view.showMmsSizePicker()
 
                         R.id.messsageLinkHandling -> view.showMessageLinkHandlingDialogPicker()
+
+                        R.id.cameraPill -> prefs.cameraPillEnabled.set(!prefs.cameraPillEnabled.get())
 
                         R.id.disableScreenshots -> prefs.disableScreenshots.set(!prefs.disableScreenshots.get())
 

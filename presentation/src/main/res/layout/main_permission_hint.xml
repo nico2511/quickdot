@@ -110,7 +110,7 @@
         android:paddingEnd="12dp"
         android:paddingBottom="8dp"
         style="@style/TextStamp"
-        android:textColor="@color/accent"
+        tools:textColor="@color/accent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"

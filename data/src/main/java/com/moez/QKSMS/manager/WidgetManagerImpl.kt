@@ -58,17 +58,19 @@ class WidgetManagerImpl @Inject constructor(private val context: Context, prefs:
     }
 
     override fun updateTheme() {
-        val ids = AppWidgetManager.getInstance(context)
-            .getAppWidgetIds(
-                ComponentName(
-                    context.packageName,
-                    "${nonDebugPackageName(context.packageName)}.feature.widget.WidgetProvider"
-                )
-            )
+        val appWidgetManager = AppWidgetManager.getInstance(context)
+        val basePackage = nonDebugPackageName(context.packageName)
+        val providers = listOf(
+            "$basePackage.feature.widget.WidgetProvider",
+            "$basePackage.feature.widget.WidgetSpeakUnseenProvider",
+        )
 
-        val intent = Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
-
-        BroadcastUtils.sendExplicitBroadcast(context, intent, AppWidgetManager.ACTION_APPWIDGET_UPDATE)
+        for (className in providers) {
+            val ids = appWidgetManager.getAppWidgetIds(ComponentName(context.packageName, className))
+            if (ids.isEmpty()) continue
+            val intent = Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
+            BroadcastUtils.sendExplicitBroadcast(context, intent, AppWidgetManager.ACTION_APPWIDGET_UPDATE)
+        }
     }
 
 }

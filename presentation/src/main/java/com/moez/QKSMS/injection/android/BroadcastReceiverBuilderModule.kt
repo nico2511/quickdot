@@ -21,6 +21,7 @@ package dev.octoshrimpy.quik.injection.android
 import dagger.Module
 import dagger.android.ContributesAndroidInjector
 import dev.octoshrimpy.quik.feature.widget.WidgetProvider
+import dev.octoshrimpy.quik.feature.widget.WidgetSpeakUnseenProvider
 import dev.octoshrimpy.quik.injection.scope.ActivityScope
 import dev.octoshrimpy.quik.receiver.BlockThreadReceiver
 import dev.octoshrimpy.quik.receiver.BootReceiver
@@ -119,5 +120,9 @@ abstract class BroadcastReceiverBuilderModule {
     @ActivityScope
     @ContributesAndroidInjector
     abstract fun bindWidgetProvider(): WidgetProvider
+
+    @ActivityScope
+    @ContributesAndroidInjector
+    abstract fun bindWidgetSpeakUnseenProvider(): WidgetSpeakUnseenProvider
 
 }

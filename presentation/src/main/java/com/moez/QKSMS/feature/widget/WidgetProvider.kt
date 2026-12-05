@@ -30,6 +30,7 @@ import android.os.Bundle
 import android.widget.RemoteViews
 import dagger.android.AndroidInjection
 import dev.octoshrimpy.quik.R
+import dev.octoshrimpy.quik.common.util.AccentPaint
 import dev.octoshrimpy.quik.common.util.Colors
 import dev.octoshrimpy.quik.common.util.extensions.getColorCompat
 import dev.octoshrimpy.quik.feature.compose.ComposeActivity
@@ -111,10 +112,9 @@ class WidgetProvider : AppWidgetProvider() {
         val remoteViews = RemoteViews(context.packageName, R.layout.widget)
 
         val nightModeFlags = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-        val isNightMode = nightModeFlags == Configuration.UI_MODE_NIGHT_YES
+        val systemNight = nightModeFlags == Configuration.UI_MODE_NIGHT_YES
 
-        // Apply colors from theme
-        val night = prefs.night.get() || isNightMode
+        val night = AccentPaint.night(prefs.nightMode.get(), prefs.night.get(), systemNight)
         val black = prefs.black.get()
 
         remoteViews.setInt(R.id.background, "setColorFilter", context.getColorCompat(when {

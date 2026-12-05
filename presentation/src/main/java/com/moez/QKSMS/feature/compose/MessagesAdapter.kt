@@ -20,8 +20,11 @@ package dev.octoshrimpy.quik.feature.compose
 
 import android.animation.ObjectAnimator
 import android.content.Context
+import android.graphics.Color
 import android.graphics.Typeface
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
+import android.graphics.drawable.StateListDrawable
 import android.net.Uri
 import android.os.Build
 import android.text.Layout
@@ -46,6 +49,7 @@ import com.moez.QKSMS.common.QkMediaPlayer
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.base.QkRealmAdapter
 import dev.octoshrimpy.quik.common.base.QkViewHolder
+import dev.octoshrimpy.quik.common.util.AccentPaint
 import dev.octoshrimpy.quik.common.util.AccentStartRuleDrawable
 import dev.octoshrimpy.quik.common.util.BubbleTone
 import dev.octoshrimpy.quik.common.util.Colors
@@ -206,10 +210,11 @@ class MessagesAdapter @Inject constructor(
 
         // Update the selected state
         val rowSelected = isSelected(message.id) || highlight == message.id
-        holder.itemView.isActivated = rowSelected
         val accent = colors.accentForThread(message.threadId)
-        val bubbleCustom = colors.bubbleUsesThreadAccent(message.threadId)
         val night = colors.accentNight()
+        holder.itemView.background = messageRowSelectionBackground(accent, night)
+        holder.itemView.isActivated = rowSelected
+        val bubbleCustom = colors.bubbleUsesThreadAccent(message.threadId)
         val ruleWidth = 3.dpToPx(context)
         holder.itemView.foreground = if (rowSelected) {
             AccentStartRuleDrawable(accent, ruleWidth)
@@ -671,6 +676,14 @@ class MessagesAdapter @Inject constructor(
      * Cache the contacts in a map by the address, because the messages we're binding don't have
      * a reference to the contact.
      */
+    private fun messageRowSelectionBackground(accent: Int, night: Boolean): Drawable {
+        val wash = AccentPaint.selectionWash(accent, night)
+        return StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_activated), ColorDrawable(wash))
+            addState(intArrayOf(), ColorDrawable(Color.TRANSPARENT))
+        }
+    }
+
     private inner class ContactCache : HashMap<String, Recipient?>() {
         override fun get(key: String): Recipient? {
             if (super.get(key)?.isValid != true)

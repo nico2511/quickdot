@@ -29,6 +29,9 @@ import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.QkDialog
 import dev.octoshrimpy.quik.common.base.QkController
 import dev.octoshrimpy.quik.common.util.Colors
+import androidx.annotation.DrawableRes
+import dev.octoshrimpy.quik.common.util.QdIconLayers
+import dev.octoshrimpy.quik.common.util.QdIconLayers.setLayeredQdIcon
 import dev.octoshrimpy.quik.common.util.extensions.animateLayoutChanges
 import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 import dev.octoshrimpy.quik.common.util.extensions.setTint
@@ -94,13 +97,28 @@ class SwipeActionsController : QkController<SwipeActionsControllerBinding, Swipe
     }
 
     override fun render(state: SwipeActionsState) {
+        val theme = colors.theme()
         binding.rightIcon.isVisible = state.rightIcon != 0
-        binding.rightIcon.setImageResource(state.rightIcon)
+        setSwipePreviewIcon(binding.rightIcon, state.rightIcon, theme.textPrimary, theme.theme)
         binding.rightLabel.text = state.rightLabel
 
         binding.leftIcon.isVisible = state.leftIcon != 0
-        binding.leftIcon.setImageResource(state.leftIcon)
+        setSwipePreviewIcon(binding.leftIcon, state.leftIcon, theme.textPrimary, theme.theme)
         binding.leftLabel.text = state.leftLabel
+    }
+
+    private fun setSwipePreviewIcon(icon: android.widget.ImageView, @DrawableRes iconRes: Int, baseTint: Int, accentTint: Int) {
+        if (iconRes == R.drawable.qd_unread) {
+            icon.setLayeredQdIcon(
+                QdIconLayers.unreadAccent.first,
+                QdIconLayers.unreadAccent.second,
+                baseTint,
+                colors.accentColor(),
+            )
+        } else {
+            icon.setImageResource(iconRes)
+            icon.setTint(baseTint)
+        }
     }
 
 }

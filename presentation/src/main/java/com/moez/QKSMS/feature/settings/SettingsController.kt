@@ -40,6 +40,8 @@ import dev.octoshrimpy.quik.common.QkChangeHandler
 import dev.octoshrimpy.quik.common.QkDialog
 import dev.octoshrimpy.quik.common.base.QkController
 import dev.octoshrimpy.quik.common.util.Colors
+import dev.octoshrimpy.quik.common.util.QdIconLayers
+import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
 import dev.octoshrimpy.quik.common.util.extensions.animateLayoutChanges
 import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 import dev.octoshrimpy.quik.common.util.extensions.setVisible
@@ -144,6 +146,12 @@ class SettingsController : QkController<SettingsControllerBinding, SettingsView,
 
     override fun render(state: SettingsState) {
         val accent = colors.paintedAccent(state.theme)
+        binding.theme.setLayeredIcon(
+            QdIconLayers.swatchAccent.first,
+            QdIconLayers.swatchAccent.second,
+            context.resolveThemeColor(android.R.attr.textColorSecondary),
+            accent,
+        )
         binding.theme.findViewById<View>(R.id.themePreview)?.setBackgroundTint(accent)
         val accentLabel = colors.accentLabel(state.theme)
         binding.theme.summary = context.getString(

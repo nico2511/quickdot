@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quickdot : icône pixel 24 dp, trait 2 dp. Calque d'accent : teinter avec la couleur d'accent choisie dans l'app, par code ou android:tint (aucune couleur d'accent codée). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M16,10h4v4h-4z" />
+</vector>

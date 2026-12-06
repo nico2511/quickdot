@@ -234,7 +234,13 @@
     <string name="scheduled_options_title">Message programmé</string>
     <string name="attachment_missing">Manquant</string>
     <string name="settings_category_appearance">Apparence</string>
+    <string name="settings_category_conversation_display">Affichage des conversations</string>
     <string name="settings_category_general">Général</string>
+    <string name="settings_chronologie_moments_title">Chronologie en moments</string>
+    <string name="settings_chronologie_moments_summary">Découpe le fil en séances, avec en-têtes de jour et silences typographiques entre les moments.</string>
+    <string name="thread_day_today">Aujourd\'hui</string>
+    <string name="thread_day_yesterday">Hier</string>
+    <string name="thread_session_meta">%1$s – %2$s · %3$d msg</string>
     <string name="settings_category_qkreply">Réponse QK</string>
     <string name="settings_theme_title">Accent</string>
     <string name="settings_night_title">Mode nuit</string>

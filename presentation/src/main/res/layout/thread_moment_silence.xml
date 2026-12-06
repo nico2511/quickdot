@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp">
+
+    <dev.octoshrimpy.quik.common.widget.QkTextView
+        android:id="@+id/momentSilenceLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:fontFamily="@font/space_mono"
+        android:gravity="center"
+        android:textAlignment="center"
+        android:textColor="?android:attr/textColorTertiary"
+        app:fontFamily="@font/space_mono"
+        app:textSize="tertiary"
+        tools:text="1 j sans message" />
+
+</FrameLayout>

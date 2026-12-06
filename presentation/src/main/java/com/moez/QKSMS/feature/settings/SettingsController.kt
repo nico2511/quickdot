@@ -205,6 +205,8 @@ class SettingsController : QkController<SettingsControllerBinding, SettingsView,
         binding.messsageLinkHandling.summary = state.messageLinkHandlingSummary
         messageLinkHandlingDialog.adapter.selectedItem = state.messageLinkHandlingId
 
+        binding.chronologieMoments.checkbox?.isChecked = state.chronologieMomentsEnabled
+
         binding.cameraPill.checkbox?.isChecked = state.cameraPillEnabled
 
         binding.disableScreenshots.checkbox?.isChecked = state.disableScreenshotsEnabled

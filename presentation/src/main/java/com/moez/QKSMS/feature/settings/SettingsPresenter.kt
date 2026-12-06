@@ -157,6 +157,9 @@ class SettingsPresenter @Inject constructor(
                     )
                 }
             }
+        disposables += prefs.chronologieMoments.asObservable()
+            .subscribe { enabled -> newState { copy(chronologieMomentsEnabled = enabled) } }
+
         disposables += prefs.cameraPillEnabled.asObservable()
             .subscribe { enabled -> newState { copy(cameraPillEnabled = enabled) } }
 
@@ -237,6 +240,8 @@ class SettingsPresenter @Inject constructor(
                         R.id.mmsSize -> view.showMmsSizePicker()
 
                         R.id.messsageLinkHandling -> view.showMessageLinkHandlingDialogPicker()
+
+                        R.id.chronologieMoments -> prefs.chronologieMoments.set(!prefs.chronologieMoments.get())
 
                         R.id.cameraPill -> prefs.cameraPillEnabled.set(!prefs.cameraPillEnabled.get())
 

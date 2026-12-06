@@ -28,18 +28,37 @@
         tools:src="@drawable/qd_play"
         tools:visibility="visible" />
 
-    <dev.octoshrimpy.quik.common.widget.QkTextView
-        android:id="@+id/galleryFileLabel"
+    <LinearLayout
+        android:id="@+id/galleryFallbackContent"
         android:layout_width="52dp"
         android:layout_height="52dp"
-        android:ellipsize="end"
-        android:fontFamily="@font/space_mono"
         android:gravity="center"
-        android:maxLines="2"
-        android:padding="4dp"
-        android:textColor="?android:attr/textColorSecondary"
-        android:textSize="9sp"
+        android:orientation="vertical"
+        android:paddingHorizontal="4dp"
+        android:paddingVertical="6dp"
         android:visibility="gone"
-        app:fontFamily="@font/space_mono"
-        tools:text="pdf" />
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/galleryFallbackIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            app:tint="?android:attr/textColorSecondary"
+            tools:src="@drawable/qd_person" />
+
+        <dev.octoshrimpy.quik.common.widget.QkTextView
+            android:id="@+id/galleryFileLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/space_mono"
+            android:gravity="center_horizontal"
+            android:maxLines="1"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="8sp"
+            app:fontFamily="@font/space_mono"
+            tools:text="carte" />
+    </LinearLayout>
 </FrameLayout>

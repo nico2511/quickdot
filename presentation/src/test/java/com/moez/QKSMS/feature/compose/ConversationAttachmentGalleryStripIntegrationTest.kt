@@ -63,7 +63,7 @@ class ConversationAttachmentGalleryStripIntegrationTest {
         assertEquals(1, bind.galleryItems.size)
         assertTrue(bind.show)
         assertEquals(View.VISIBLE, strip.root.visibility)
-        assertEquals(View.VISIBLE, strip.galleryLabel.visibility)
+        assertEquals(View.VISIBLE, strip.galleryStripLabel.visibility)
         assertTrue(strip.galleryCapsuleRow.childCount >= 1)
     }
 

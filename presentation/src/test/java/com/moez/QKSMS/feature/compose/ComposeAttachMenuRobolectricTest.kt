@@ -65,6 +65,25 @@ class ComposeAttachMenuRobolectricTest {
     }
 
     @Test
+    fun attachMenu_galleryMenuLabel_matchesOtherLabelChrome() {
+        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        activity.setTheme(R.style.AppTheme_Black)
+        val root =
+            LayoutInflater.from(activity).inflate(R.layout.compose_activity, null, false)
+                as ConstraintLayout
+        val binding = ComposeActivityBinding.bind(root)
+        val onSurface = Color.WHITE
+        ComposeAttachMenuChrome.applyTheme(binding, onSurface)
+
+        val contactFill = ComposeAttachMenuChrome.backgroundFillAlpha(binding.contactLabel)
+        val galleryFill = ComposeAttachMenuChrome.backgroundFillAlpha(binding.galleryLabel)
+        assertEquals(binding.contactLabel.currentTextColor, binding.galleryLabel.currentTextColor)
+        assertEquals(contactFill, galleryFill)
+        assertEquals(1f, binding.galleryLabel.alpha)
+        assertTrue(galleryFill >= 255)
+    }
+
+    @Test
     fun attachMenu_closed_plusIcon() {
         val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
         activity.setTheme(R.style.AppTheme)

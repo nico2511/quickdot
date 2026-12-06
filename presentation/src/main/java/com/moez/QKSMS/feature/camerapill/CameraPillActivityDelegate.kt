@@ -12,6 +12,8 @@ import com.uber.autodispose.android.lifecycle.AndroidLifecycleScopeProvider
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.camerapill.CameraPillBridge
 import dev.octoshrimpy.quik.common.Navigator
+import dev.octoshrimpy.quik.common.util.Colors
+import dev.octoshrimpy.quik.common.util.FontProvider
 import dev.octoshrimpy.quik.util.Preferences
 import javax.inject.Inject
 
@@ -23,6 +25,8 @@ class CameraPillActivityDelegate @Inject constructor(
     private val bridge: CameraPillBridge,
     private val navigator: Navigator,
     private val calibrationPreferences: CameraPillCalibrationPreferences,
+    private val colors: Colors,
+    private val fontProvider: FontProvider,
 ) {
 
     private var overlay: CameraPillOverlay? = null
@@ -59,6 +63,7 @@ class CameraPillActivityDelegate @Inject constructor(
             )
         }
         decor.addView(pill)
+        pill.bindIslandTheme(colors, fontProvider)
         overlay = pill
         val statusBar = CameraPillStatusBarCoordinator(activity)
         statusBarCoordinator = statusBar

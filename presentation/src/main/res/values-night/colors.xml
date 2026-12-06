@@ -28,8 +28,9 @@
     <color name="bubbleColor80">#CC2A2A2A</color>
     <color name="attachMenuScrim">#99000000</color>
 
-    <color name="qd_camera_pill_ink">#FFFFFF</color>
-    <color name="qd_camera_pill_paper">#111111</color>
+    <!-- Island stays ink-black in every mode; paper is always light on the island. -->
+    <color name="qd_camera_pill_ink">#000000</color>
+    <color name="qd_camera_pill_paper">#F7F6F2</color>
     <color name="qd_camera_pill_error">#FF5C5C</color>
 
     <!-- Monochrome speaker inks. #111111 initials stay at 10:1 or better. -->

@@ -55,6 +55,7 @@ data class SettingsState(
     val maxMmsSizeId: Int = 100,
     val messageLinkHandlingSummary: String = "Ask before opening",
     val messageLinkHandlingId: Int = 2,
+    val chronologieMomentsEnabled: Boolean = false,
     val cameraPillEnabled: Boolean = false,
     val disableScreenshotsEnabled: Boolean = false,
     val syncProgress: SyncRepository.SyncProgress = SyncRepository.SyncProgress.Idle

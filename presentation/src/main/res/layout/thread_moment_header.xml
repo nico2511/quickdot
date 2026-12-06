@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    tools:ignore="Overdraw">
+
+    <dev.octoshrimpy.quik.common.widget.QkTextView
+        android:id="@+id/momentDay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/doto_bold"
+        android:gravity="center"
+        android:textAlignment="center"
+        android:textColor="?android:attr/textColorSecondary"
+        app:fontFamily="@font/doto_bold"
+        app:textSize="secondary"
+        tools:text="Aujourd'hui · lundi 6 décembre" />
+
+    <dev.octoshrimpy.quik.common.widget.QkTextView
+        android:id="@+id/momentMeta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:fontFamily="@font/space_mono"
+        android:gravity="center"
+        android:textAlignment="center"
+        android:textColor="?android:attr/textColorTertiary"
+        app:fontFamily="@font/space_mono"
+        app:textSize="tertiary"
+        tools:text="18:02 – 18:31 · 9 msg" />
+
+</LinearLayout>

@@ -160,7 +160,7 @@ class Preferences @Inject constructor(
 
     val autoDeduplicate = rxPrefs.getBoolean("autoDeduplicateMessages", false)
 
-    /** « Chronologie en moments » (fil découpé en séances) — non exposé dans Réglages tant que la partie UI n’est pas livrée. */
+    /** « Chronologie en moments » : séances dans le fil (réglage utilisateur, désactivé par défaut). */
     val chronologieMoments = rxPrefs.getBoolean("chronologieMoments", false)
 
     init {

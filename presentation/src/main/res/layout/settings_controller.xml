@@ -196,6 +196,19 @@
 
         <dev.octoshrimpy.quik.common.widget.QkTextView
             style="@style/PreferenceCategory"
+            android:text="@string/settings_category_conversation_display" />
+
+        <dev.octoshrimpy.quik.common.widget.PreferenceView
+            android:id="@+id/chronologieMoments"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/qd_history"
+            app:summary="@string/settings_chronologie_moments_summary"
+            app:title="@string/settings_chronologie_moments_title"
+            app:widget="@layout/settings_switch_widget" />
+
+        <dev.octoshrimpy.quik.common.widget.QkTextView
+            style="@style/PreferenceCategory"
             android:text="@string/settings_category_general" />
 
         <dev.octoshrimpy.quik.common.widget.PreferenceView

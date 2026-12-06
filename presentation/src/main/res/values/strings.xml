@@ -312,7 +312,13 @@
     <string name="attachment_missing">Missing</string>
 
     <string name="settings_category_appearance">Appearance</string>
+    <string name="settings_category_conversation_display">Conversation display</string>
     <string name="settings_category_general">General</string>
+    <string name="settings_chronologie_moments_title">Timeline in moments</string>
+    <string name="settings_chronologie_moments_summary">Group the thread into sessions with day headers and quiet gaps between them.</string>
+    <string name="thread_day_today">Today</string>
+    <string name="thread_day_yesterday">Yesterday</string>
+    <string name="thread_session_meta">%1$s – %2$s · %3$d msg</string>
     <string name="settings_category_about">App</string>
     <string name="settings_category_qkreply">QK Reply</string>
 

@@ -92,7 +92,7 @@ abstract class QkRealmAdapter<T : RealmModel, VH : QkViewHolder> : RealmRecycler
         notifyDataSetChanged()
     }
 
-    fun toggleSelectAll() {
+    open fun toggleSelectAll() {
         val needToSelectAll = (selection.size != itemCount)
 
         selection.clear()

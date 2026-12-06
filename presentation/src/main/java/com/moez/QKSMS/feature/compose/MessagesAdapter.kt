@@ -44,6 +44,7 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import androidx.recyclerview.widget.RecyclerView
 import com.jakewharton.rxbinding2.view.clicks
 import com.moez.QKSMS.common.QkMediaPlayer
 import dev.octoshrimpy.quik.R
@@ -74,7 +75,12 @@ import dev.octoshrimpy.quik.extensions.truncateWithEllipses
 import dev.octoshrimpy.quik.feature.compose.BubbleUtils.canGroup
 import dev.octoshrimpy.quik.feature.compose.BubbleUtils.getBubble
 import dev.octoshrimpy.quik.feature.compose.part.PartsAdapter
+import dev.octoshrimpy.quik.feature.compose.sessions.MessagesThreadRows
+import dev.octoshrimpy.quik.feature.compose.sessions.ThreadMomentRowBinder
+import dev.octoshrimpy.quik.feature.compose.sessions.ThreadSessionEngine
 import dev.octoshrimpy.quik.feature.extensions.isEmojiOnly
+import dev.octoshrimpy.quik.databinding.ThreadMomentHeaderBinding
+import dev.octoshrimpy.quik.databinding.ThreadMomentSilenceBinding
 import dev.octoshrimpy.quik.model.Conversation
 import dev.octoshrimpy.quik.model.Message
 import dev.octoshrimpy.quik.model.Recipient
@@ -85,6 +91,7 @@ import dev.octoshrimpy.quik.util.Preferences
 import io.reactivex.disposables.Disposable
 import io.reactivex.subjects.PublishSubject
 import io.reactivex.subjects.Subject
+import io.realm.RealmChangeListener
 import io.realm.RealmResults
 import java.util.*
 import java.util.concurrent.TimeUnit
@@ -111,6 +118,8 @@ class MessagesAdapter @Inject constructor(
     companion object {
         private const val VIEW_TYPE_MESSAGE_IN = 0
         private const val VIEW_TYPE_MESSAGE_OUT = 1
+        private const val VIEW_TYPE_MOMENT_HEADER = 2
+        private const val VIEW_TYPE_MOMENT_SILENCE = 3
 
         private const val MAX_MESSAGE_DISPLAY_LENGTH = 5000
     }
@@ -131,8 +140,25 @@ class MessagesAdapter @Inject constructor(
             field = value
             contactCache.clear()
 
+            detachMomentListener()
             updateData(value?.second)
+            attachMomentListener(value?.second)
+            rebuildThreadRows()
         }
+
+    private val momentRowBinder = ThreadMomentRowBinder(context, dateFormatter)
+    private var threadPlan: MessagesThreadRows.Plan = MessagesThreadRows.Plan(
+        useLegacyMessageList = true,
+        rows = emptyList(),
+    )
+    private var messageById: Map<Long, Message> = emptyMap()
+    private var attachedRealm: RealmResults<Message>? = null
+    private var lastChronologieEnabled: Boolean? = null
+
+    private val momentRealmListener = RealmChangeListener<RealmResults<Message>> {
+        rebuildThreadRows()
+        notifyDataSetChanged()
+    }
 
     /**
      * Safely return the conversation, if available
@@ -148,9 +174,103 @@ class MessagesAdapter @Inject constructor(
 
     private val audioState = AudioState()
 
+    private fun chronologieMomentsEnabled(): Boolean = prefs.chronologieMoments.get()
+
+    private fun syncChronologieMode() {
+        val enabled = chronologieMomentsEnabled()
+        if (lastChronologieEnabled == enabled) return
+        lastChronologieEnabled = enabled
+        if (enabled) {
+            attachMomentListener(data?.second)
+        } else {
+            detachMomentListener()
+        }
+        rebuildThreadRows()
+        notifyDataSetChanged()
+    }
+
+    private fun attachMomentListener(results: RealmResults<Message>?) {
+        if (!chronologieMomentsEnabled()) return
+        attachedRealm = results
+        results?.addChangeListener(momentRealmListener)
+    }
+
+    private fun detachMomentListener() {
+        attachedRealm?.removeChangeListener(momentRealmListener)
+        attachedRealm = null
+    }
+
+    private fun rebuildThreadRows() {
+        if (!chronologieMomentsEnabled()) {
+            threadPlan = MessagesThreadRows.Plan(useLegacyMessageList = true, rows = emptyList())
+            messageById = emptyMap()
+            return
+        }
+        val results = data?.second?.takeIf { it.isLoaded && it.isValid } ?: run {
+            threadPlan = MessagesThreadRows.Plan(useLegacyMessageList = true, rows = emptyList())
+            return
+        }
+        val slices = ArrayList<ThreadSessionEngine.MessageSlice>(results.size)
+        val byId = HashMap<Long, Message>(results.size)
+        for (i in 0 until results.size) {
+            val message = results[i] ?: continue
+            if (!message.isValid) continue
+            slices += ThreadSessionEngine.MessageSlice(message.id, message.date, message.isMe())
+            byId[message.id] = message
+        }
+        messageById = byId
+        val todayStart = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        threadPlan = MessagesThreadRows.build(
+            chronologieMoments = true,
+            messages = slices,
+            nowMillis = System.currentTimeMillis(),
+            todayStartMillis = todayStart,
+            formatTime = dateFormatter::getTimestamp,
+            formatSessionDayTitle = { _, isToday ->
+                if (isToday) context.getString(R.string.thread_day_today) else ""
+            },
+            silenceLabel = momentRowBinder::silenceLabel,
+        )
+    }
+
+    private fun threadRowAt(position: Int): ThreadSessionEngine.Row? =
+        threadPlan.rows.getOrNull(position)
+
+    private fun messageRowAt(position: Int): ThreadSessionEngine.Row.Message? =
+        MessagesThreadRows.messageRowAt(threadPlan, position)
+
+    private fun adjacentMessage(position: Int, direction: Int): Message? {
+        if (threadPlan.useLegacyMessageList) {
+            val nextPos = position + direction
+            return if (nextPos in 0 until itemCount) getItem(nextPos) else null
+        }
+        var p = position + direction
+        while (p in 0 until itemCount) {
+            messageRowAt(p)?.let { return messageById[it.slice.id] }
+            p += direction
+        }
+        return null
+    }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): QkViewHolder {
         // Use the parent's context to inflate the layout, otherwise link clicks will crash the app
         val inflater = LayoutInflater.from(parent.context)
+
+        when (viewType) {
+            VIEW_TYPE_MOMENT_HEADER -> {
+                val binding = ThreadMomentHeaderBinding.inflate(inflater, parent, false)
+                return QkViewHolder(binding.root)
+            }
+            VIEW_TYPE_MOMENT_SILENCE -> {
+                val binding = ThreadMomentSilenceBinding.inflate(inflater, parent, false)
+                return QkViewHolder(binding.root)
+            }
+        }
 
         val view: View
         val body: TextView
@@ -206,9 +326,25 @@ class MessagesAdapter @Inject constructor(
     }
 
     override fun onBindViewHolder(holder: QkViewHolder, position: Int) {
+        if (!threadPlan.useLegacyMessageList) {
+            when (val row = threadRowAt(position)) {
+                is ThreadSessionEngine.Row.SessionHeader -> {
+                    momentRowBinder.bindHeader(holder.itemView, row)
+                    return
+                }
+                is ThreadSessionEngine.Row.Silence -> {
+                    momentRowBinder.bindSilence(holder.itemView, row)
+                    return
+                }
+                is ThreadSessionEngine.Row.Message -> Unit
+                is ThreadSessionEngine.Row.SansReponse, null -> return
+            }
+        }
+
         val message = getItem(position) ?: return
-        val previous = if (position == 0) null else getItem(position - 1)
-        val next = if (position == itemCount - 1) null else getItem(position + 1)
+        val previous = adjacentMessage(position, -1)
+        val next = adjacentMessage(position, 1)
+        val momentChrome = messageRowAt(position)?.chrome
 
         // Update the selected state
         val rowSelected = isSelected(message.id) || highlight == message.id
@@ -391,14 +527,18 @@ class MessagesAdapter @Inject constructor(
         // Bind the timestamp
         val subscription = subs.find { it.subscriptionId == message.subId }
 
+        val showTimestamp = if (momentChrome?.isFirstInSession == true) {
+            false
+        } else {
+            ((message.date - (previous?.date ?: 0))
+                .millisecondsToMinutes() >= BubbleUtils.TIMESTAMP_THRESHOLD) ||
+                (message.subId != previous?.subId) &&
+                (subscription != null)
+        }
+
         timestamp.apply {
             text = dateFormatter.getMessageTimestamp(message.date)
-            setVisible(
-                    ((message.date - (previous?.date ?: 0))
-                        .millisecondsToMinutes() >= BubbleUtils.TIMESTAMP_THRESHOLD) ||
-                            (message.subId != previous?.subId) &&
-                            (subscription != null)
-            )
+            setVisible(showTimestamp)
             applyDateBand(this)
         }
 
@@ -639,16 +779,70 @@ class MessagesAdapter @Inject constructor(
         }
     }
 
+    override fun getItemCount(): Int {
+        syncChronologieMode()
+        if (!threadPlan.useLegacyMessageList) {
+            if (threadPlan.rows.isEmpty() && data?.second?.isLoaded == true) {
+                rebuildThreadRows()
+            }
+            return threadPlan.rows.size
+        }
+        return super.getItemCount()
+    }
+
+    override fun getItem(index: Int): Message? {
+        if (threadPlan.useLegacyMessageList) return super.getItem(index)
+        val row = messageRowAt(index) ?: return null
+        return messageById[row.slice.id]
+    }
+
     override fun getItemId(position: Int): Long {
+        if (!threadPlan.useLegacyMessageList) {
+            return threadRowAt(position)?.stableId ?: -1
+        }
         return getItem(position)?.id ?: -1
     }
 
     override fun getItemViewType(position: Int): Int {
+        if (!threadPlan.useLegacyMessageList) {
+            return when (threadRowAt(position)) {
+                is ThreadSessionEngine.Row.SessionHeader -> VIEW_TYPE_MOMENT_HEADER
+                is ThreadSessionEngine.Row.Silence -> VIEW_TYPE_MOMENT_SILENCE
+                is ThreadSessionEngine.Row.Message -> {
+                    val message = getItem(position) ?: return -1
+                    when (message.isMe()) {
+                        true -> VIEW_TYPE_MESSAGE_OUT
+                        false -> VIEW_TYPE_MESSAGE_IN
+                    }
+                }
+                else -> -1
+            }
+        }
         val message = getItem(position) ?: return -1
         return when (message.isMe()) {
             true -> VIEW_TYPE_MESSAGE_OUT
             false -> VIEW_TYPE_MESSAGE_IN
         }
+    }
+
+    override fun onDetachedFromRecyclerView(recyclerView: RecyclerView) {
+        detachMomentListener()
+        super.onDetachedFromRecyclerView(recyclerView)
+    }
+
+    override fun toggleSelectAll() {
+        if (threadPlan.useLegacyMessageList) {
+            super.toggleSelectAll()
+            return
+        }
+        val messageIds = threadPlan.rows.filterIsInstance<ThreadSessionEngine.Row.Message>()
+            .map { it.slice.id }
+        val allSelected = messageIds.isNotEmpty() && messageIds.all { isSelected(it) }
+        clearSelection()
+        if (!allSelected) {
+            messageIds.forEach { toggleSelection(it, force = true) }
+        }
+        notifyDataSetChanged()
     }
 
     fun expandMessages(messageIds: List<Long>, expand: Boolean) {

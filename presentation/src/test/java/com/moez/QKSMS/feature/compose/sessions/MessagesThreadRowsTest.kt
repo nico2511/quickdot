@@ -22,7 +22,8 @@ class MessagesThreadRowsTest {
       todayStartMillis = t0,
       formatTime = { "12:00" },
       formatSessionDayTitle = { _, _ -> "" },
-      silenceLabel = ThreadSessionEngine::defaultSilenceLabel,
+      silenceLabel = { "" },
+      marginMinutesLabel = { "+$it min" },
     )
     assertTrue(plan.useLegacyMessageList)
     assertTrue(plan.rows.isEmpty())
@@ -43,7 +44,8 @@ class MessagesThreadRowsTest {
       todayStartMillis = t0,
       formatTime = { "12:00" },
       formatSessionDayTitle = { _, _ -> "" },
-      silenceLabel = ThreadSessionEngine::defaultSilenceLabel,
+      silenceLabel = { "" },
+      marginMinutesLabel = { "+$it min" },
     )
     assertFalse(plan.useLegacyMessageList)
     assertEquals(

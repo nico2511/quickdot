@@ -14,7 +14,6 @@ object ThreadSessionEngine {
 
     const val SESSION_GAP_MS = 52L * 60 * 1000L
     private const val WEEK_MS = 7L * 24 * 60 * 60 * 1000L
-    private const val NIGHT_GAP_MS = 8L * 60 * 60 * 1000L
 
     data class MessageSlice(
         val id: Long,
@@ -73,6 +72,7 @@ object ThreadSessionEngine {
         formatTime: (Long) -> String,
         formatSessionDayTitle: (Long, Boolean) -> String,
         silenceLabel: (Long) -> String,
+        marginMinutesLabel: (Int) -> String,
     ): List<Row> {
         if (messages.isEmpty()) return emptyList()
 
@@ -107,7 +107,7 @@ object ThreadSessionEngine {
                         val deltaMs = slice.dateMillis - prev.dateMillis
                         if (deltaMs >= 2 * 60_000) {
                             val deltaMin = max(1, (deltaMs / 60_000.0).roundToInt())
-                            "+$deltaMin min"
+                            marginMinutesLabel(deltaMin)
                         } else {
                             ""
                         }
@@ -167,21 +167,5 @@ object ThreadSessionEngine {
 
     fun silenceHeightDp(gapMillis: Long): Int {
         return if (gapMillis >= WEEK_MS) 48 else 28
-    }
-
-    fun defaultSilenceLabel(gapMillis: Long): String {
-        val days = gapMillis / (24 * 3_600_000L)
-        return when {
-            days >= 7 -> "${days} j sans message"
-            days >= 1 -> "${days} j sans message"
-            gapMillis >= NIGHT_GAP_MS -> {
-                val hours = max(1, (gapMillis / 3_600_000L).toInt())
-                "$hours h nuit"
-            }
-            else -> {
-                val hours = max(1, (gapMillis / 3_600_000L).toInt())
-                "$hours h"
-            }
-        }
     }
 }

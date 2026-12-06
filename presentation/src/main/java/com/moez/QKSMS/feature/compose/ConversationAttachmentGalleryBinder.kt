@@ -6,7 +6,9 @@ package dev.octoshrimpy.quik.feature.compose
 import android.content.Context
 import android.net.Uri
 import android.view.LayoutInflater
+import android.view.View
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.isVisible
 import com.moez.QKSMS.contentproviders.MmsPartProvider
@@ -32,7 +34,7 @@ class ConversationAttachmentGalleryBinder @Inject constructor(
             return
         }
         val cellContext = strip.root.context
-        strip.galleryLabel.setText(R.string.compose_gallery_label)
+        strip.galleryStripLabel.setText(R.string.compose_gallery_label)
         strip.galleryRule.setVisible(true)
         strip.galleryCapsuleRow.removeAllViews()
         val inflater = LayoutInflater.from(cellContext)
@@ -42,12 +44,14 @@ class ConversationAttachmentGalleryBinder @Inject constructor(
             val cell = inflater.inflate(R.layout.conversation_attachment_gallery_item, strip.galleryCapsuleRow, false)
             val thumb = cell.findViewById<ImageView>(R.id.galleryThumb)
             val icon = cell.findViewById<ImageView>(R.id.galleryKindIcon)
+            val fallbackContent = cell.findViewById<LinearLayout>(R.id.galleryFallbackContent)
+            val fallbackIcon = cell.findViewById<ImageView>(R.id.galleryFallbackIcon)
             val fileLabel = cell.findViewById<TextView>(R.id.galleryFileLabel)
             when (item.kind) {
                 ConversationAttachmentGallery.ThumbKind.IMAGE,
                 ConversationAttachmentGallery.ThumbKind.VIDEO,
                 -> {
-                    fileLabel.isVisible = false
+                    fallbackContent.isVisible = false
                     thumb.isVisible = true
                     icon.isVisible = item.kind == ConversationAttachmentGallery.ThumbKind.VIDEO
                     if (item.kind == ConversationAttachmentGallery.ThumbKind.VIDEO) {
@@ -67,13 +71,16 @@ class ConversationAttachmentGalleryBinder @Inject constructor(
                     }
                 }
                 ConversationAttachmentGallery.ThumbKind.AUDIO -> bindIconCell(
-                    thumb, icon, fileLabel, iconTint, R.drawable.qd_volume, item.label,
+                    thumb, icon, fallbackContent, fallbackIcon, fileLabel, iconTint,
+                    R.drawable.qd_volume, item.label,
                 )
                 ConversationAttachmentGallery.ThumbKind.VCARD -> bindIconCell(
-                    thumb, icon, fileLabel, iconTint, R.drawable.qd_person, item.label,
+                    thumb, icon, fallbackContent, fallbackIcon, fileLabel, iconTint,
+                    R.drawable.qd_person, shortFallbackLabel(item.label),
                 )
                 ConversationAttachmentGallery.ThumbKind.FILE -> bindIconCell(
-                    thumb, icon, fileLabel, iconTint, R.drawable.qd_folder, item.label,
+                    thumb, icon, fallbackContent, fallbackIcon, fileLabel, iconTint,
+                    R.drawable.qd_folder, shortFallbackLabel(item.label),
                 )
             }
             cell.setOnClickListener { onItemClick(item) }
@@ -81,9 +88,17 @@ class ConversationAttachmentGalleryBinder @Inject constructor(
         }
     }
 
+    private fun shortFallbackLabel(label: String): String {
+        val trimmed = label.trim()
+        if (trimmed.length <= 6) return trimmed
+        return trimmed.take(5) + "…"
+    }
+
     private fun bindIconCell(
         thumb: ImageView,
         icon: ImageView,
+        fallbackContent: View,
+        fallbackIcon: ImageView,
         fileLabel: TextView,
         iconTint: Int,
         iconRes: Int,
@@ -91,10 +106,11 @@ class ConversationAttachmentGalleryBinder @Inject constructor(
     ) {
         thumb.isVisible = true
         thumb.setImageDrawable(null)
-        fileLabel.isVisible = true
+        icon.isVisible = false
+        fallbackContent.isVisible = true
+        fallbackIcon.setImageResource(iconRes)
+        fallbackIcon.setTint(iconTint)
+        fileLabel.isVisible = label.isNotEmpty()
         fileLabel.text = label
-        icon.isVisible = true
-        icon.setImageResource(iconRes)
-        icon.setTint(iconTint)
     }
 }

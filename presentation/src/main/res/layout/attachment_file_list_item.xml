@@ -18,10 +18,10 @@
   ~ along with QKSMS.  If not, see <http://www.gnu.org/licenses/>.
   -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:background="?attr/bubbleColor">
 
     <FrameLayout
@@ -31,6 +31,8 @@
         android:layout_marginStart="8dp"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="8dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:background="@drawable/rounded_rectangle_4dp">
 
         <ImageView
@@ -50,19 +52,17 @@
             android:visibility="gone"
             tools:visibility="visible" />
 
-    </FrameLayout>
+        <ImageView
+            android:id="@+id/detach"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top|end"
+            android:background="@drawable/square_outline"
+            android:contentDescription="@string/attachment_detach_cd"
+            android:padding="15dp"
+            android:src="@drawable/qd_clear"
+            app:tint="?android:attr/textColorSecondary" />
 
-    <ImageView
-        android:id="@+id/detach"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_gravity="top|end"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="0dp"
-        android:background="@drawable/square_outline"
-        android:contentDescription="@string/attachment_detach_cd"
-        android:padding="12dp"
-        android:src="@drawable/qd_clear"
-        app:tint="?android:attr/textColorSecondary" />
+    </FrameLayout>
 
 </FrameLayout>

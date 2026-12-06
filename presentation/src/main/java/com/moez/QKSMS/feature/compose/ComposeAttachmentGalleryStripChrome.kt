@@ -22,7 +22,7 @@ object ComposeAttachmentGalleryStripChrome {
         step: String,
     ) {
         if (shown) {
-            strip.galleryLabel.visibility = View.VISIBLE
+            strip.galleryStripLabel.visibility = View.VISIBLE
             strip.galleryRule.visibility = View.VISIBLE
             strip.root.apply {
                 visibility = View.VISIBLE
@@ -38,7 +38,7 @@ object ComposeAttachmentGalleryStripChrome {
         } else {
             strip.galleryCapsuleRow.removeAllViews()
             strip.galleryRule.visibility = View.GONE
-            strip.galleryLabel.visibility = View.GONE
+            strip.galleryStripLabel.visibility = View.GONE
             strip.root.apply {
                 visibility = View.GONE
                 minimumHeight = 0

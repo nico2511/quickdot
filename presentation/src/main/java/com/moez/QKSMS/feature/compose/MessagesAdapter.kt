@@ -88,6 +88,7 @@ import dev.octoshrimpy.quik.databinding.MessageListItemInBinding
 import dev.octoshrimpy.quik.databinding.MessageListItemOutBinding
 import dev.octoshrimpy.quik.util.PhoneNumberUtils
 import dev.octoshrimpy.quik.util.Preferences
+import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
 import io.reactivex.subjects.PublishSubject
 import io.reactivex.subjects.Subject
@@ -140,6 +141,7 @@ class MessagesAdapter @Inject constructor(
             field = value
             contactCache.clear()
 
+            lastChronologieEnabled = chronologieMomentsEnabled()
             detachMomentListener()
             updateData(value?.second)
             attachMomentListener(value?.second)
@@ -154,6 +156,7 @@ class MessagesAdapter @Inject constructor(
     private var messageById: Map<Long, Message> = emptyMap()
     private var attachedRealm: RealmResults<Message>? = null
     private var lastChronologieEnabled: Boolean? = null
+    private var chronologiePrefDisposable: Disposable? = null
 
     private val momentRealmListener = RealmChangeListener<RealmResults<Message>> {
         rebuildThreadRows()
@@ -176,14 +179,13 @@ class MessagesAdapter @Inject constructor(
 
     private fun chronologieMomentsEnabled(): Boolean = prefs.chronologieMoments.get()
 
-    private fun syncChronologieMode() {
+    private fun applyChronologiePreferenceChange() {
         val enabled = chronologieMomentsEnabled()
         if (lastChronologieEnabled == enabled) return
         lastChronologieEnabled = enabled
+        detachMomentListener()
         if (enabled) {
             attachMomentListener(data?.second)
-        } else {
-            detachMomentListener()
         }
         rebuildThreadRows()
         notifyDataSetChanged()
@@ -780,11 +782,7 @@ class MessagesAdapter @Inject constructor(
     }
 
     override fun getItemCount(): Int {
-        syncChronologieMode()
         if (!threadPlan.useLegacyMessageList) {
-            if (threadPlan.rows.isEmpty() && data?.second?.isLoaded == true) {
-                rebuildThreadRows()
-            }
             return threadPlan.rows.size
         }
         return super.getItemCount()
@@ -825,7 +823,17 @@ class MessagesAdapter @Inject constructor(
         }
     }
 
+    override fun onAttachedToRecyclerView(recyclerView: RecyclerView) {
+        super.onAttachedToRecyclerView(recyclerView)
+        chronologiePrefDisposable?.dispose()
+        chronologiePrefDisposable = prefs.chronologieMoments.asObservable()
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe { applyChronologiePreferenceChange() }
+    }
+
     override fun onDetachedFromRecyclerView(recyclerView: RecyclerView) {
+        chronologiePrefDisposable?.dispose()
+        chronologiePrefDisposable = null
         detachMomentListener()
         super.onDetachedFromRecyclerView(recyclerView)
     }

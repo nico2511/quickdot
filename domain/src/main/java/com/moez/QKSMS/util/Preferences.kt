@@ -160,6 +160,9 @@ class Preferences @Inject constructor(
 
     val autoDeduplicate = rxPrefs.getBoolean("autoDeduplicateMessages", false)
 
+    /** « Chronologie en moments » (fil découpé en séances) — non exposé dans Réglages tant que la partie UI n’est pas livrée. */
+    val chronologieMoments = rxPrefs.getBoolean("chronologieMoments", false)
+
     init {
         // Migrate from old night mode preference to new one, now that we support android Q night mode
         val nightModeSummary = rxPrefs.getInteger("nightModeSummary")

@@ -7,12 +7,16 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.test.core.app.ApplicationProvider
 import com.f2prateek.rx.preferences2.RxSharedPreferences
 import dev.octoshrimpy.quik.R
+import dev.octoshrimpy.quik.billing.PlayStyleEnforcement
 import dev.octoshrimpy.quik.camerapill.CameraPillBridgeImpl
 import dev.octoshrimpy.quik.common.Navigator
+import dev.octoshrimpy.quik.common.util.Colors
+import dev.octoshrimpy.quik.common.util.FontProvider
 import dev.octoshrimpy.quik.injection.AppComponentManager
 import dev.octoshrimpy.quik.manager.ActiveConversationManager
 import dev.octoshrimpy.quik.test.RobolectricQKApplication
 import dev.octoshrimpy.quik.util.Preferences
+import dev.octoshrimpy.quik.util.ProBillingHook
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Before
@@ -30,6 +34,8 @@ class CameraPillActivityDelegateAttachTest {
     private lateinit var prefs: Preferences
     private lateinit var sharedPrefs: android.content.SharedPreferences
     private lateinit var bridge: CameraPillBridgeImpl
+    private lateinit var colors: Colors
+    private lateinit var fontProvider: FontProvider
 
     @Before
     fun setUp() {
@@ -42,17 +48,24 @@ class CameraPillActivityDelegateAttachTest {
             override fun setActiveConversation(threadId: Long?) = Unit
             override fun getActiveConversation(): Long? = null
         })
+        val prefsForColors = Preferences(context, RxSharedPreferences.create(sharedPrefs), sharedPrefs)
+        colors = Colors(context, prefsForColors, ProBillingHook(prefsForColors, PlayStyleEnforcement()))
+        fontProvider = FontProvider(context)
     }
+
+    private fun delegate() = CameraPillActivityDelegate(
+        prefs = prefs,
+        bridge = bridge,
+        navigator = Navigator(context),
+        calibrationPreferences = CameraPillCalibrationPreferences(context),
+        colors = colors,
+        fontProvider = fontProvider,
+    )
 
     @Test
     fun attachIfEnabled_settingOff_doesNotAddOverlay() {
         sharedPrefs.edit().putBoolean("cameraPillEnabled", false).apply()
-        val delegate = CameraPillActivityDelegate(
-            prefs = prefs,
-            bridge = bridge,
-            navigator = Navigator(context),
-            calibrationPreferences = CameraPillCalibrationPreferences(context),
-        )
+        val delegate = delegate()
         val activity = Robolectric.buildActivity(AppCompatActivity::class.java).setup().get()
         delegate.attachIfEnabled(activity)
         val decor = activity.window.decorView as ViewGroup
@@ -63,12 +76,7 @@ class CameraPillActivityDelegateAttachTest {
     @Test
     fun attachIfEnabled_settingOn_addsDecorOverlay() {
         sharedPrefs.edit().putBoolean("cameraPillEnabled", true).apply()
-        val delegate = CameraPillActivityDelegate(
-            prefs = prefs,
-            bridge = bridge,
-            navigator = Navigator(context),
-            calibrationPreferences = CameraPillCalibrationPreferences(context),
-        )
+        val delegate = delegate()
         val activity = Robolectric.buildActivity(AppCompatActivity::class.java).setup().get()
         delegate.attachIfEnabled(activity)
         val decor = activity.window.decorView as ViewGroup

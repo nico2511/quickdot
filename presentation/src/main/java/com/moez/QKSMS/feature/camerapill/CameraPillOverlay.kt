@@ -42,6 +42,8 @@ import dev.octoshrimpy.quik.camerapill.CameraPillController
 import dev.octoshrimpy.quik.camerapill.CameraPillEvent
 import dev.octoshrimpy.quik.camerapill.CutoutPathBounds
 import dev.octoshrimpy.quik.camerapill.CutoutRect
+import dev.octoshrimpy.quik.common.util.Colors
+import dev.octoshrimpy.quik.common.util.FontProvider
 import dev.octoshrimpy.quik.databinding.CameraPillOverlayBinding
 import kotlin.math.abs
 import io.reactivex.Observable
@@ -75,6 +77,8 @@ class CameraPillOverlay @JvmOverloads constructor(
     private var onOtpCopied: ((Long) -> Unit)? = null
     private var latest: CameraPillController.UiModel = CameraPillController.UiModel()
     private var snackbarAnchor: View? = null
+    private var islandColors: Colors? = null
+    private var islandFonts: FontProvider? = null
     private var hostWidthPx = 0
     private var hostHeightPx = 0
     var calibrationPreferences: CameraPillCalibrationPreferences? = null
@@ -559,6 +563,16 @@ class CameraPillOverlay @JvmOverloads constructor(
         val visible = placement.showRing
         binding.cameraPillTouch.isVisible = visible
         binding.cameraPillRing.isVisible = visible
+    }
+
+    fun bindIslandTheme(colors: Colors, fontProvider: FontProvider) {
+        islandColors = colors
+        islandFonts = fontProvider
+        applyIslandTheme(latest)
+    }
+
+    internal fun bindIslandThemeForTest(colors: Colors, fontProvider: FontProvider) {
+        bindIslandTheme(colors, fontProvider)
     }
 
     fun bind(
@@ -1911,6 +1925,13 @@ class CameraPillOverlay @JvmOverloads constructor(
         } else if (model.phase != CameraPillController.Phase.REST) {
             applyPhaseIconVisibility(model)
         }
+        applyIslandTheme(model)
+    }
+
+    private fun applyIslandTheme(model: CameraPillController.UiModel) {
+        val colors = islandColors ?: return
+        val fonts = islandFonts ?: return
+        CameraPillIslandTheme.apply(binding, colors, fonts, model.threadId)
     }
 
     private fun applyPhaseIconVisibility(model: CameraPillController.UiModel) {

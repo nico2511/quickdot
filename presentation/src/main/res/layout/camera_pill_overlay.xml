@@ -135,7 +135,7 @@
                             android:layout_height="6dp"
                             android:layout_marginStart="8dp"
                             android:layout_marginEnd="8dp"
-                            android:background="@drawable/camera_pill_orange_dot" />
+                            android:background="@drawable/camera_pill_indicator_dot" />
 
                         <dev.octoshrimpy.quik.common.widget.QkTextView
                             android:id="@+id/cameraPillFirstName"
@@ -238,7 +238,7 @@
                             android:fontFeatureSettings="tnum"
                             android:letterSpacing="0.08"
                             android:maxLines="1"
-                            android:textColor="@color/accent"
+                            android:textColor="@color/qd_camera_pill_paper"
                             android:textSize="28sp"
                             tools:text="482915" />
 

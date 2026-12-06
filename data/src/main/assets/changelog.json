@@ -1,5 +1,14 @@
 [
   {
+    "versionCode": 29,
+    "versionName": "0.1.28",
+    "fixed": [
+      "## What's Changed",
+      "* Île caméra traduite en français",
+      "* Libellés de la chronologie traduits selon la langue du téléphone"
+    ]
+  },
+  {
     "versionCode": 28,
     "versionName": "0.1.27",
     "fixed": [

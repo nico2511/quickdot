@@ -21,6 +21,8 @@ class ThreadMomentRowBinder(
     private val dateFormatter: DateFormatter,
 ) {
 
+    private val sessionLabels = ThreadSessionLabels(context.resources)
+
     fun bindHeader(view: View, header: ThreadSessionEngine.Row.SessionHeader) {
         val day = view.findViewById<TextView>(R.id.momentDay)
         val meta = view.findViewById<TextView>(R.id.momentMeta)
@@ -48,7 +50,9 @@ class ThreadMomentRowBinder(
         view.updateLayoutParams { height = minHeight }
     }
 
-    fun silenceLabel(gapMillis: Long): String = ThreadSessionEngine.defaultSilenceLabel(gapMillis)
+    fun silenceLabel(gapMillis: Long): String = sessionLabels.silenceLabel(gapMillis)
+
+    fun marginMinutesLabel(deltaMin: Int): String = sessionLabels.marginMinutesLabel(deltaMin)
 
     private fun applyMomentBandPadding(container: View, day: TextView, meta: TextView) {
         val top = 10.dpToPx(context)

@@ -39,7 +39,8 @@ class ThreadSessionEngineTest {
             todayStartMillis = t0 + day,
             formatTime = { "19:42" },
             formatSessionDayTitle = { _, isToday -> if (isToday) "Aujourd'hui" else "Dim. 29 nov." },
-            silenceLabel = ThreadSessionEngine::defaultSilenceLabel,
+            silenceLabel = { "2 h" },
+            marginMinutesLabel = { "+$it min" },
         )
         val types = rows.map { it::class.java.simpleName }
         assertTrue(types.contains("SessionHeader"))
@@ -62,6 +63,7 @@ class ThreadSessionEngineTest {
             formatTime = { _ -> "10:00" },
             formatSessionDayTitle = { _, _ -> "Aujourd'hui" },
             silenceLabel = { "2 h" },
+            marginMinutesLabel = { "+$it min" },
         ).filterIsInstance<ThreadSessionEngine.Row.Message>()
         assertEquals("10:00", rows[0].chrome.marginLabel)
         assertEquals("+9 min", rows[1].chrome.marginLabel)

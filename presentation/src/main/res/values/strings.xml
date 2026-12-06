@@ -319,6 +319,13 @@
     <string name="thread_day_today">Today</string>
     <string name="thread_day_yesterday">Yesterday</string>
     <string name="thread_session_meta">%1$s – %2$s · %3$d msg</string>
+    <plurals name="thread_silence_days_without_messages">
+        <item quantity="one">1 day without messages</item>
+        <item quantity="other">%d days without messages</item>
+    </plurals>
+    <string name="thread_silence_hours_overnight">%1$d h overnight</string>
+    <string name="thread_silence_hours">%1$d h</string>
+    <string name="thread_margin_minutes">+%1$d min</string>
     <string name="settings_category_about">App</string>
     <string name="settings_category_qkreply">QK Reply</string>
 

@@ -237,6 +237,7 @@ class MessagesAdapter @Inject constructor(
                 if (isToday) context.getString(R.string.thread_day_today) else ""
             },
             silenceLabel = momentRowBinder::silenceLabel,
+            marginMinutesLabel = momentRowBinder::marginMinutesLabel,
         )
     }
 

@@ -21,6 +21,7 @@ object MessagesThreadRows {
         formatTime: (Long) -> String,
         formatSessionDayTitle: (Long, Boolean) -> String,
         silenceLabel: (Long) -> String,
+        marginMinutesLabel: (Int) -> String,
     ): Plan {
         if (!chronologieMoments || messages.isEmpty()) {
             return Plan(useLegacyMessageList = true, rows = emptyList())
@@ -32,6 +33,7 @@ object MessagesThreadRows {
             formatTime = formatTime,
             formatSessionDayTitle = formatSessionDayTitle,
             silenceLabel = silenceLabel,
+            marginMinutesLabel = marginMinutesLabel,
         ).filter { it !is ThreadSessionEngine.Row.SansReponse }
         return Plan(useLegacyMessageList = false, rows = rows)
     }

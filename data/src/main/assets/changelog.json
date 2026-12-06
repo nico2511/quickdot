@@ -1,5 +1,13 @@
 [
   {
+    "versionCode": 28,
+    "versionName": "0.1.27",
+    "fixed": [
+      "## What's Changed",
+      "* Île caméra : texte lisible en mode sombre, accent de la conversation, polices de l'app"
+    ]
+  },
+  {
     "versionCode": 27,
     "versionName": "0.1.26",
     "fixed": [

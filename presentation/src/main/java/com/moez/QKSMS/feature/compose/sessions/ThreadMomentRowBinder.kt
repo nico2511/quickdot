@@ -55,8 +55,8 @@ class ThreadMomentRowBinder(
     fun marginMinutesLabel(deltaMin: Int): String = sessionLabels.marginMinutesLabel(deltaMin)
 
     private fun applyMomentBandPadding(container: View, day: TextView, meta: TextView) {
-        val top = 10.dpToPx(context)
-        val bottom = 6.dpToPx(context)
+        val top = 8.dpToPx(context)
+        val bottom = 4.dpToPx(context)
         val side = if (ThreadChrome.DATE_RULE_FINE) 0 else 16.dpToPx(context)
         container.setPadding(side, top, side, bottom)
         val tertiary = context.resolveThemeColor(android.R.attr.textColorTertiary)

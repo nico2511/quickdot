@@ -23,7 +23,7 @@ object BubbleTone {
 
     /** Incoming bubble body when using a custom accent: neutral fill (readable with theme primary). */
     fun incomingFill(night: Boolean): Int =
-        if (night) 0xFF2A2A2A.toInt() else 0xFFF3F3F3.toInt()
+        if (night) 0xFF242424.toInt() else 0xFFF5F5F5.toInt()
 
     /** Body text on an outgoing bubble fill, at least [MIN_BODY_CONTRAST] when possible. */
     fun bodyTextForOutgoingFill(fill: Int): Int {

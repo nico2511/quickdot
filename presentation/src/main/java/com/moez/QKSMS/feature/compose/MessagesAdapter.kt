@@ -697,7 +697,8 @@ class MessagesAdapter @Inject constructor(
                         )
                     else ->
                         applySpeakerStroke(
-                            context.getColorCompat(R.color.bubbleIncomingStroke),
+                            context.getColorCompat(R.color.bubbleIncomingFill),
+                            context.getColorCompat(R.color.bubbleIncomingBorder),
                         )
                 }
             }

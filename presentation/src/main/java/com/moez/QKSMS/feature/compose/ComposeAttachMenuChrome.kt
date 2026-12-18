@@ -38,7 +38,7 @@ object ComposeAttachMenuChrome {
     )
 
     fun applyTheme(binding: ComposeActivityBinding, onSurface: Int) {
-        binding.attach.setBackgroundResource(R.drawable.attach_menu_icon_background_inset)
+        binding.attach.setBackgroundResource(R.drawable.compose_attach_circle_outline)
         binding.attach.backgroundTintList = null
         binding.attach.setTint(onSurface)
 

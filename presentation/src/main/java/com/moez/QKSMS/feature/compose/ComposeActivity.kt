@@ -55,6 +55,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -98,6 +99,7 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import dev.octoshrimpy.quik.databinding.ComposeActivityBinding
 import dev.octoshrimpy.quik.databinding.PinnedDialogBodyBinding
+import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.PublishSubject
 import io.reactivex.subjects.Subject
 import java.text.SimpleDateFormat
@@ -518,6 +520,20 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
         activityVisibleIntent.onNext(false)
     }
 
+    override fun onPostCreate(savedInstanceState: Bundle?) {
+        super.onPostCreate(savedInstanceState)
+        Observables.combineLatest(menu, theme)
+            .observeOn(AndroidSchedulers.mainThread())
+            .autoDisposable(scope(Lifecycle.Event.ON_DESTROY))
+            .subscribe { (optionsMenu, _) ->
+                binding.toolbar.post {
+                    val tint = resolveThemeColor(android.R.attr.textColorSecondary)
+                    ComposeToolbarChrome.applyNavigation(binding.toolbar, this@ComposeActivity, tint)
+                    ComposeToolbarChrome.wrapActionMenuIcons(this@ComposeActivity, optionsMenu, tint)
+                }
+            }
+    }
+
     override fun onDestroy() {
         super.onDestroy()
 
@@ -551,9 +567,26 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
             binding.toolbarTitle.ellipsize = TextUtils.TruncateAt.END
         }
 
-        binding.toolbarSubtitle.setVisible(state.query.isNotEmpty())
-        binding.toolbarSubtitle.text = getString(R.string.compose_subtitle_results, state.searchSelectionPosition,
-            state.searchResults)
+        when {
+            state.query.isNotEmpty() -> {
+                binding.toolbarSubtitle.setVisible(true)
+                binding.toolbarSubtitle.text = getString(
+                    R.string.compose_subtitle_results,
+                    state.searchSelectionPosition,
+                    state.searchResults,
+                )
+            }
+            !state.editingMode && state.selectedMessages == 0 -> {
+                binding.toolbarSubtitle.setVisible(true)
+                val slot = state.subscription?.simSlotIndex?.plus(1)
+                binding.toolbarSubtitle.text = if (slot != null) {
+                    getString(R.string.compose_header_channel_sms_sim, slot)
+                } else {
+                    getString(R.string.compose_header_channel_sms)
+                }
+            }
+            else -> binding.toolbarSubtitle.setVisible(false)
+        }
 
         binding.toolbarTitle.setVisible(!state.editingMode)
         binding.chips.setVisible(state.editingMode)

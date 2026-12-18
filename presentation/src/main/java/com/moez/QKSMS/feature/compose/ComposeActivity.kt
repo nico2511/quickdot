@@ -316,6 +316,12 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
             binding.chips.layoutManager = FlexboxLayoutManager(this)
 
             messageAdapter.autoScrollToStart(binding.messageList)
+            ComposeThreadScrollCoordinator(
+                messageList = binding.messageList,
+                jumpToBottom = binding.jumpToBottom,
+                newMessageDot = binding.jumpToBottomNewMessage,
+                adapter = messageAdapter,
+            ).attach()
             messageAdapter.emptyView = binding.messagesEmpty
 
             binding.messageList.setHasFixedSize(true)
@@ -854,9 +860,7 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
     }
 
     override fun scrollToMessage(id: Long) {
-        messageAdapter.data?.second
-            ?.indexOfLast { message -> message.id == id }
-            ?.takeIf { position -> position != -1 }
+        messageAdapter.adapterPositionForMessage(id)
             ?.let(binding.messageList::scrollToPosition)
     }
 

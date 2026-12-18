@@ -42,4 +42,14 @@ object MessagesThreadRows {
         if (plan.useLegacyMessageList) return null
         return plan.rows.getOrNull(position) as? ThreadSessionEngine.Row.Message
     }
+
+    fun adapterPositionForMessageId(plan: Plan, messageId: Long): Int? {
+        if (plan.useLegacyMessageList) return null
+        plan.rows.forEachIndexed { index, row ->
+            if (row is ThreadSessionEngine.Row.Message && row.slice.id == messageId) {
+                return index
+            }
+        }
+        return null
+    }
 }

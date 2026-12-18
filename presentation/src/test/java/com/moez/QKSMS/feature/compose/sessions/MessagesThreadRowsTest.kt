@@ -63,5 +63,8 @@ class MessagesThreadRowsTest {
     val messages = plan.rows.filterIsInstance<ThreadSessionEngine.Row.Message>()
     assertEquals(listOf(1L, 2L, 3L), messages.map { it.slice.id })
     assertEquals(2, messages.count { it.chrome.isFirstInSession })
+    assertEquals(1, MessagesThreadRows.adapterPositionForMessageId(plan, 1L))
+    assertEquals(5, MessagesThreadRows.adapterPositionForMessageId(plan, 3L))
+    assertEquals(null, MessagesThreadRows.adapterPositionForMessageId(plan, 999L))
   }
 }

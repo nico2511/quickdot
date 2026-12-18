@@ -248,7 +248,7 @@
         android:layout_marginStart="12dp"
         android:layout_marginEnd="8dp"
         android:layout_marginBottom="12dp"
-        android:background="@drawable/rounded_rectangle_4dp"
+        android:background="@drawable/compose_message_field_outline"
         android:backgroundTint="?attr/bubbleColor"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/send"
@@ -548,11 +548,15 @@
             <dev.octoshrimpy.quik.common.widget.QkTextView
                 android:id="@+id/toolbarSubtitle"
                 style="@style/ToolbarText"
-                android:textAllCaps="true"
+                android:fontFamily="@font/space_mono"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textAllCaps="false"
                 android:textColor="?android:attr/textColorTertiary"
                 android:visibility="gone"
-                app:textSize="secondary"
-                tools:text="3 of 9 results" />
+                app:fontFamily="@font/space_mono"
+                app:textSize="tertiary"
+                tools:text="SMS • SIM 1" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/chips"
@@ -793,7 +797,7 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_marginStart="10dp"
-        android:background="@drawable/attach_menu_icon_background_inset"
+        android:background="@drawable/compose_attach_circle_outline"
         android:contentDescription="@string/compose_attach_cd"
         android:padding="10dp"
         android:src="@drawable/qd_add"

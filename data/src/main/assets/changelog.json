@@ -1,5 +1,13 @@
 [
   {
+    "versionCode": 31,
+    "versionName": "0.1.30",
+    "fixed": [
+      "## What's Changed",
+      "* Retour au design éprouvé de la v0.1.28 sur la liste et le détail des conversations, tout en conservant le correctif de défilement et le bouton « revenir en bas »."
+    ]
+  },
+  {
     "versionCode": 30,
     "versionName": "0.1.29",
     "fixed": [

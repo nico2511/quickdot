@@ -51,10 +51,7 @@ object BubblePartStyle {
                     bubble.accent,
                 )
             else ->
-                applySpeakerStroke(
-                    context.getColorCompat(R.color.bubbleIncomingFill),
-                    context.getColorCompat(R.color.bubbleIncomingBorder),
-                )
+                applySpeakerStroke(context.getColorCompat(R.color.bubbleIncomingStroke))
         }
     }
 }

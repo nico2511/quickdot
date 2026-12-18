@@ -98,13 +98,14 @@ fun View.setVisible(visible: Boolean, invisible: Int = View.GONE) {
     visibility = if (visible) View.VISIBLE else invisible
 }
 
-/** Matte incoming bubble: neutral fill and thin border (recycled views reset custom accent fills). */
-fun View.applySpeakerStroke(fill: Int, stroke: Int) {
+/** Recolour an incoming bubble stroke without filling the transparent body. */
+fun View.applySpeakerStroke(color: Int) {
     val drawable = background?.mutate()
     if (drawable is GradientDrawable) {
-        val width = (1f * resources.displayMetrics.density).toInt().coerceAtLeast(1)
-        drawable.setColor(fill)
-        drawable.setStroke(width, stroke)
+        val width = (1.5f * resources.displayMetrics.density).toInt().coerceAtLeast(1)
+        // Reset solid fill from [applyIncomingBubbleCustomAccent] when the view is recycled.
+        drawable.setColor(Color.TRANSPARENT)
+        drawable.setStroke(width, color)
     }
     backgroundTintList = null
 }
@@ -116,7 +117,7 @@ fun View.applySpeakerStroke(fill: Int, stroke: Int) {
 fun View.applyIncomingBubbleCustomAccent(fill: Int, strokeAccent: Int) {
     val drawable = background?.mutate()
     if (drawable is GradientDrawable) {
-        val width = (1f * resources.displayMetrics.density).toInt().coerceAtLeast(1)
+        val width = (1.5f * resources.displayMetrics.density).toInt().coerceAtLeast(1)
         drawable.setColor(fill)
         drawable.setStroke(width, strokeAccent)
     }

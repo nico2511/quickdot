@@ -30,7 +30,6 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.ActionBarDrawerToggle
-import androidx.core.content.ContextCompat
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.view.GravityCompat
@@ -65,7 +64,6 @@ import dev.octoshrimpy.quik.databinding.MainPermissionHintBinding
 import dev.octoshrimpy.quik.databinding.MainSyncingBinding
 import dev.octoshrimpy.quik.feature.camerapill.CameraPillActivityDelegate
 import dev.octoshrimpy.quik.feature.changelog.ChangelogDialog
-import dev.octoshrimpy.quik.feature.compose.ComposeToolbarChrome
 import dev.octoshrimpy.quik.feature.conversations.ConversationItemTouchCallback
 import dev.octoshrimpy.quik.feature.conversations.ConversationsAdapter
 import dev.octoshrimpy.quik.manager.ChangelogManager
@@ -126,7 +124,6 @@ class MainActivity : QkThemedActivity(), MainView {
     override val undoArchiveIntent: Subject<Unit> = PublishSubject.create()
     override val snackbarButtonIntent: Subject<Unit> = PublishSubject.create()
     override val snackbarDismissIntent: Subject<Unit> = PublishSubject.create()
-    override val unreadFilterToggledIntent by lazy { binding.unreadFilter.clicks() }
 
     private val viewModel by lazy {
         ViewModelProviders.of(this, viewModelFactory)[MainViewModel::class.java]
@@ -146,8 +143,6 @@ class MainActivity : QkThemedActivity(), MainView {
     }
     private val changelogDialog by lazy { ChangelogDialog(this) }
     private val backPressedSubject: Subject<NavItem> = PublishSubject.create()
-    private var toolbarShowsBack = false
-    private var inboxUnreadFilterActive = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         AndroidInjection.inject(this)
@@ -187,8 +182,6 @@ class MainActivity : QkThemedActivity(), MainView {
             dismissKeyboard()
             homeIntent.onNext(Unit)
         }
-
-        refreshToolbarNavigationIcon(false)
 
         itemTouchCallback.adapter = conversationsAdapter
         conversationsAdapter.autoScrollToStart(binding.recyclerView)
@@ -247,8 +240,6 @@ class MainActivity : QkThemedActivity(), MainView {
                         item.iconTintList = null
                     }
                     conversationsAdapter.notifyDataSetChanged()
-                    updateUnreadFilterChrome(inboxUnreadFilterActive)
-                    refreshToolbarNavigationIcon(toolbarShowsBack)
                 }
     }
 
@@ -367,15 +358,6 @@ class MainActivity : QkThemedActivity(), MainView {
         binding.drawer.archived.isActivated = state.page is Archived
         binding.sprocket.setVisible(state.page is Archived)
 
-        val showInboxHeaderMeta = state.page is Inbox && selectedConversations == 0
-        binding.simPill.isVisible = showInboxHeaderMeta && state.simHeaderSlots != null
-        if (state.simHeaderSlots != null) {
-            binding.simPill.text = getString(R.string.main_header_sim_pill, state.simHeaderSlots)
-        }
-        binding.unreadFilter.isVisible = showInboxHeaderMeta
-        inboxUnreadFilterActive = state.inboxUnreadFilterActive
-        updateUnreadFilterChrome(inboxUnreadFilterActive)
-
         if (binding.drawerLayout.isDrawerOpen(GravityCompat.START) && !state.drawerOpen)
             binding.drawerLayout.closeDrawer(GravityCompat.START)
         else if (!binding.drawerLayout.isDrawerVisible(GravityCompat.START) && state.drawerOpen)
@@ -457,28 +439,8 @@ class MainActivity : QkThemedActivity(), MainView {
 
     override fun showBackButton(show: Boolean) {
         toggle.isDrawerIndicatorEnabled = false
-        toolbarShowsBack = show
-        refreshToolbarNavigationIcon(show)
-    }
-
-    private fun refreshToolbarNavigationIcon(showBack: Boolean) {
-        val tint = resolveThemeColor(android.R.attr.textColorSecondary)
-        val iconRes = if (showBack) R.drawable.qd_back else R.drawable.qd_menu
-        val base = ContextCompat.getDrawable(this, iconRes) ?: return
-        binding.toolbar.navigationIcon = ComposeToolbarChrome.iconInThinCircle(this, base, tint)
-    }
-
-    private fun updateUnreadFilterChrome(active: Boolean) {
-        binding.unreadFilter.isActivated = active
-        val tint = if (active) colors.theme().theme else resolveThemeColor(android.R.attr.textColorSecondary)
-        binding.unreadFilter.setColorFilter(tint)
-        binding.unreadFilter.contentDescription =
-            MainInboxChrome.unreadFilterContentDescription(this, active)
-        binding.unreadFilter.backgroundTintList = if (active) {
-            ColorStateList.valueOf(getColorCompat(R.color.selectionWash))
-        } else {
-            null
-        }
+        binding.toolbar.setNavigationIcon(if (show) R.drawable.qd_back else R.drawable.qd_menu)
+        binding.toolbar.navigationIcon?.setTint(resolveThemeColor(android.R.attr.textColorSecondary))
     }
 
     override fun requestDefaultSms() =

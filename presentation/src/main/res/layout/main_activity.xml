@@ -29,94 +29,37 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/headerChrome"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/thread_dots"
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            style="@style/Toolbar"
+            android:animateLayoutChanges="true"
+            app:contentInsetStartWithNavigation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <androidx.appcompat.widget.Toolbar
-                android:id="@+id/toolbar"
-                style="@style/Toolbar"
-                android:animateLayoutChanges="true"
-                android:background="@android:color/transparent"
-                app:contentInsetStartWithNavigation="0dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <dev.octoshrimpy.quik.common.widget.QkTextView
-                    android:id="@+id/toolbarTitle"
-                    style="@style/ToolbarText"
-                    android:layout_marginStart="12dp"
-                    android:visibility="gone" />
-
-            </androidx.appcompat.widget.Toolbar>
-
             <dev.octoshrimpy.quik.common.widget.QkTextView
-                android:id="@+id/screenTitle"
-                style="@style/TextDisplay"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:paddingStart="24dp"
-                android:paddingTop="4dp"
-                android:paddingEnd="8dp"
-                android:paddingBottom="16dp"
-                android:text="@string/main_screen_title"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/headerMeta"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/toolbar"
-                tools:text="Messages" />
+                android:id="@+id/toolbarTitle"
+                style="@style/ToolbarText"
+                android:layout_marginStart="12dp"
+                android:visibility="gone" />
 
-            <LinearLayout
-                android:id="@+id/headerMeta"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="20dp"
-                android:layout_marginBottom="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                app:layout_constraintBottom_toBottomOf="@id/screenTitle"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/screenTitle">
+        </androidx.appcompat.widget.Toolbar>
 
-                <dev.octoshrimpy.quik.common.widget.QkTextView
-                    android:id="@+id/simPill"
-                    style="@style/TextStamp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/moment_meta_pill"
-                    android:importantForAccessibility="no"
-                    android:paddingStart="10dp"
-                    android:paddingTop="4dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="4dp"
-                    android:textSize="11sp"
-                    android:visibility="gone"
-                    tools:text="SIM 1"
-                    tools:visibility="visible" />
-
-                <ImageButton
-                    android:id="@+id/unreadFilter"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:background="@drawable/moment_meta_pill"
-                    android:contentDescription="@string/main_filter_unread_cd"
-                    android:padding="8dp"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/qd_unread"
-                    android:visibility="gone"
-                    app:tint="?android:attr/textColorSecondary"
-                    tools:visibility="visible" />
-
-            </LinearLayout>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        <dev.octoshrimpy.quik.common.widget.QkTextView
+            android:id="@+id/screenTitle"
+            style="@style/TextDisplay"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingStart="24dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="16dp"
+            android:text="@string/main_screen_title"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/toolbar"
+            tools:text="Messages" />
 
         <LinearLayout
             android:id="@+id/empty"
@@ -128,7 +71,7 @@
             android:paddingEnd="48dp"
             android:visibility="gone"
             app:layout_constraintBottom_toTopOf="@id/bottomBar"
-            app:layout_constraintTop_toBottomOf="@id/headerChrome"
+            app:layout_constraintTop_toBottomOf="@id/screenTitle"
             tools:visibility="visible">
 
             <dev.octoshrimpy.quik.common.widget.QkTextView
@@ -162,7 +105,7 @@
             android:paddingBottom="8dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             app:layout_constraintBottom_toTopOf="@id/bottomBar"
-            app:layout_constraintTop_toBottomOf="@id/headerChrome"
+            app:layout_constraintTop_toBottomOf="@id/screenTitle"
             tools:listitem="@layout/conversation_list_item" />
 
         <LinearLayout
@@ -210,7 +153,7 @@
             android:visibility="gone"
             app:layout_constraintBottom_toTopOf="@id/bottomBar"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/headerChrome"
+            app:layout_constraintTop_toBottomOf="@id/toolbar"
             tools:visibility="visible" />
 
         <View

@@ -34,9 +34,7 @@ data class MainState(
     val contactPermission: Boolean = true,
     val notificationPermission: Boolean = true,
     val notificationPermissionHintDismissed: Boolean = false,
-    val scheduledConversationIds: Set<Long> = emptySet(),
-    val simHeaderSlots: String? = null,
-    val inboxUnreadFilterActive: Boolean = false,
+    val scheduledConversationIds: Set<Long> = emptySet()
 )
 
 sealed class MainPage

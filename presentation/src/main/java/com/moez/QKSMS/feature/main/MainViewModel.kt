@@ -22,7 +22,6 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import com.uber.autodispose.android.lifecycle.scope
 import com.uber.autodispose.autoDisposable
 import dev.octoshrimpy.quik.R
-import dev.octoshrimpy.quik.compat.SubscriptionManagerCompat
 import dev.octoshrimpy.quik.common.ExternalNavigator
 import dev.octoshrimpy.quik.common.Navigator
 import dev.octoshrimpy.quik.common.base.QkViewModel
@@ -86,18 +85,9 @@ class MainViewModel @Inject constructor(
     private val ratingManager: RatingManager,
     private val reactions: EmojiReactionRepository,
     private val syncContacts: SyncContacts,
-    private val syncMessages: SyncMessages,
-    private val subscriptionManager: SubscriptionManagerCompat,
+    private val syncMessages: SyncMessages
 ) : QkViewModel<MainView, MainState>(
-    MainState(
-        page = Inbox(
-            data = MainInboxChrome.loadInbox(
-                conversationRepo,
-                prefs.unreadAtTop.get(),
-                unreadOnly = false,
-            )
-        )
-    )
+    MainState(page = Inbox(data = conversationRepo.getConversations(prefs.unreadAtTop.get())))
 ) {
     private var lastArchivedThreadIds = listOf<Long>(0)
 
@@ -179,15 +169,7 @@ class MainViewModel @Inject constructor(
             .withLatestFrom(state) { _, state ->
                 if (state.page is Inbox)
                     newState {
-                        copy(
-                            page = Inbox(
-                                data = MainInboxChrome.loadInbox(
-                                    conversationRepo,
-                                    prefs.unreadAtTop.get(),
-                                    state.inboxUnreadFilterActive,
-                                )
-                            )
-                        )
+                        copy(page = Inbox(data = conversationRepo.getConversations(prefs.unreadAtTop.get())))
                     }
                 else if (state.page is Archived)
                     newState {
@@ -196,15 +178,6 @@ class MainViewModel @Inject constructor(
             }
             .autoDisposable(view.scope())
             .subscribe()
-
-        view.activityResumedIntent
-            .filter { resumed -> resumed }
-            .observeOn(Schedulers.io())
-            .map { subscriptionManager.activeSubscriptionInfoList.map { it.simSlotIndex } }
-            .map(MainInboxChrome::formatSimSlotLabel)
-            .observeOn(AndroidSchedulers.mainThread())
-            .autoDisposable(view.scope())
-            .subscribe { slots -> newState { copy(simHeaderSlots = slots) } }
 
         // If the default SMS state changes, reflect it in the State
         view.activityResumedIntent
@@ -298,17 +271,7 @@ class MainViewModel @Inject constructor(
                 .map { query -> query.trim() }
                 .withLatestFrom(state) { query, state ->
                     if (query.isEmpty() && state.page is Searching) {
-                        newState {
-                            copy(
-                                page = Inbox(
-                                    data = MainInboxChrome.loadInbox(
-                                        conversationRepo,
-                                        prefs.unreadAtTop.get(),
-                                        inboxUnreadFilterActive,
-                                    )
-                                )
-                            )
-                        }
+                        newState { copy(page = Inbox(data = conversationRepo.getConversations(prefs.unreadAtTop.get()))) }
                     }
                     query
                 }
@@ -338,26 +301,6 @@ class MainViewModel @Inject constructor(
                 }
                 .autoDisposable(view.scope())
                 .subscribe()
-
-        view.unreadFilterToggledIntent
-            .withLatestFrom(state) { _, state -> state }
-            .filter { state -> state.page is Inbox && (state.page as Inbox).selected == 0 }
-            .autoDisposable(view.scope())
-            .subscribe { state ->
-                val active = !state.inboxUnreadFilterActive
-                newState {
-                    copy(
-                        inboxUnreadFilterActive = active,
-                        page = Inbox(
-                            data = MainInboxChrome.loadInbox(
-                                conversationRepo,
-                                prefs.unreadAtTop.get(),
-                                active,
-                            )
-                        )
-                    )
-                }
-            }
 
         view.composeIntent
                 .autoDisposable(view.scope())
@@ -397,10 +340,8 @@ class MainViewModel @Inject constructor(
                             newState {
                                 copy(
                                     page = Inbox(
-                                        data = MainInboxChrome.loadInbox(
-                                            conversationRepo,
-                                            prefs.unreadAtTop.get(),
-                                            inboxUnreadFilterActive,
+                                        data = conversationRepo.getConversations(
+                                            prefs.unreadAtTop.get()
                                         )
                                     )
                                 )
@@ -427,10 +368,8 @@ class MainViewModel @Inject constructor(
                     NavItem.INBOX -> newState {
                         copy(
                             page = Inbox(
-                                data = MainInboxChrome.loadInbox(
-                                    conversationRepo,
-                                    prefs.unreadAtTop.get(),
-                                    inboxUnreadFilterActive,
+                                data = conversationRepo.getConversations(
+                                    prefs.unreadAtTop.get()
                                 )
                             )
                         )

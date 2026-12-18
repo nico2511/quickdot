@@ -103,9 +103,6 @@
     <string name="inbox_search_empty_text">No results</string>
     <string name="archived_empty_text">Your archived conversations will appear here</string>
     <string name="main_fab_cd">Start new conversation</string>
-    <string name="main_header_sim_pill">SIM %1$s</string>
-    <string name="main_filter_unread_cd">Show unread conversations only</string>
-    <string name="main_filter_unread_cd_active">Show all conversations</string>
     <string name="main_default_sms_title">Love texting again</string>
     <string name="main_default_sms_message">Make Quickdot your default SMS app</string>
     <string name="main_default_sms_change">Change</string>
@@ -170,8 +167,6 @@
     <string name="compose_number_picker_always">Always</string>
     <string name="compose_title_selected">%d selected</string>
     <string name="compose_subtitle_results">%1$d of %2$d results</string>
-    <string name="compose_header_channel_sms">SMS</string>
-    <string name="compose_header_channel_sms_sim">SMS • SIM %1$d</string>
     <string name="compose_send_group_title">Send as group message</string>
     <string name="compose_send_group_summary_on">Recipients and replies will be visible to everyone</string>
     <string name="compose_send_group_summary_off">Messages will be sent separately to all recipients</string>

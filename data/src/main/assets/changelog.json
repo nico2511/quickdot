@@ -1,5 +1,15 @@
 [
   {
+    "versionCode": 30,
+    "versionName": "0.1.29",
+    "fixed": [
+      "## What's Changed",
+      "* Défilement automatique vers le message envoyé en mode chronologie et bouton carré « revenir en bas »",
+      "* Raffinement visuel du détail de conversation (en-tête, bulles, moments, composeur)",
+      "* Raffinement visuel de la liste des conversations (en-tête, filets, contraste lu/non lu, filtre non lus, recherche)"
+    ]
+  },
+  {
     "versionCode": 29,
     "versionName": "0.1.28",
     "fixed": [

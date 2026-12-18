@@ -63,6 +63,22 @@ class ConversationsAdapter @Inject constructor(
         val layoutInflater = LayoutInflater.from(parent.context)
         val binding = ConversationListItemBinding.inflate(layoutInflater, parent, false)
 
+        if (viewType == 1) {
+            val textColorPrimary = parent.context.resolveThemeColor(android.R.attr.textColorPrimary)
+
+            binding.title.setTypeface(binding.title.typeface, Typeface.BOLD)
+            binding.title.setTextColor(textColorPrimary)
+
+            binding.snippet.setTypeface(binding.snippet.typeface, Typeface.BOLD)
+            binding.snippet.setTextColor(textColorPrimary)
+            binding.snippet.maxLines = 5
+
+            binding.unread.isVisible = true
+
+            binding.date.setTypeface(binding.date.typeface, Typeface.BOLD)
+            binding.date.setTextColor(textColorPrimary)
+        }
+
         return QkBindingViewHolder(binding).apply {
             binding.root.setOnClickListener {
                 val conversation = getItem(adapterPosition) ?: return@setOnClickListener
@@ -100,32 +116,15 @@ class ConversationsAdapter @Inject constructor(
             else -> conversation.snippet
         }
 
-        val textPrimary = context.resolveThemeColor(android.R.attr.textColorPrimary)
-        val textTertiary = context.resolveThemeColor(android.R.attr.textColorTertiary)
-
-        val snippetStyle = when {
+        val style = when {
             conversation.draft.isNotEmpty() && conversation.unread -> Typeface.BOLD_ITALIC
             conversation.draft.isNotEmpty() -> Typeface.ITALIC
             conversation.unread -> Typeface.BOLD
             else -> Typeface.NORMAL
         }
-        binding.snippet.setTypeface(binding.snippet.typeface, snippetStyle)
-        binding.snippet.maxLines = 1
-
-        if (conversation.unread) {
-            binding.title.setTypeface(binding.title.typeface, Typeface.BOLD)
-            binding.title.setTextColor(textPrimary)
-            binding.snippet.setTextColor(textPrimary)
-            binding.date.setTypeface(binding.date.typeface, Typeface.BOLD)
-            binding.date.setTextColor(textPrimary)
-            binding.unread.isVisible = true
-        } else {
-            binding.title.setTypeface(binding.title.typeface, Typeface.NORMAL)
-            binding.title.setTextColor(textPrimary)
+        binding.snippet.setTypeface(binding.snippet.typeface, style)
+        if (!conversation.unread) {
             binding.snippet.setTextColor(context.getColorCompat(R.color.conversationSnippet))
-            binding.date.setTypeface(binding.date.typeface, Typeface.NORMAL)
-            binding.date.setTextColor(textTertiary)
-            binding.unread.isVisible = false
         }
 
         binding.scheduled.isVisible = conversation.id in hasScheduledConversation

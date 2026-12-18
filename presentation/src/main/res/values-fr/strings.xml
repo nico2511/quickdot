@@ -61,9 +61,6 @@
     <string name="inbox_search_empty_text">Aucun résultat</string>
     <string name="archived_empty_text">Vos conversations archivées apparaîtront ici</string>
     <string name="main_fab_cd">Commencer une nouvelle conversation</string>
-    <string name="main_header_sim_pill">SIM %1$s</string>
-    <string name="main_filter_unread_cd">Afficher uniquement les conversations non lues</string>
-    <string name="main_filter_unread_cd_active">Afficher toutes les conversations</string>
     <string name="main_default_sms_title">Appli SMS par défaut</string>
     <string name="main_default_sms_message">Définissez Quickdot comme appli SMS par défaut</string>
     <string name="main_default_sms_change">Changer</string>

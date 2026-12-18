@@ -34,6 +34,7 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="14dp"
         android:layout_marginBottom="14dp"
+        android:foreground="@drawable/list_avatar_ring"
         app:layout_constraintBottom_toTopOf="@id/divider"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -135,8 +136,7 @@
         android:id="@+id/divider"
         android:layout_width="0dp"
         android:layout_height="1dp"
-        android:layout_marginStart="84dp"
-        android:background="?android:attr/divider"
+        android:background="@color/conversationListDivider"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

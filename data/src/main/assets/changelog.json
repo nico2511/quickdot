@@ -1,5 +1,15 @@
 [
   {
+    "versionCode": 30,
+    "versionName": "0.1.29",
+    "fixed": [
+      "## What's Changed",
+      "* Fil : défilement vers le message envoyé et bouton revenir en bas",
+      "* Conversation : raffinement visuel du détail (en-tête, bulles, moments, composeur)",
+      "* Liste : raffinement visuel des conversations (en-tête, filets, lu/non lu, filtre)"
+    ]
+  },
+  {
     "versionCode": 29,
     "versionName": "0.1.28",
     "fixed": [

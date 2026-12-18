@@ -56,7 +56,8 @@ class ConversationRepositoryImpl @Inject constructor(
     private fun getConversationsBase(
         realm: Realm,
         unreadAtTop: Boolean,
-        archived: Boolean
+        archived: Boolean,
+        unreadOnly: Boolean,
     ): RealmQuery<Conversation> {
         val sortOrder = mutableListOf("pinned", "draft", "lastMessage.date")
         val sortDirections = mutableListOf(Sort.DESCENDING, Sort.DESCENDING, Sort.DESCENDING)
@@ -66,7 +67,7 @@ class ConversationRepositoryImpl @Inject constructor(
             sortDirections.add(0, Sort.ASCENDING)
         }
 
-        return realm
+        var query = realm
             .where(Conversation::class.java)
             .notEqualTo("id", 0L)
             .equalTo("archived", archived)
@@ -77,19 +78,25 @@ class ConversationRepositoryImpl @Inject constructor(
             .or()
             .isNotEmpty("draft")
             .endGroup()
-            .sort(sortOrder.toTypedArray(), sortDirections.toTypedArray())
+
+        if (unreadOnly) {
+            query = query.equalTo("lastMessage.read", false)
+        }
+
+        return query.sort(sortOrder.toTypedArray(), sortDirections.toTypedArray())
     }
 
     override fun getConversations(
         unreadAtTop: Boolean,
-        archived: Boolean
+        archived: Boolean,
+        unreadOnly: Boolean,
     ): RealmResults<Conversation> =
-        getConversationsBase(Realm.getDefaultInstance(), unreadAtTop, archived)
+        getConversationsBase(Realm.getDefaultInstance(), unreadAtTop, archived, unreadOnly)
             .findAllAsync()
 
     override fun getConversationsSnapshot(unreadAtTop: Boolean): List<Conversation> =
         Realm.getDefaultInstance().use { realm ->
-            getConversationsBase(realm, unreadAtTop, false)
+            getConversationsBase(realm, unreadAtTop, archived = false, unreadOnly = false)
                 .findAll()
                 .let(realm::copyFromRealm)
         }

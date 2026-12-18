@@ -196,6 +196,41 @@
         android:layout_height="wrap_content"
         app:constraint_referenced_ids="messageBackground,messageAttachments,attach,message,counter" />
 
+    <FrameLayout
+        android:id="@+id/jumpToBottom"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/square_outline"
+        android:contentDescription="@string/compose_jump_to_bottom_cd"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/messageBackground"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:visibility="visible">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:padding="12dp"
+            app:srcCompat="@drawable/qd_down"
+            app:tint="?android:attr/textColorPrimary" />
+
+        <View
+            android:id="@+id/jumpToBottomNewMessage"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/circle"
+            android:backgroundTint="@color/accent"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
     <View
         android:id="@+id/composeDivider"
         android:layout_width="match_parent"

@@ -164,6 +164,7 @@
     <string name="compose_sim_changed_toast">SIM %1$d (%2$s) sélectionnée</string>
     <string name="compose_sim_cd">%s sélectionné, changer la carte SIM</string>
     <string name="compose_send_cd">Envoyer un message</string>
+    <string name="compose_jump_to_bottom_cd">Revenir en bas de la conversation</string>
     <string name="compose_record_audio_msg_cd">Enregistrer un message audio</string>
     <string name="compose_record_audio_msg_abort_cd">Annuler le message audio</string>
     <string name="compose_record_audio_msg_attach_cd">Joindre un message audio</string>

@@ -44,6 +44,8 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import androidx.annotation.VisibleForTesting
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.jakewharton.rxbinding2.view.clicks
 import com.moez.QKSMS.common.QkMediaPlayer
@@ -159,9 +161,10 @@ class MessagesAdapter @Inject constructor(
     private var chronologiePrefDisposable: Disposable? = null
 
     private val momentRealmListener = RealmChangeListener<RealmResults<Message>> {
-        rebuildThreadRows()
-        notifyDataSetChanged()
+        refreshThreadRowsFromRealm()
     }
+
+    private var threadRecyclerView: RecyclerView? = null
 
     /**
      * Safely return the conversation, if available
@@ -187,8 +190,7 @@ class MessagesAdapter @Inject constructor(
         if (enabled) {
             attachMomentListener(data?.second)
         }
-        rebuildThreadRows()
-        notifyDataSetChanged()
+        refreshThreadRowsFromRealm()
     }
 
     private fun attachMomentListener(results: RealmResults<Message>?) {
@@ -239,6 +241,34 @@ class MessagesAdapter @Inject constructor(
             silenceLabel = momentRowBinder::silenceLabel,
             marginMinutesLabel = momentRowBinder::marginMinutesLabel,
         )
+    }
+
+    @VisibleForTesting
+    internal fun refreshThreadRowsFromRealmForTest() = refreshThreadRowsFromRealm()
+
+    private fun refreshThreadRowsFromRealm() {
+        val recyclerView = threadRecyclerView
+        val layoutManager = recyclerView?.layoutManager as? LinearLayoutManager
+        val pinnedToEnd = chronologieMomentsEnabled() &&
+            ThreadEndScrollPolicy.isPinnedToEnd(layoutManager, itemCount)
+        rebuildThreadRows()
+        notifyDataSetChanged()
+        if (pinnedToEnd && recyclerView != null) {
+            recyclerView.post {
+                ThreadEndScrollPolicy.scrollToEnd(recyclerView)
+            }
+        }
+    }
+
+    fun adapterPositionForMessage(messageId: Long): Int? {
+        if (!threadPlan.useLegacyMessageList) {
+            return MessagesThreadRows.adapterPositionForMessageId(threadPlan, messageId)
+        }
+        val results = data?.second ?: return null
+        for (index in 0 until results.size) {
+            if (results[index]?.id == messageId) return index
+        }
+        return null
     }
 
     private fun threadRowAt(position: Int): ThreadSessionEngine.Row? =
@@ -826,6 +856,7 @@ class MessagesAdapter @Inject constructor(
 
     override fun onAttachedToRecyclerView(recyclerView: RecyclerView) {
         super.onAttachedToRecyclerView(recyclerView)
+        threadRecyclerView = recyclerView
         chronologiePrefDisposable?.dispose()
         chronologiePrefDisposable = prefs.chronologieMoments.asObservable()
             .observeOn(AndroidSchedulers.mainThread())
@@ -833,6 +864,9 @@ class MessagesAdapter @Inject constructor(
     }
 
     override fun onDetachedFromRecyclerView(recyclerView: RecyclerView) {
+        if (threadRecyclerView === recyclerView) {
+            threadRecyclerView = null
+        }
         chronologiePrefDisposable?.dispose()
         chronologiePrefDisposable = null
         detachMomentListener()

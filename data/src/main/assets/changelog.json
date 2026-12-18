@@ -4,9 +4,9 @@
     "versionName": "0.1.29",
     "fixed": [
       "## What's Changed",
-      "* Fil : défilement vers le message envoyé et bouton revenir en bas",
-      "* Conversation : raffinement visuel du détail (en-tête, bulles, moments, composeur)",
-      "* Liste : raffinement visuel des conversations (en-tête, filets, lu/non lu, filtre)"
+      "* Défilement automatique vers le message envoyé en mode chronologie et bouton carré « revenir en bas »",
+      "* Raffinement visuel du détail de conversation (en-tête, bulles, moments, composeur)",
+      "* Raffinement visuel de la liste des conversations (en-tête, filets, contraste lu/non lu, filtre non lus, recherche)"
     ]
   },
   {

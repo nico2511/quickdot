@@ -4,11 +4,7 @@
     "versionName": "0.1.30",
     "fixed": [
       "## What's Changed",
-      "* Fil : défilement vers le message envoyé et bouton revenir en bas",
-      "* Conversation : raffinement visuel du détail (en-tête, bulles, moments, composeur)",
-      "* Liste : raffinement visuel des conversations (en-tête, filets, lu/non lu, filtre)",
-      "* chore: release v0.1.29 (30)",
-      "* revert: restore v0.1.28 conversations design (keep scroll fix #79)"
+      "* Retour au design éprouvé de la v0.1.28 sur la liste et le détail des conversations, tout en conservant le correctif de défilement et le bouton « revenir en bas »."
     ]
   },
   {

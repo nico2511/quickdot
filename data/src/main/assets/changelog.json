@@ -1,5 +1,14 @@
 [
   {
+    "versionCode": 32,
+    "versionName": "0.1.31",
+    "fixed": [
+      "## What's Changed",
+      "* Île caméra en superposition pure autour du poinçon : plus aucun clignotement de la barre d'état et objectif masqué en vue déployée.",
+      "* Raffinement léger des couleurs et surfaces (mode sombre mat #111111, bordures fines 1 dp, contraste renforcé et rouge #D71921) sans modifier la disposition."
+    ]
+  },
+  {
     "versionCode": 31,
     "versionName": "0.1.30",
     "fixed": [

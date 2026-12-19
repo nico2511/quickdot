@@ -202,18 +202,6 @@
 
                     </LinearLayout>
 
-                    <View
-                        android:id="@+id/bubbleAccentDot"
-                        android:layout_width="5dp"
-                        android:layout_height="5dp"
-                        android:layout_gravity="top|end"
-                        android:layout_marginTop="7dp"
-                        android:layout_marginEnd="7dp"
-                        android:background="@drawable/pixel_square"
-                        android:importantForAccessibility="no"
-                        android:visibility="gone"
-                        tools:visibility="visible" />
-
                 </FrameLayout>
 
                 <LinearLayout

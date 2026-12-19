@@ -412,7 +412,6 @@ class MessagesAdapter @Inject constructor(
         val reactionText: TextView
         val status: TextView
         val meters: List<ImageView>
-        var bubbleAccentDot: View? = null
         val speaker = if (isOutgoing) 0 else accent
 
         if (isOutgoing) {
@@ -511,9 +510,9 @@ class MessagesAdapter @Inject constructor(
                 monochrome = true
                 threadId = 0
                 setRecipient(contactCache[message.address])
+                setAccentBorder(accent)
                 setVisible(!canGroup(message, next), View.INVISIBLE)
             }
-            bubbleAccentDot = binding.bubbleAccentDot
 
             body.apply {
                 highlightColor = accent.withAlpha(0x33)
@@ -687,10 +686,10 @@ class MessagesAdapter @Inject constructor(
                     segment = bubbleSegment,
                     night = night,
                     customOutgoingFill = customOutgoingFill,
+                    threadAccent = if (isOutgoing) null else accent,
                 )
             }
         }
-        AsymmetricBubbleStyle.bindAccentDot(bubbleAccentDot, accent, incoming = !isOutgoing, emojiOnly = emojiOnly)
 
         // Bind the parts
         parts.adapter = partsAdapterProvider.get().apply {

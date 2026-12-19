@@ -64,6 +64,7 @@ object BubblePartStyle {
                 segment = segment,
                 night = bubble.night,
                 customOutgoingFill = null,
+                threadAccent = bubble.accent,
             )
         }
     }

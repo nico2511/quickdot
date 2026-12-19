@@ -7,6 +7,7 @@ import android.app.Activity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.graphics.drawable.GradientDrawable
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -35,6 +36,33 @@ class MessageListItemBubbleLayoutTest {
     @Before
     fun setUp() {
         GalleryStripRobolectric.ensureAppComponent()
+    }
+
+    @Test
+    fun incomingLayoutHasNoAccentDotOverlay() {
+        val activity = themedActivity(night = false)
+        val root = LayoutInflater.from(activity).inflate(R.layout.message_list_item_in, null, false)
+        val bubble = root.findViewById<ViewGroup>(R.id.bubble)
+        assertEquals(1, bubble.childCount)
+    }
+
+    @Test
+    fun asymmetricIncomingBubbleUsesGradientDrawableWithAccent() {
+        val activity = themedActivity(night = false)
+        val bubble = View(activity)
+        val accent = 0xFFE91E63.toInt()
+        AsymmetricBubbleStyle.apply(
+            bubble,
+            activity,
+            isOutgoing = false,
+            segment = AsymmetricBubbleStyle.Segment.ONLY,
+            night = false,
+            customOutgoingFill = null,
+            threadAccent = accent,
+        )
+        val drawable = bubble.background
+        assertTrue(drawable is GradientDrawable)
+        assertEquals(AsymmetricBubbleStyle.incomingFill(night = false), (drawable as GradientDrawable).color?.defaultColor)
     }
 
     @Test

@@ -55,4 +55,18 @@ class AsymmetricBubbleStyleTest {
         assertEquals(QuickdotDesignTokens.Dark.SURFACE_CONTAINER_LOW, AsymmetricBubbleStyle.incomingFill(night = true))
         assertEquals(QuickdotDesignTokens.Light.SURFACE_CONTAINER, AsymmetricBubbleStyle.incomingFill(night = false))
     }
+
+    @Test
+    fun incomingStrokeIsThickerThanOutgoing() {
+        assertEquals(3, AsymmetricBubbleStyle.strokeWidthPx(density, isOutgoing = false))
+        assertEquals(2, AsymmetricBubbleStyle.strokeWidthPx(density, isOutgoing = true))
+    }
+
+    @Test
+    fun avatarAccentBorderMatchesIncomingStroke() {
+        assertEquals(
+            AsymmetricBubbleStyle.strokeWidthPx(density, isOutgoing = false),
+            AsymmetricBubbleStyle.avatarAccentBorderPx(density),
+        )
+    }
 }

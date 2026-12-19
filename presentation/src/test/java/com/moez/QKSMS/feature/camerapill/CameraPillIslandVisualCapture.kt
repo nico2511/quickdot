@@ -137,7 +137,7 @@ object CameraPillIslandVisualCapture {
         val h = 140
         val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-        canvas.drawColor(CameraPillIslandGeometry.INK_COLOR)
+        canvas.drawColor(CameraPillIslandTheme.islandSurfaceArgb(colors))
         val codePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = if (brokenCode) 0xFF111111.toInt() else CameraPillIslandTheme.accentTextOnInk(colors, threadId)
             textSize = 56f

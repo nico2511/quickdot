@@ -3,6 +3,7 @@
  */
 package dev.octoshrimpy.quik.feature.camerapill
 
+import android.graphics.drawable.GradientDrawable
 import dev.octoshrimpy.quik.camerapill.CameraCutoutPlacement
 import dev.octoshrimpy.quik.camerapill.CameraPillController
 import kotlin.math.max
@@ -19,7 +20,46 @@ internal data class IslandFrame(
 
 internal object CameraPillIslandGeometry {
 
-    const val INK_COLOR = 0xFF000000.toInt()
+    /** Pure black island surface in the light app theme. */
+    const val INK_COLOR_LIGHT = 0xFF000000.toInt()
+
+    /** Anthracite island surface on dark / black themes so the pill separates from the backdrop. */
+    const val INK_COLOR_NIGHT = 0xFF1E1E1E.toInt()
+
+    /** Subtle light border (~24 % white) on night island surfaces. */
+    const val INK_BORDER_COLOR_NIGHT = 0x3DFFFFFF
+
+    const val INK_BORDER_WIDTH_DP = 1
+
+    @Deprecated("Use inkColor(night)", ReplaceWith("inkColor(night)"))
+    const val INK_COLOR = INK_COLOR_LIGHT
+
+    fun inkColor(night: Boolean): Int = if (night) INK_COLOR_NIGHT else INK_COLOR_LIGHT
+
+    fun inkStrokeWidthPx(density: Float, night: Boolean): Int =
+        if (night) {
+            (INK_BORDER_WIDTH_DP * density).roundToInt().coerceAtLeast(1)
+        } else {
+            0
+        }
+
+    fun buildInkDrawable(
+        night: Boolean,
+        cornerRadiusPx: Float,
+        maxSidePx: Int,
+        density: Float,
+    ): GradientDrawable {
+        val cap = maxSidePx / 2f
+        val radius = min(cornerRadiusPx, cap)
+        return GradientDrawable().apply {
+            setColor(inkColor(night))
+            cornerRadius = radius
+            val strokePx = inkStrokeWidthPx(density, night)
+            if (strokePx > 0) {
+                setStroke(strokePx, INK_BORDER_COLOR_NIGHT)
+            }
+        }
+    }
     const val COMPACT_VERTICAL_PAD_DP = 8
     const val COMPACT_SIDE_PAD_DP = 12
     const val HOLE_SIDE_CLEARANCE_DP = 6

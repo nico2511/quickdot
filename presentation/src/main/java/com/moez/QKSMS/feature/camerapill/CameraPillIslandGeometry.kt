@@ -24,8 +24,6 @@ internal object CameraPillIslandGeometry {
     const val COMPACT_SIDE_PAD_DP = 12
     const val HOLE_SIDE_CLEARANCE_DP = 6
     const val EXPANDED_TOP_ABOVE_HOLE_DP = 4
-    /** Marge sous la barre d'état système pour les cartes / bannières larges. */
-    const val EXPANDED_BELOW_STATUS_BAR_DP = 4
     const val EXPANDED_CONTENT_BELOW_HOLE_DP = 8
     const val EXPANDED_CORNER_DP = 30
     const val EXPANDED_SIDE_MARGIN_DP = 10
@@ -53,7 +51,6 @@ internal object CameraPillIslandGeometry {
         expandedWidthPx: Int,
         expandedHeightPx: Int,
         expandProgress: Float,
-        statusBarInsetTopPx: Int = 0,
     ): IslandFrame {
         val cx = placement.centerXInOverlay
         val cy = placement.centerYInOverlay
@@ -89,14 +86,9 @@ internal object CameraPillIslandGeometry {
         val fullW = expandedWidthPx.coerceIn(ringPx + dp(80), overlayWidthPx - sideMargin * 2)
         val fullH = expandedHeightPx.coerceAtLeast(ringPx + dp(48))
         val topExpanded = if (hole != null) {
-            expandedIslandTopPx(placement, ringPx, density, statusBarInsetTopPx)
+            expandedIslandTopPx(placement, ringPx, density)
         } else {
-            val centered = (cy - fullH / 2f).roundToInt().coerceAtLeast(1)
-            if (statusBarInsetTopPx > 0) {
-                max(centered, statusBarInsetTopPx + dp(EXPANDED_BELOW_STATUS_BAR_DP))
-            } else {
-                centered
-            }
+            (cy - fullH / 2f).roundToInt().coerceAtLeast(1)
         }
         val leftExpanded = ((overlayWidthPx - fullW) / 2f).roundToInt()
             .coerceIn(sideMargin, max(sideMargin, overlayWidthPx - fullW - sideMargin))
@@ -112,7 +104,6 @@ internal object CameraPillIslandGeometry {
                 expandedWidthPx,
                 expandedHeightPx,
                 expandProgress,
-                statusBarInsetTopPx = statusBarInsetTopPx,
             )
             val expanded = IslandFrame(
                 leftExpanded,
@@ -162,20 +153,14 @@ internal object CameraPillIslandGeometry {
         placement: CameraCutoutPlacement,
         ringDiameterPx: Int,
         density: Float,
-        statusBarInsetTopPx: Int = 0,
-    ): Int {
-        val holeAligned = if (placement.holeRectInOverlay != null) {
+    ): Int =
+        if (placement.holeRectInOverlay != null) {
             compactAlignedIslandTopPx(placement, ringDiameterPx, density)
         } else {
             (placement.centerYInOverlay - compactHeightPx(ringDiameterPx.coerceAtLeast(1), density) / 2f)
                 .roundToInt()
                 .coerceAtLeast(1)
         }
-        if (statusBarInsetTopPx <= 0) return holeAligned
-        val belowStatusBar = (statusBarInsetTopPx + (EXPANDED_BELOW_STATUS_BAR_DP * density).roundToInt())
-            .coerceAtLeast(1)
-        return max(holeAligned, belowStatusBar)
-    }
 
     private fun sideMarginPx(density: Float, dp: Int): Int = (dp * density).roundToInt()
 

@@ -6,9 +6,11 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.test.core.app.ApplicationProvider
+import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.camerapill.CameraPillController
 import dev.octoshrimpy.quik.camerapill.CutoutPathBounds
 import dev.octoshrimpy.quik.camerapill.CutoutRect
+import dev.octoshrimpy.quik.feature.camerapill.CameraPillIslandGeometry
 import dev.octoshrimpy.quik.feature.camerapill.CameraPillOverlay
 import dev.octoshrimpy.quik.feature.camerapill.CameraPillNothing3aTestSupport
 import dev.octoshrimpy.quik.injection.AppComponentManager
@@ -55,8 +57,14 @@ class CameraPillOverlayPlacementTest {
     }
 
     @Test
-    fun expandedCard_deploysBelowStatusBarInset() {
+    fun expandedCard_coversCameraPunch_anchorsOnCompactTop() {
         val overlay = setupOverlay()
+        val placement = overlay.currentPlacement()!!
+        val hole = placement.holeRectInOverlay!!
+        val density = overlay.resources.displayMetrics.density
+        val ringPx = placement.ringDiameterPx
+        val expectedTop = CameraPillIslandGeometry.compactAlignedIslandTopPx(placement, ringPx, density)
+
         overlay.renderModelForTest(
             CameraPillController.UiModel(
                 phase = CameraPillController.Phase.EXPANDED_CARD,
@@ -67,9 +75,14 @@ class CameraPillOverlayPlacementTest {
         )
         val rect = overlay.committedHostRectForTest()
         assertNotNull(rect)
+        assertEquals("expanded top uses compact-aligned anchor", expectedTop, rect!!.top)
+        assertTrue("island ink engulfs punch top", rect.top <= hole.top)
+        assertTrue("island extends below punch", rect.top + rect.height > hole.bottom)
+
+        val holeWell = overlay.findViewById<View>(R.id.cameraPillHoleWell)
         assertTrue(
-            "expanded island must not overlap system status icons",
-            rect!!.top >= STATUS_BAR_TOP,
+            "content reserve keeps body below camera hole",
+            holeWell.height > 0,
         )
     }
 

@@ -970,7 +970,6 @@ class CameraPillOverlay @JvmOverloads constructor(
             expandedWidthPx = expandedW,
             expandedHeightPx = expandedH,
             expandProgress = model.expandProgress,
-            statusBarInsetTopPx = latestStatusBarInsetTopPx,
         )
     }
 
@@ -1048,7 +1047,6 @@ class CameraPillOverlay @JvmOverloads constructor(
             expandedWidthPx = 0,
             expandedHeightPx = 0,
             expandProgress = latest.expandProgress,
-            statusBarInsetTopPx = latestStatusBarInsetTopPx,
         )
         current = frame.toHostRect()
         hostWidthPx = current.width
@@ -1188,7 +1186,6 @@ class CameraPillOverlay @JvmOverloads constructor(
             expandedWidthPx = 0,
             expandedHeightPx = 0,
             expandProgress = model.expandProgress,
-            statusBarInsetTopPx = latestStatusBarInsetTopPx,
         )
         val frozen = morphLayoutFrozenWidthPx
         return if (frozen != null && frozen > 0) frame.copy(width = frozen) else frame
@@ -1204,7 +1201,6 @@ class CameraPillOverlay @JvmOverloads constructor(
             placement,
             placement.ringDiameterPx,
             density,
-            latestStatusBarInsetTopPx,
         )
         val reserve = expandedHoleReservePx(placement, islandTop)
         val content = measureExpandedBodyHeight(model, maxWidth)

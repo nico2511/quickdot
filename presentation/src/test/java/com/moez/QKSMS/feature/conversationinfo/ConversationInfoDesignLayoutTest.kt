@@ -1,10 +1,19 @@
 package dev.octoshrimpy.quik.feature.conversationinfo
 
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
 class ConversationInfoDesignLayoutTest {
+
+    @Test
+    fun controllerListHasSymmetricPaddingWithoutSprocketRail() {
+        val controller = File("src/main/res/layout/conversation_info_controller.xml").readText()
+        assertFalse(controller.contains("sprocket_rail"))
+        assertTrue(controller.contains("android:paddingStart=\"12dp\""))
+        assertTrue(controller.contains("android:paddingEnd=\"12dp\""))
+    }
 
     @Test
     fun sectionHeadersUseSurfaceCardsAndDoto() {

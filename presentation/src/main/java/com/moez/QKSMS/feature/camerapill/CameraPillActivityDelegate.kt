@@ -32,8 +32,13 @@ class CameraPillActivityDelegate @Inject constructor(
     private var overlay: CameraPillOverlay? = null
 
     fun attachIfEnabled(activity: AppCompatActivity) {
+        syncSystemUi(activity)
         if (!prefs.cameraPillEnabled.get()) return
         attach(activity)
+    }
+
+    fun syncSystemUi(activity: AppCompatActivity) {
+        CameraPillSystemUi.sync(activity, prefs.cameraPillEnabled.get())
     }
 
     /** Masque la pastille pour ne pas capter les appuis (ex. tiroir navigation ouvert). */
@@ -84,7 +89,10 @@ class CameraPillActivityDelegate @Inject constructor(
                         decor.removeView(pill)
                         overlay = null
                     }
-                    Lifecycle.Event.ON_RESUME -> pill.requestPlacementUpdate()
+                    Lifecycle.Event.ON_RESUME -> {
+                        syncSystemUi(activity)
+                        pill.requestPlacementUpdate()
+                    }
                     else -> Unit
                 }
             },

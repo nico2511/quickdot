@@ -59,11 +59,19 @@ object DisplayCutoutSource {
             else -> emptyList<CutoutRect>() to "none"
         }
 
-        val statusTop = rootInsets
-            ?.getInsets(WindowInsetsCompat.Type.statusBars())
-            ?.top
-            ?: overlayInsets?.getInsets(WindowInsetsCompat.Type.statusBars())?.top
-            ?: 0
+        val statusTop = rootInsets?.let { insets ->
+            CameraPillSystemUi.contentTopInsetPx(
+                insets,
+                cameraPillEnabled = true,
+                visibleTopPx = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
+            )
+        } ?: overlayInsets?.let { insets ->
+            CameraPillSystemUi.contentTopInsetPx(
+                insets,
+                cameraPillEnabled = true,
+                visibleTopPx = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top,
+            )
+        } ?: 0
 
         return Snapshot(
             rectsUsed = used,

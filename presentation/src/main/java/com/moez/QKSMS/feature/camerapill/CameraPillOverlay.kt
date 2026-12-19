@@ -11,7 +11,9 @@ import android.graphics.drawable.GradientDrawable
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.LinearInterpolator
+import android.widget.TextClock
 import android.widget.TextView
+import android.content.res.Configuration
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -225,6 +227,13 @@ class CameraPillOverlay @JvmOverloads constructor(
 
         ViewCompat.setOnApplyWindowInsetsListener(this, placementListener)
         ensureSpringMorph()
+        applyStatusClockTheme()
+        binding.cameraPillStatusClock.alpha = 1f
+    }
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        layoutStatusClock(latestPlacement)
     }
 
     override fun onAttachedToWindow() {
@@ -410,6 +419,10 @@ class CameraPillOverlay @JvmOverloads constructor(
         else -> null
     }
 
+    internal fun statusClockForTest(): TextClock = binding.cameraPillStatusClock
+
+    internal fun statusClockAlphaForTest(): Float = binding.cameraPillStatusClock.alpha
+
     internal fun pillLayoutMetrics(): PillLayoutMetrics? {
         val placement = latestPlacement ?: return null
         val host = binding.cameraPillTouch
@@ -566,6 +579,7 @@ class CameraPillOverlay @JvmOverloads constructor(
     fun bindIslandTheme(colors: Colors, fontProvider: FontProvider) {
         islandColors = colors
         islandFonts = fontProvider
+        applyStatusClockTheme()
         applyIslandTheme(latest)
     }
 
@@ -1785,7 +1799,47 @@ class CameraPillOverlay @JvmOverloads constructor(
             }
             layoutPillForCurrentPhase(placement, animate, kind, fromPhase)
         }
+        applyStatusClockAlpha(model.phase, animate)
         previousPhase = model.phase
+    }
+
+    private fun applyStatusClockTheme() {
+        val night =
+            (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                Configuration.UI_MODE_NIGHT_YES
+        val color = if (night) STATUS_CLOCK_COLOR_DARK_THEME else STATUS_CLOCK_COLOR_LIGHT_THEME
+        binding.cameraPillStatusClock.setTextColor(color)
+    }
+
+    private fun applyStatusClockAlpha(phase: CameraPillController.Phase, animate: Boolean) {
+        val clock = binding.cameraPillStatusClock
+        val target = if (phase == CameraPillController.Phase.REST) 1f else 0f
+        clock.animate().cancel()
+        if (!animate || systemAnimatorScale() == 0f) {
+            clock.alpha = target
+            return
+        }
+        val duration = if (target == 0f) CLOCK_FADE_OUT_MS else CLOCK_FADE_IN_MS
+        clock.animate().alpha(target).setDuration(duration).start()
+    }
+
+    private fun layoutStatusClock(placement: CameraCutoutPlacement?) {
+        val clock = binding.cameraPillStatusClock
+        if (placement == null || width <= 0 || height <= 0) {
+            clock.isVisible = false
+            return
+        }
+        clock.isVisible = true
+        val marginStart = STATUS_CLOCK_MARGIN_START_DP.dp
+        val widthSpec = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+        val heightSpec = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+        clock.measure(widthSpec, heightSpec)
+        val clockH = clock.measuredHeight.coerceAtLeast(1)
+        val clockW = clock.measuredWidth.coerceAtLeast(1)
+        val cy = placement.centerYInOverlay
+        val top = (cy - clockH / 2f).roundToInt().coerceIn(0, (height - clockH).coerceAtLeast(0))
+        val left = marginStart
+        clock.layout(left, top, left + clockW, top + clockH)
     }
 
     private fun islandShrinks(
@@ -1961,5 +2015,10 @@ class CameraPillOverlay @JvmOverloads constructor(
         val INK_COLOR_LIGHT: Int = CameraPillIslandGeometry.INK_COLOR
         val PAPER_COLOR_LIGHT: Int = Color.parseColor("#FFF7F6F2")
         const val HOLE_CLEARANCE_DP = CameraPillIslandGeometry.HOLE_SIDE_CLEARANCE_DP
+        private const val STATUS_CLOCK_MARGIN_START_DP = 19
+        private const val STATUS_CLOCK_COLOR_DARK_THEME = 0xE6FFFFFF.toInt()
+        private const val STATUS_CLOCK_COLOR_LIGHT_THEME = 0xD9000000.toInt()
+        private const val CLOCK_FADE_OUT_MS = 140L
+        private const val CLOCK_FADE_IN_MS = 165L
     }
 }

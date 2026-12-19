@@ -22,26 +22,24 @@ class CameraPillMainRegressionTest {
     }
 
     @Test
-    fun camerapillSources_doNotHideOrOverrideStatusBars() {
+    fun cameraPillOverlay_doesNotToggleStatusBarsOnPhaseTransitions() {
         val base = File(System.getProperty("user.dir") ?: ".")
         val presentationRoot = if (base.name == "presentation") base else File(base, "presentation")
-        val camerapillDir = File(
+        val overlay = File(
             presentationRoot,
-            "src/main/java/com/moez/QKSMS/feature/camerapill",
+            "src/main/java/com/moez/QKSMS/feature/camerapill/CameraPillOverlay.kt",
         )
+        val text = overlay.readText()
         val forbidden = listOf(
             ".hide(WindowInsetsCompat.Type.statusBars())",
             ".show(WindowInsetsCompat.Type.statusBars())",
             "setStatusBarInsetOverride",
         )
-        camerapillDir.walkTopDown().filter { it.isFile && it.extension == "kt" }.forEach { file ->
-            val text = file.readText()
-            forbidden.forEach { needle ->
-                assertFalse(
-                    "${file.name} must not call $needle",
-                    text.contains(needle),
-                )
-            }
+        forbidden.forEach { needle ->
+            assertFalse(
+                "CameraPillOverlay must not call $needle (phase transitions stay system-ui neutral)",
+                text.contains(needle),
+            )
         }
     }
 

@@ -16,6 +16,18 @@
         android:contentDescription="@string/camera_pill_scrim_cd"
         android:visibility="gone" />
 
+    <TextClock
+        android:id="@+id/cameraPillStatusClock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|top"
+        android:format12Hour="h:mm"
+        android:format24Hour="HH:mm"
+        android:importantForAccessibility="no"
+        android:includeFontPadding="false"
+        android:textSize="13.5sp"
+        tools:text="14:32" />
+
     <FrameLayout
         android:id="@+id/cameraPillTouch"
         android:layout_width="wrap_content"

@@ -22,6 +22,30 @@ class CameraPillMainRegressionTest {
     }
 
     @Test
+    fun camerapillSources_doNotHideOrOverrideStatusBars() {
+        val base = File(System.getProperty("user.dir") ?: ".")
+        val presentationRoot = if (base.name == "presentation") base else File(base, "presentation")
+        val camerapillDir = File(
+            presentationRoot,
+            "src/main/java/com/moez/QKSMS/feature/camerapill",
+        )
+        val forbidden = listOf(
+            ".hide(WindowInsetsCompat.Type.statusBars())",
+            ".show(WindowInsetsCompat.Type.statusBars())",
+            "setStatusBarInsetOverride",
+        )
+        camerapillDir.walkTopDown().filter { it.isFile && it.extension == "kt" }.forEach { file ->
+            val text = file.readText()
+            forbidden.forEach { needle ->
+                assertFalse(
+                    "${file.name} must not call $needle",
+                    text.contains(needle),
+                )
+            }
+        }
+    }
+
+    @Test
     fun mainLayouts_noInlineCameraPillOverlay() {
         val base = File(System.getProperty("user.dir") ?: ".")
         val presentationRoot = if (base.name == "presentation") base else File(base, "presentation")

@@ -30,7 +30,6 @@ class CameraPillActivityDelegate @Inject constructor(
 ) {
 
     private var overlay: CameraPillOverlay? = null
-    private var statusBarCoordinator: CameraPillStatusBarCoordinator? = null
 
     fun attachIfEnabled(activity: AppCompatActivity) {
         if (!prefs.cameraPillEnabled.get()) return
@@ -48,6 +47,7 @@ class CameraPillActivityDelegate @Inject constructor(
         val decor = activity.window.decorView as ViewGroup
         decor.findViewWithTag<ViewGroup>(TAG_OVERLAY)?.let { decor.removeView(it) }
 
+        val overlayElevationPx = 16f * activity.resources.displayMetrics.density
         val pill = CameraPillOverlay(activity).apply {
             calibrationPreferences = calibrationPreferences
             id = R.id.cameraPillOverlay
@@ -56,7 +56,8 @@ class CameraPillActivityDelegate @Inject constructor(
             isFocusable = false
             clipChildren = false
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            elevation = 0f
+            elevation = overlayElevationPx
+            translationZ = overlayElevationPx
             layoutParams = FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -65,9 +66,6 @@ class CameraPillActivityDelegate @Inject constructor(
         decor.addView(pill)
         pill.bindIslandTheme(colors, fontProvider)
         overlay = pill
-        val statusBar = CameraPillStatusBarCoordinator(activity)
-        statusBarCoordinator = statusBar
-        pill.statusBarHost = statusBar
 
         val scope = AndroidLifecycleScopeProvider.from(activity, Lifecycle.Event.ON_DESTROY)
         pill.bind(
@@ -76,22 +74,16 @@ class CameraPillActivityDelegate @Inject constructor(
             onOpenThread = { threadId -> navigator.showConversation(threadId) },
             onReply = { threadId -> navigator.showConversation(threadId) },
             onOtpCopied = { _ -> },
-            onContentPadding = { /* EdgeToEdge only */ },
+            onContentPadding = { /* overlay only; no content padding */ },
         )
         activity.lifecycle.addObserver(
             androidx.lifecycle.LifecycleEventObserver { _, event ->
                 when (event) {
                     Lifecycle.Event.ON_DESTROY -> {
                         pill.unbind()
-                        pill.statusBarHost = null
-                        statusBarCoordinator?.forceShowForLifecycle()
-                        statusBarCoordinator = null
                         decor.removeView(pill)
                         overlay = null
                     }
-                    Lifecycle.Event.ON_PAUSE,
-                    Lifecycle.Event.ON_STOP,
-                    -> statusBarCoordinator?.forceShowForLifecycle()
                     Lifecycle.Event.ON_RESUME -> pill.requestPlacementUpdate()
                     else -> Unit
                 }

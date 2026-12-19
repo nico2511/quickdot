@@ -82,7 +82,7 @@ class CameraPillOverlay @JvmOverloads constructor(
     private var hostWidthPx = 0
     private var hostHeightPx = 0
     var calibrationPreferences: CameraPillCalibrationPreferences? = null
-    internal var statusBarHost: CameraPillStatusBarHost? = null
+    private var latestStatusBarInsetTopPx = 0
 
     private var committedHostRect: HostRect? = null
     private var compactRelayoutGuard = false
@@ -120,9 +120,6 @@ class CameraPillOverlay @JvmOverloads constructor(
                 applyMorphContentLayerAlpha()
                 committedHostRect = frame.toHostRect()
                 committedCornerRadiusPx = frame.cornerRadiusPx
-                if (latest.phase == CameraPillController.Phase.REST) {
-                    statusBarHost?.onCollapseAnimationFinished()
-                }
             },
         )
     }
@@ -241,7 +238,6 @@ class CameraPillOverlay @JvmOverloads constructor(
         rootView.removeOnLayoutChangeListener(layoutChangeListener)
         ViewCompat.setOnApplyWindowInsetsListener(this, null)
         if (::springMorph.isInitialized) springMorph.cancel()
-        statusBarHost?.forceShowForLifecycle()
         super.onDetachedFromWindow()
     }
 
@@ -286,6 +282,7 @@ class CameraPillOverlay @JvmOverloads constructor(
             ringMarginMinPerSidePx = margin4Px,
             cutoutSource = cutoutSource,
         )
+        latestStatusBarInsetTopPx = statusBarInsetTop
         latestPlacement = applyCalibration(placement)
         if (latest.phase == CameraPillController.Phase.REST) {
             applyRestVisibility(latestPlacement!!)
@@ -550,6 +547,7 @@ class CameraPillOverlay @JvmOverloads constructor(
             overlayWidth,
             placement,
         )
+        latestStatusBarInsetTopPx = snapshot.statusBarInsetTop
         latestPlacement = applyCalibration(placement)
         contentGuard?.invoke(placement.contentPaddingHorizontal)
         if (latest.phase == CameraPillController.Phase.REST) {
@@ -637,7 +635,6 @@ class CameraPillOverlay @JvmOverloads constructor(
     }
 
     fun unbind() {
-        statusBarHost?.forceShowForLifecycle()
         bridge?.setHostActive(false)
         bridge = null
     }
@@ -766,10 +763,8 @@ class CameraPillOverlay @JvmOverloads constructor(
             binding.cameraPillCompactRow.translationY = 0f
             binding.cameraPillCompactRow.scaleX = 1f
             binding.cameraPillCompactRow.scaleY = 1f
-            syncStatusBarForPhase(latest.phase, instant = true, kind = kind)
             return
         }
-        syncStatusBarForPhase(latest.phase, instant = false, kind = kind)
         if (isSendingToSentCompact(fromPhase, latest.phase, fromFrame, targetFrame)) {
             runSendingToSentCrossfade(placement, targetFrame, fromFrame)
             maybeHapticForPhase(latest.phase)
@@ -931,23 +926,6 @@ class CameraPillOverlay @JvmOverloads constructor(
             committedHostRect = targetFrame.toHostRect()
             committedCornerRadiusPx = targetFrame.cornerRadiusPx
             morphContent.snapVisible()
-        }
-    }
-
-    private fun syncStatusBarForPhase(
-        phase: CameraPillController.Phase,
-        instant: Boolean,
-        kind: CameraPillMorphSpringConfig.MorphKind,
-    ) {
-        val host = statusBarHost ?: return
-        if (phase != CameraPillController.Phase.REST) {
-            host.onIslandActive()
-            return
-        }
-        if (instant || kind != CameraPillMorphSpringConfig.MorphKind.CLOSE) {
-            host.onIslandIdle(immediate = true)
-        } else {
-            host.onIslandIdle(immediate = false)
         }
     }
 

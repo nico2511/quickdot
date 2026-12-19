@@ -149,7 +149,11 @@ internal object CameraPillIslandGeometry {
         return (holeTop - (EXPANDED_TOP_ABOVE_HOLE_DP * density).roundToInt()).coerceAtLeast(1)
     }
 
-    fun expandedIslandTopPx(placement: CameraCutoutPlacement, ringDiameterPx: Int, density: Float): Int =
+    fun expandedIslandTopPx(
+        placement: CameraCutoutPlacement,
+        ringDiameterPx: Int,
+        density: Float,
+    ): Int =
         if (placement.holeRectInOverlay != null) {
             compactAlignedIslandTopPx(placement, ringDiameterPx, density)
         } else {

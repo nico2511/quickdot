@@ -38,13 +38,17 @@
         android:drawableTint="?android:attr/textColorTertiary"
         android:gravity="center"
         android:text="@string/info_section_people"
+        android:textAllCaps="false"
         android:visibility="gone"
+        app:textFont="display"
         tools:visibility="visible" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/selectableItemBackground"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/conversation_info_surface_card"
+        android:foreground="?attr/selectableItemBackground"
         android:paddingStart="12dp"
         android:paddingTop="8dp"
         android:paddingEnd="8dp"

@@ -7,8 +7,15 @@ import androidx.test.core.app.ApplicationProvider
 import dev.octoshrimpy.quik.camerapill.CameraPillController
 import dev.octoshrimpy.quik.camerapill.CutoutPathBounds
 import dev.octoshrimpy.quik.camerapill.CutoutRect
+import com.f2prateek.rx.preferences2.RxSharedPreferences
+import dev.octoshrimpy.quik.common.util.Colors
+import dev.octoshrimpy.quik.common.util.FontProvider
 import dev.octoshrimpy.quik.injection.AppComponentManager
 import dev.octoshrimpy.quik.test.RobolectricQKApplication
+import dev.octoshrimpy.quik.util.Preferences
+import dev.octoshrimpy.quik.util.ProBillingHook
+import dev.octoshrimpy.quik.billing.PlayStyleEnforcement
+import android.preference.PreferenceManager
 import kotlin.math.roundToInt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -56,6 +63,21 @@ class CameraPillStatusClockTest {
 
     overlay.renderModelForTest(CameraPillController.UiModel(phase = CameraPillController.Phase.REST), animate = false)
     assertEquals(1f, overlay.statusClockAlphaForTest(), 0.001f)
+  }
+
+  @Test
+  fun rest_clockUsesBundledDotoDisplay() {
+    val app = ApplicationProvider.getApplicationContext<RobolectricQKApplication>()
+    val prefs = Preferences(
+      app,
+      RxSharedPreferences.create(PreferenceManager.getDefaultSharedPreferences(app)),
+      PreferenceManager.getDefaultSharedPreferences(app),
+    )
+    val colors = Colors(app, prefs, ProBillingHook(prefs, PlayStyleEnforcement()))
+    val fonts = FontProvider(app)
+    val overlay = setupOverlay()
+    overlay.bindIslandThemeForTest(colors, fonts)
+    assertEquals(fonts.display, overlay.statusClockForTest().typeface)
   }
 
   @Test

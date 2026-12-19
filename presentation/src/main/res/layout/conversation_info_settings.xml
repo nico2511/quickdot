@@ -21,8 +21,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/conversation_info_surface_card"
     android:orientation="vertical"
-    android:paddingTop="8dp">
+    android:paddingTop="8dp"
+    android:paddingBottom="4dp">
 
     <dev.octoshrimpy.quik.common.widget.QkTextView
         style="@style/TextSection"
@@ -36,7 +39,9 @@
         android:drawablePadding="8dp"
         android:drawableTint="?android:attr/textColorTertiary"
         android:gravity="center"
-        android:text="@string/info_section_conversation" />
+        android:text="@string/info_section_conversation"
+        android:textAllCaps="false"
+        app:textFont="display" />
 
     <dev.octoshrimpy.quik.common.widget.PreferenceView
         android:id="@+id/groupName"

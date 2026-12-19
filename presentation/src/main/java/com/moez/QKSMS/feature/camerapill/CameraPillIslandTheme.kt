@@ -105,6 +105,11 @@ object CameraPillIslandTheme {
         binding.cameraPillOtpTapHint.typeface = fonts.body
         binding.cameraPillReply.typeface = fonts.body
 
+        binding.cameraPillStatusClock.apply {
+            typeface = fonts.display
+            fontFeatureSettings = "tnum"
+        }
+
         listOf(
             binding.cameraPillInitials,
             binding.cameraPillExpandAvatarInitials,

@@ -61,8 +61,6 @@ import dev.octoshrimpy.quik.common.util.TextViewStyler
 import dev.octoshrimpy.quik.common.util.extensions.dpToPx
 import dev.octoshrimpy.quik.common.util.extensions.getColorCompat
 import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
-import dev.octoshrimpy.quik.common.util.extensions.applyIncomingBubbleCustomAccent
-import dev.octoshrimpy.quik.common.util.extensions.applySpeakerStroke
 import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 import dev.octoshrimpy.quik.common.util.extensions.setPadding
 import dev.octoshrimpy.quik.common.util.extensions.setTint
@@ -414,7 +412,7 @@ class MessagesAdapter @Inject constructor(
         val reactionText: TextView
         val status: TextView
         val meters: List<ImageView>
-        var identity: View? = null
+        var bubbleAccentDot: View? = null
         val speaker = if (isOutgoing) 0 else accent
 
         if (isOutgoing) {
@@ -507,7 +505,6 @@ class MessagesAdapter @Inject constructor(
             status = binding.status
             meters = listOf(binding.meter1, binding.meter2, binding.meter3)
 
-            // Incoming thread avatars stay neutral; the identity rail carries accent.
             binding.avatar.apply {
                 square = true
                 speakerInk = false
@@ -516,8 +513,7 @@ class MessagesAdapter @Inject constructor(
                 setRecipient(contactCache[message.address])
                 setVisible(!canGroup(message, next), View.INVISIBLE)
             }
-            identity = binding.identity
-            identity.setBackgroundTint(accent)
+            bubbleAccentDot = binding.bubbleAccentDot
 
             body.apply {
                 highlightColor = accent.withAlpha(0x33)
@@ -673,37 +669,28 @@ class MessagesAdapter @Inject constructor(
             quote.setVisible(false)
         }
 
+        val canGroupWithPrevious = canGroup(message, previous) ||
+            message.parts.any { !it.isSmil() && !it.isText() }
+        val canGroupWithNext = canGroup(message, next)
+        val bubbleSegment = AsymmetricBubbleStyle.segment(canGroupWithPrevious, canGroupWithNext)
+
         bubble.apply {
             setVisible(body.visibility == View.VISIBLE || quoted != null)
-            setBackgroundResource(
-                getBubble(
-                    emojiOnly = emojiOnly,
-                    canGroupWithPrevious = canGroup(message, previous) ||
-                            message.parts.any { !it.isSmil() && !it.isText() },
-                    canGroupWithNext = canGroup(message, next),
-                    isMe = message.isMe()
+            if (emojiOnly) {
+                setBackgroundResource(R.drawable.message_emoji)
+                backgroundTintList = null
+            } else {
+                AsymmetricBubbleStyle.apply(
+                    this,
+                    context,
+                    isOutgoing = isOutgoing,
+                    segment = bubbleSegment,
+                    night = night,
+                    customOutgoingFill = customOutgoingFill,
                 )
-            )
-            if (!emojiOnly) {
-                when {
-                    isOutgoing && customOutgoingFill != null ->
-                        setBackgroundTint(customOutgoingFill)
-                    isOutgoing ->
-                        setBackgroundTint(context.getColorCompat(R.color.bubbleOutgoing))
-                    bubbleCustom ->
-                        applyIncomingBubbleCustomAccent(
-                            BubbleTone.incomingFill(night),
-                            accent,
-                        )
-                    else ->
-                        applySpeakerStroke(
-                            context.getColorCompat(R.color.bubbleIncomingStroke),
-                        )
-                }
             }
         }
-
-        identity?.setVisible(!emojiOnly && !isOutgoing)
+        AsymmetricBubbleStyle.bindAccentDot(bubbleAccentDot, accent, incoming = !isOutgoing, emojiOnly = emojiOnly)
 
         // Bind the parts
         parts.adapter = partsAdapterProvider.get().apply {

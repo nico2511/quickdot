@@ -114,39 +114,34 @@
                 android:paddingEnd="4dp"
                 android:paddingStart="4dp">
 
-                <View
-                    android:id="@+id/identity"
-                    android:layout_width="3dp"
-                    android:layout_height="wrap_content"
-                    android:layout_alignTop="@id/parts"
-                    android:layout_alignBottom="@id/bubble"
-                    android:layout_alignParentStart="true"
-                    android:background="@drawable/identity_rail"
-                    android:importantForAccessibility="no" />
-
                 <dev.octoshrimpy.quik.common.widget.QkContextMenuRecyclerViewLongMmsPart
                     android:id="@+id/parts"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentTop="true"
-                    android:layout_marginStart="8dp"
-                    android:layout_toEndOf="@id/identity"
+                    android:layout_alignParentStart="true"
                     android:nestedScrollingEnabled="false"
                     android:orientation="vertical"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     tools:itemCount="1"
                     tools:listitem="@layout/mms_image_preview_list_item" />
 
-                <LinearLayout
+                <FrameLayout
                     android:id="@+id/bubble"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/parts"
-                    android:layout_marginStart="8dp"
+                    android:layout_alignParentStart="true"
                     android:layout_marginTop="2dp"
-                    android:layout_toEndOf="@id/identity"
-                    android:orientation="vertical"
+                    android:clipToPadding="false"
+                    android:clipChildren="false"
                     tools:background="@drawable/message_in_only">
+
+                    <LinearLayout
+                        android:id="@+id/bubbleContent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
 
                     <LinearLayout
                         android:id="@+id/quote"
@@ -205,7 +200,21 @@
                         android:textIsSelectable="true"
                         tools:text="@tools:sample/lorem/random" />
 
-                </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:id="@+id/bubbleAccentDot"
+                        android:layout_width="5dp"
+                        android:layout_height="5dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="7dp"
+                        android:layout_marginEnd="7dp"
+                        android:background="@drawable/pixel_square"
+                        android:importantForAccessibility="no"
+                        android:visibility="gone"
+                        tools:visibility="visible" />
+
+                </FrameLayout>
 
                 <LinearLayout
                     android:id="@+id/reactions"

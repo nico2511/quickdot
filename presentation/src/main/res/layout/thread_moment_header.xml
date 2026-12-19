@@ -17,8 +17,10 @@
         android:fontFamily="@font/doto_bold"
         android:gravity="center"
         android:textAlignment="center"
+        android:textAllCaps="false"
         android:textColor="?android:attr/textColorSecondary"
         app:fontFamily="@font/doto_bold"
+        app:textFont="display"
         app:textSize="secondary"
         tools:text="Aujourd'hui · lundi 6 décembre" />
 
@@ -27,11 +29,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
-        android:fontFamily="@font/space_mono"
+        android:fontFamily="@font/doto_bold"
         android:gravity="center"
         android:textAlignment="center"
+        android:textAllCaps="false"
         android:textColor="?android:attr/textColorTertiary"
-        app:fontFamily="@font/space_mono"
+        app:fontFamily="@font/doto_bold"
+        app:textFont="display"
         app:textSize="tertiary"
         tools:text="18:02 – 18:31 · 9 msg" />
 

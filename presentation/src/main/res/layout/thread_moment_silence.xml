@@ -12,11 +12,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:fontFamily="@font/space_mono"
+        android:fontFamily="@font/doto_bold"
         android:gravity="center"
         android:textAlignment="center"
+        android:textAllCaps="false"
         android:textColor="?android:attr/textColorTertiary"
-        app:fontFamily="@font/space_mono"
+        app:fontFamily="@font/doto_bold"
+        app:textFont="display"
         app:textSize="tertiary"
         tools:text="1 j sans message" />
 

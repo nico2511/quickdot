@@ -279,10 +279,4 @@
 
 </ScrollView>
 
-    <View
-        android:layout_width="12dp"
-        android:layout_height="match_parent"
-        android:background="@drawable/sprocket_rail"
-        android:importantForAccessibility="no" />
-
 </FrameLayout>

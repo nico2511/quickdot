@@ -62,10 +62,5 @@
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/blocked_list_item" />
 
-    <View
-        android:layout_width="12dp"
-        android:layout_height="match_parent"
-        android:background="@drawable/sprocket_rail"
-        android:importantForAccessibility="no" />
 
 </FrameLayout>

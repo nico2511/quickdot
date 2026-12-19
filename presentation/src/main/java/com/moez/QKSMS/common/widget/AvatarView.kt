@@ -19,6 +19,7 @@
 package dev.octoshrimpy.quik.common.widget
 
 import android.content.Context
+import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.LayoutInflater
@@ -34,6 +35,7 @@ import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 import dev.octoshrimpy.quik.common.util.extensions.setTint
 import dev.octoshrimpy.quik.databinding.AvatarViewBinding
 import dev.octoshrimpy.quik.injection.appComponent
+import dev.octoshrimpy.quik.feature.compose.AsymmetricBubbleStyle
 import dev.octoshrimpy.quik.model.Recipient
 import dev.octoshrimpy.quik.util.GlideApp
 import dev.octoshrimpy.quik.util.Preferences
@@ -57,6 +59,7 @@ class AvatarView @JvmOverloads constructor(
     private var layout: AvatarViewBinding
 
     private var inflated = false
+    private var accentBorderColor: Int? = null
 
     var monochrome: Boolean = false
         set(value) {
@@ -104,7 +107,7 @@ class AvatarView @JvmOverloads constructor(
     var square: Boolean = false
         set(value) {
             field = value
-            if (inflated) applyShape()
+            if (inflated) applyBackground()
         }
 
     init {
@@ -116,12 +119,51 @@ class AvatarView @JvmOverloads constructor(
 
         layout = AvatarViewBinding.inflate(LayoutInflater.from(context), this)
         inflated = true
-        applyShape()
+        applyBackground()
     }
 
     private fun applyShape() {
         setBackgroundResource(if (square) R.drawable.rounded_rectangle_4dp else R.drawable.circle)
         clipToOutline = true
+    }
+
+    private fun applyBackground() {
+        val border = accentBorderColor
+        if (border == null) {
+            applyShape()
+            setBackgroundTint(theme.theme)
+            return
+        }
+        val density = resources.displayMetrics.density
+        val strokePx = AsymmetricBubbleStyle.avatarAccentBorderPx(density)
+        val drawable = GradientDrawable().apply {
+            if (square) {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 4f * density
+            } else {
+                shape = GradientDrawable.OVAL
+            }
+            setColor(theme.theme)
+            setStroke(strokePx, border)
+        }
+        background = drawable
+        backgroundTintList = null
+        clipToOutline = true
+    }
+
+    /** Incoming-thread stamps: 1.5 dp outline in the conversation accent color. */
+    fun setAccentBorder(color: Int) {
+        accentBorderColor = color
+        if (inflated) {
+            applyBackground()
+        }
+    }
+
+    fun clearAccentBorder() {
+        accentBorderColor = null
+        if (inflated) {
+            applyBackground()
+        }
     }
 
     /**
@@ -198,8 +240,7 @@ class AvatarView @JvmOverloads constructor(
             }
         }
 
-        // Apply theme
-        setBackgroundTint(theme.theme)
+        applyBackground()
         layout.initial.setTextColor(theme.textPrimary)
         layout.icon.setTint(theme.textPrimary)
 

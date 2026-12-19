@@ -2,7 +2,8 @@
  * Copyright (C) 2026 nico2511
  *
  * Variant C ("Asymmetric Nothing") conversation bubbles: matte fills, neutral 1 dp
- * outline, 16/4 dp corners by group position, and a 5 dp accent mark on incoming bodies.
+ * outline on outgoing bubbles, 1.5 dp conversation-accent stroke on incoming bodies, and
+ * 16/4 dp corners by group position.
  */
 package dev.octoshrimpy.quik.feature.compose
 
@@ -13,7 +14,6 @@ import android.view.View
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.util.BubbleTone
 import dev.octoshrimpy.quik.common.util.extensions.getColorCompat
-import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 import dev.octoshrimpy.quik.util.QuickdotDesignTokens
 import kotlin.math.roundToInt
 
@@ -28,7 +28,9 @@ object AsymmetricBubbleStyle {
 
     private const val CORNER_LARGE_DP = 16f
     private const val CORNER_SMALL_DP = 4f
-    private const val STROKE_DP = 1f
+    private const val STROKE_OUTGOING_DP = 1f
+    private const val STROKE_INCOMING_DP = 1.5f
+    const val AVATAR_ACCENT_BORDER_DP = 1.5f
     private const val PAD_H_DP = 12f
     private const val PAD_V_DP = 8f
 
@@ -46,16 +48,20 @@ object AsymmetricBubbleStyle {
         segment: Segment,
         night: Boolean,
         customOutgoingFill: Int?,
+        threadAccent: Int? = null,
     ) {
         val density = context.resources.displayMetrics.density
         val radii = cornerRadiiPx(density, isOutgoing, segment)
-        val strokePx = (STROKE_DP * density).roundToInt().coerceAtLeast(1)
+        val strokePx = strokeWidthPx(density, isOutgoing)
         val fill = when {
             isOutgoing && customOutgoingFill != null -> customOutgoingFill
             isOutgoing -> defaultOutgoingFill(context, night)
             else -> incomingFill(night)
         }
-        val stroke = outlineColor(context, night)
+        val stroke = when {
+            !isOutgoing && threadAccent != null -> threadAccent
+            else -> outlineColor(context, night)
+        }
         val drawable = GradientDrawable().apply {
             cornerRadii = radii
             setColor(fill)
@@ -72,6 +78,14 @@ object AsymmetricBubbleStyle {
         if (night) QuickdotDesignTokens.Dark.SURFACE_CONTAINER_LOW else QuickdotDesignTokens.Light.SURFACE_CONTAINER
 
     fun outlineColor(context: Context, night: Boolean): Int = context.getColorCompat(R.color.outlineVariant)
+
+    fun strokeWidthPx(density: Float, isOutgoing: Boolean): Int {
+        val strokeDp = if (isOutgoing) STROKE_OUTGOING_DP else STROKE_INCOMING_DP
+        return (strokeDp * density).roundToInt().coerceAtLeast(1)
+    }
+
+    fun avatarAccentBorderPx(density: Float): Int =
+        (AVATAR_ACCENT_BORDER_DP * density).roundToInt().coerceAtLeast(1)
 
     fun defaultOutgoingFill(context: Context, night: Boolean): Int =
         if (night) QuickdotDesignTokens.Dark.ON_SURFACE else QuickdotDesignTokens.Light.ON_SURFACE
@@ -113,15 +127,6 @@ object AsymmetricBubbleStyle {
         floatArrayOf(tl, tl, tr, tr, br, br, bl, bl)
 
     private data class Quad(val tl: Float, val tr: Float, val br: Float, val bl: Float)
-
-    fun bindAccentDot(dot: View?, accent: Int, incoming: Boolean, emojiOnly: Boolean) {
-        if (dot == null) return
-        val visible = incoming && !emojiOnly
-        dot.visibility = if (visible) View.VISIBLE else View.GONE
-        if (visible) {
-            dot.setBackgroundTint(accent)
-        }
-    }
 
     fun nightMode(context: Context): Boolean =
         (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==

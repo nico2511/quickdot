@@ -1,5 +1,14 @@
 [
   {
+    "versionCode": 33,
+    "versionName": "0.1.32",
+    "fixed": [
+      "## What's Changed",
+      "* Île caméra : plein écran permanent lorsqu'elle est activée, plus aucun chevauchement avec les icônes de la barre d'état.",
+      "* Horloge minimale affichée à gauche, qui s'efface automatiquement en fondu à l'ouverture de l'île."
+    ]
+  },
+  {
     "versionCode": 32,
     "versionName": "0.1.31",
     "fixed": [

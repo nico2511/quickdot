@@ -24,18 +24,22 @@
     <color name="rippleLight">#1f000000</color>
     <color name="rippleDark">#33ffffff</color>
 
-    <color name="toolbarLight">#FFFFFF</color>
-    <color name="toolbarDark">#1B1B1B</color>
+    <color name="toolbarLight">@color/backgroundLight</color>
+    <color name="toolbarDark">@color/backgroundDark</color>
     <color name="toolbarTranslucent">#88000000</color>
 
-    <color name="backgroundLight">#FFFFFF</color>
-    <color name="backgroundDark">#1B1B1B</color>
+    <color name="backgroundLight">#F5F5F5</color>
+    <color name="backgroundDark">#111111</color>
     <color name="dialogSurface">@color/backgroundLight</color>
-    <color name="surfaceLight">#F3F3F3</color>
-    <color name="surfaceDark">#2A2A2A</color>
+    <color name="surfaceLight">#EFEFEF</color>
+    <color name="surfaceDark">#292929</color>
+    <color name="surfaceContainerLow">#EFEFEF</color>
+    <color name="surfaceContainer">#E8E8E8</color>
+    <color name="surfaceContainerLowest">#161616</color>
+    <color name="outlineVariant">#D4D4D4</color>
 
-    <!-- Own signal red. Not a third-party brand colour. -->
-    <color name="accent">#E10600</color>
+    <!-- Nothing Red accent (design.md). -->
+    <color name="accent">#D71921</color>
 
     <color name="qd_camera_pill_ink">#111111</color>
     <color name="qd_camera_pill_paper">#FFFFFF</color>
@@ -43,23 +47,25 @@
     <color name="qd_camera_pill_ring">#38111111</color>
     <color name="qd_camera_pill_success">#FFFFFF</color>
 
-    <color name="textPrimary">#111111</color>
-    <color name="textPrimaryDisabled">#4C111111</color>
-    <color name="textSecondary">#5C5C5C</color>
+    <color name="textPrimary">#141414</color>
+    <color name="textPrimaryDisabled">#4C141414</color>
+    <color name="textSecondary">#525252</color>
     <color name="textSecondaryDisabled">#4C5C5C5C</color>
     <color name="textTertiary">#6E6E6E</color>
-    <color name="bubbleColor80">#CCF3F3F3</color>
+    <color name="bubbleColor80">#CCE8E8E8</color>
     <!-- Conversation attach-menu scrim (content behind the menu, not the menu itself). -->
     <color name="attachMenuScrim">#66000000</color>
 
-    <color name="textPrimaryDark">#FFFFFFFF</color>
-    <color name="textPrimaryDisabledDark">#7FFFFFFF</color>
-    <color name="textSecondaryDark">#C8C8C8</color>
+    <color name="textPrimaryDark">#F5F5F5</color>
+    <color name="textPrimaryDisabledDark">#7FF5F5F5</color>
+    <color name="textSecondaryDark">#A3A3A3</color>
     <color name="textSecondaryDisabledDark">#668A8A8A</color>
     <color name="textTertiaryDark">#8A8A8A</color>
 
-    <color name="bubbleLight">#F3F3F3</color>
-    <color name="bubbleDark">#2A2A2A</color>
+    <color name="bubbleLight">#E8E8E8</color>
+    <color name="bubbleDark">#1A1A1A</color>
+    <color name="inputSurfaceLight">@color/surfaceContainer</color>
+    <color name="inputSurfaceDark">#212121</color>
     <color name="bubbleBlack">#141414</color>
 
     <color name="avatarNeutralLight">#111111</color>
@@ -69,7 +75,7 @@
     <color name="bubbleOutgoing">#111111</color>
     <color name="bubbleOutgoingText">#FFFFFF</color>
     <color name="bubbleIncomingStroke">#111111</color>
-    <color name="selectionWash">#1AE10600</color>
+    <color name="selectionWash">#1AD71921</color>
     <color name="quoteExcerpt">#5C5C5C</color>
     <color name="conversationSnippet">#454545</color>
 
@@ -83,8 +89,8 @@
     <!-- Toolbar avatar only. One dark chip in both themes so the title stays first. -->
     <color name="headerAvatar">#444444</color>
 
-    <color name="separatorLight">#14000000</color>
-    <color name="separatorDark">#1AFFFFFF</color>
+    <color name="separatorLight">@color/outlineVariant</color>
+    <color name="separatorDark">#2E2E2E</color>
 
     <color name="switchThumbEnabledLight">#ECECEC</color>
     <color name="switchThumbEnabledDark">#B9B9B9</color>

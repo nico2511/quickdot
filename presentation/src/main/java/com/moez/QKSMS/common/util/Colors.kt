@@ -234,7 +234,7 @@ class Colors @Inject constructor(
     /**
      * Stable grey for one address. Five slots, never a hue and never the signal red.
      * Light greys keep white initials at 6:1 or better.
-     * Night greys keep #111111 initials at 10:1 or better, and stay above 9:1 on #1B1B1B.
+     * Night greys keep #111111 initials at 10:1 or better, and stay above 9:1 on #111111.
      */
     fun speakerInk(address: String): Int {
         val slots = intArrayOf(

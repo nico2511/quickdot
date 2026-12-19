@@ -87,7 +87,7 @@ class Preferences @Inject constructor(
         const val MESSAGE_LINK_HANDLING_ASK = 2
 
         /** Signal red used as the default accent. Distinct from any third-party brand red. */
-        const val DEFAULT_THEME_COLOR = 0xFFE10600.toInt()
+        const val DEFAULT_THEME_COLOR = QuickdotDesignTokens.PRIMARY
     }
 
     /**

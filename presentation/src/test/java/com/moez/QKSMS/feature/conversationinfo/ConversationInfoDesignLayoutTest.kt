@@ -8,14 +8,6 @@ import java.io.File
 class ConversationInfoDesignLayoutTest {
 
     @Test
-    fun controllerListHasSymmetricPaddingWithoutSprocketRail() {
-        val controller = File("src/main/res/layout/conversation_info_controller.xml").readText()
-        assertFalse(controller.contains("sprocket_rail"))
-        assertTrue(controller.contains("android:paddingStart=\"12dp\""))
-        assertTrue(controller.contains("android:paddingEnd=\"12dp\""))
-    }
-
-    @Test
     fun sectionHeadersUseSurfaceCardsAndDoto() {
         val layout = File("src/main/res/layout")
         val settings = layout.resolve("conversation_info_settings.xml").readText()
@@ -25,5 +17,13 @@ class ConversationInfoDesignLayoutTest {
         assertTrue(settings.contains("textAllCaps=\"false\""))
         assertTrue(section.contains("textAllCaps=\"false\""))
         assertTrue(recipient.contains("conversation_info_surface_card"))
+    }
+
+    @Test
+    fun controllerListHasSymmetricPaddingWithoutSprocketRail() {
+        val controller = File("src/main/res/layout/conversation_info_controller.xml").readText()
+        assertFalse("sprocket_rail still in controller", controller.contains("sprocket_rail"))
+        assertTrue(controller.contains("android:paddingStart=\"12dp\""))
+        assertTrue(controller.contains("android:paddingEnd=\"12dp\""))
     }
 }

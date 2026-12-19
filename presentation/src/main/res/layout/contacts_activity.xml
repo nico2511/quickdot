@@ -172,8 +172,9 @@
         android:layout_height="0dp"
         android:clipChildren="false"
         android:clipToPadding="false"
-        android:paddingStart="16dp"
+        android:paddingStart="12dp"
         android:paddingTop="4dp"
+        android:paddingEnd="12dp"
         android:paddingBottom="8dp"
         android:textDirection="ltr"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
@@ -183,15 +184,6 @@
         app:layout_constraintTop_toBottomOf="@id/permission"
         tools:listitem="@layout/contact_list_item" />
 
-    <View
-        android:id="@+id/sprocket"
-        android:layout_width="12dp"
-        android:layout_height="0dp"
-        android:background="@drawable/sprocket_rail"
-        android:importantForAccessibility="no"
-        app:layout_constraintBottom_toBottomOf="@id/contacts"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/contacts" />
 
     <LinearLayout
         android:id="@+id/empty"

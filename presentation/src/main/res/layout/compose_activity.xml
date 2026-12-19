@@ -58,6 +58,7 @@
         android:layout_marginBottom="12dp"
         android:background="@drawable/thread_dots"
         android:paddingStart="8dp"
+        android:paddingEnd="8dp"
         android:paddingTop="8dp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toTopOf="@id/messageBackground"
@@ -67,15 +68,6 @@
         app:stackFromEnd="true"
         tools:listitem="@layout/message_list_item_in" />
 
-    <View
-        android:id="@+id/sprocket"
-        android:layout_width="3dp"
-        android:layout_height="0dp"
-        android:background="@drawable/sprocket_rail_subtle"
-        android:importantForAccessibility="no"
-        app:layout_constraintBottom_toBottomOf="@id/messageList"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/messageList" />
 
     <LinearLayout
         android:id="@+id/messagesEmpty"

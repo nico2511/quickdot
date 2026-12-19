@@ -1,6 +1,7 @@
 package dev.octoshrimpy.quik.common.util
 
 import dev.octoshrimpy.quik.util.AccentPresets
+import dev.octoshrimpy.quik.util.QuickdotDesignTokens
 import dev.octoshrimpy.quik.util.Preferences
 import dev.octoshrimpy.quik.util.NIGHT_PAGE_RGB
 import dev.octoshrimpy.quik.util.WCAG_ACCENT_SURFACE_MIN_RATIO
@@ -14,7 +15,7 @@ class AccentPaintTest {
 
     private val cobalt = AccentPresets.COBALT
     private val signal = AccentPresets.SIGNAL
-    private val nightSurface = 0xFF2A2A2A.toInt()
+    private val nightSurface = QuickdotDesignTokens.Dark.SURFACE_CONTAINER
 
     @Test
     fun graphiteStaysDarkInLight() {

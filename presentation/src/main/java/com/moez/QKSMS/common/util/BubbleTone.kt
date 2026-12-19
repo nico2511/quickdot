@@ -17,13 +17,13 @@ object BubbleTone {
      * Outgoing bubble: blend page-tinted base toward accent; dark/muted, not a flat accent swatch.
      */
     fun outgoingFill(accent: Int, night: Boolean): Int {
-        val base = if (night) 0xFF1B1B1B.toInt() else 0xFFF3F3F3.toInt()
+        val base = if (night) 0xFF111111.toInt() else 0xFFF5F5F5.toInt()
         return blendTowardReadableBody(base, accent)
     }
 
     /** Incoming bubble body when using a custom accent: neutral fill (readable with theme primary). */
     fun incomingFill(night: Boolean): Int =
-        if (night) 0xFF2A2A2A.toInt() else 0xFFF3F3F3.toInt()
+        if (night) 0xFF1A1A1A.toInt() else 0xFFE8E8E8.toInt()
 
     /** Body text on an outgoing bubble fill, at least [MIN_BODY_CONTRAST] when possible. */
     fun bodyTextForOutgoingFill(fill: Int): Int {

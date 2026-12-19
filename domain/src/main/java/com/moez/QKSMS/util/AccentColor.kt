@@ -57,11 +57,11 @@ fun accentContrastTooLow(accent: Int, surface: Int, minRatio: Double = WCAG_ACCE
 /** Minimum contrast for accent fills against the page background (WCAG 1.4.11 non-text). */
 const val WCAG_ACCENT_SURFACE_MIN_RATIO = 3.0
 
-/** Minimum contrast for accent ink on the night page (#1B1B1B) and in message status text. */
+/** Minimum contrast for accent ink on the night page (#111111) and in message status text. */
 const val WCAG_ACCENT_TEXT_MIN_RATIO = 4.5
 
 /** Night conversation page background; pairs with [WCAG_ACCENT_TEXT_MIN_RATIO]. */
-const val NIGHT_PAGE_RGB = 0x1B1B1B
+const val NIGHT_PAGE_RGB = 0x111111
 
 /**
  * Lightens [foreground] until it meets [minRatio] against [background] (opaque RGB).
@@ -124,7 +124,7 @@ internal fun hsvToRgb(hsv: FloatArray): Int {
 
 /** Preset swatches shown on the theme screen (Signal first). */
 object AccentPresets {
-    const val SIGNAL = 0xFFE10600.toInt()
+    const val SIGNAL = QuickdotDesignTokens.PRIMARY
     const val COBALT = 0xFF2457C5.toInt()
     const val PINE = 0xFF1B7F4E.toInt()
     const val OXIDE = 0xFFC44914.toInt()

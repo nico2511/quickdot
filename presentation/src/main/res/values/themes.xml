@@ -20,6 +20,7 @@
 <resources>
 
     <attr name="bubbleColor" format="reference" />
+    <attr name="inputSurfaceColor" format="reference|color" />
     <attr name="switchThumbEnabled" format="color" />
     <attr name="switchThumbDisabled" format="color" />
     <attr name="switchTrackEnabled" format="color" />
@@ -55,6 +56,7 @@
         <item name="textAppearanceSmallPopupMenu">@style/TextAppearance.Quickdot.PopupMenu</item>
         <item name="homeAsUpIndicator">@drawable/qd_back</item>
         <item name="bubbleColor">@color/bubbleLight</item>
+        <item name="inputSurfaceColor">@color/inputSurfaceLight</item>
         <item name="colorAccent">@color/accent</item>
         <item name="colorPrimary">@color/backgroundLight</item>
         <item name="colorPrimaryDark">@color/backgroundLight</item>
@@ -75,6 +77,7 @@
         <item name="android:windowBackground">@color/backgroundLight</item>
         <item name="actionBarPopupTheme">@style/PopupTheme</item>
         <item name="bubbleColor">@color/bubbleLight</item>
+        <item name="inputSurfaceColor">@color/inputSurfaceLight</item>
         <item name="colorAccent">@color/accent</item>
         <item name="colorPrimary">@color/backgroundLight</item>
         <item name="colorPrimaryDark">@color/backgroundLight</item>

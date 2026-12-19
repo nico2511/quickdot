@@ -10,8 +10,8 @@ class AccentColorTest {
 
     @Test
     fun parseAccentHexAcceptsHashAndPlain() {
-        assertEquals(0xFFE10600.toInt(), parseAccentHex("#E10600"))
-        assertEquals(0xFFE10600.toInt(), parseAccentHex("e10600"))
+        assertEquals(QuickdotDesignTokens.PRIMARY, parseAccentHex("#D71921"))
+        assertEquals(QuickdotDesignTokens.PRIMARY, parseAccentHex("d71921"))
     }
 
     @Test
@@ -24,12 +24,12 @@ class AccentColorTest {
 
     @Test
     fun formatAccentHexIsUppercaseRgb() {
-        assertEquals("E10600", formatAccentHex(0xFFE10600.toInt()))
+        assertEquals("D71921", formatAccentHex(QuickdotDesignTokens.PRIMARY))
     }
 
     @Test
     fun textColorOnAccentPicksHigherContrast() {
-        assertEquals(0xFFFFFFFF.toInt(), textColorOnAccent(0xFFE10600.toInt()))
+        assertEquals(0xFFFFFFFF.toInt(), textColorOnAccent(QuickdotDesignTokens.PRIMARY))
         assertEquals(0xFF000000.toInt(), textColorOnAccent(0xFFB8860B.toInt()))
     }
 
@@ -37,13 +37,13 @@ class AccentColorTest {
     fun accentContrastTooLowFlagsPaleOnWhite() {
         val surface = 0xFFFFFF.toInt()
         assertTrue(accentContrastTooLow(0xFFF3F3F3.toInt(), surface))
-        assertFalse(accentContrastTooLow(0xFFE10600.toInt(), surface))
+        assertFalse(accentContrastTooLow(QuickdotDesignTokens.PRIMARY, surface))
     }
 
     @Test
     fun accentContrastRatioIsSymmetric() {
-        val ratio = accentContrastRatio(0xFFE10600.toInt(), 0xFFFFFF.toInt())
-        assertEquals(ratio, accentContrastRatio(0xFFFFFF.toInt(), 0xFFE10600.toInt()), 0.001)
+        val ratio = accentContrastRatio(QuickdotDesignTokens.PRIMARY, 0xFFFFFF.toInt())
+        assertEquals(ratio, accentContrastRatio(0xFFFFFF.toInt(), QuickdotDesignTokens.PRIMARY and 0xFFFFFF), 0.001)
         assertTrue(ratio > WCAG_ACCENT_SURFACE_MIN_RATIO)
     }
 }

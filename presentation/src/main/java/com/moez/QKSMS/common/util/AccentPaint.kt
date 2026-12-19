@@ -9,15 +9,15 @@ import dev.octoshrimpy.quik.util.accentTextOnSurface
 
 /**
  * Graphite is a dark ink (#3A3A3A). On a white page that is about 11:1.
- * On the night compose bar (#2A2A2A) it is about 1.3:1, so the send
- * square and the swatch disappear. Night paints a lighter grey that
- * stays at least 3:1 against #1B1B1B and #2A2A2A, and keeps the white
+ * On the night compose bar (#212121) low-contrast inks vanish on the
+ * send square and swatch. Night paints a lighter grey that stays at least
+ * 3:1 against #111111 and #212121, and keeps the white
  * icon above 4:1. The saved preference stays #3A3A3A.
  *
  * Other presets that miss 3:1 on night surfaces are lifted at paint time only.
  *
  * [displayText] is a separate night lift for accent-coloured *text* and small
- * status glyphs on #1B1B1B (failure labels, retry, links in bubbles). Stored
+ * status glyphs on #111111 (failure labels, retry, links in bubbles). Stored
  * accent values are unchanged.
  */
 object AccentPaint {
@@ -25,8 +25,8 @@ object AccentPaint {
     const val GRAPHITE = 0xFF3A3A3A.toInt()
     const val GRAPHITE_ON_NIGHT = 0xFF7A7A7A.toInt()
 
-    /** Signal red as accent ink on the night page (≥ 4.5:1 on #1B1B1B). */
-    const val SIGNAL_TEXT_ON_NIGHT = 0xFFFF5A4F.toInt()
+    /** Nothing Red accent ink on the night page (≥ 4.5:1 on #111111). */
+    const val SIGNAL_TEXT_ON_NIGHT = 0xFFFF6B70.toInt()
 
     private val NIGHT_LIFT: Map<Int, Int> = mapOf(
         (AccentPresets.GRAPHITE and 0xFFFFFF) to GRAPHITE_ON_NIGHT,
@@ -34,7 +34,7 @@ object AccentPaint {
         (AccentPresets.PLUM and 0xFFFFFF) to 0xFFA6598A.toInt(),
         (AccentPresets.DUSK and 0xFFFFFF) to 0xFF6C6EA6.toInt(),
         (AccentPresets.ROSE and 0xFFFFFF) to 0xFFB9506F.toInt(),
-        (AccentPresets.SIGNAL and 0xFFFFFF) to 0xFFE60B05.toInt(),
+        (AccentPresets.SIGNAL and 0xFFFFFF) to 0xFFF04249.toInt(),
     )
 
     private val NIGHT_TEXT: Map<Int, Int> = mapOf(

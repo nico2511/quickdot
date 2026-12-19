@@ -17,6 +17,7 @@ import dev.octoshrimpy.quik.manager.ActiveConversationManager
 import dev.octoshrimpy.quik.test.RobolectricQKApplication
 import dev.octoshrimpy.quik.util.Preferences
 import dev.octoshrimpy.quik.util.ProBillingHook
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Before
@@ -71,6 +72,26 @@ class CameraPillActivityDelegateAttachTest {
         val decor = activity.window.decorView as ViewGroup
         assertNull(decor.findViewById(R.id.cameraPillOverlay))
         assertNull(delegate.overlayForTest())
+    }
+
+    @Test
+    fun syncSystemUi_settingOff_doesNotInstallPillFullscreen() {
+        sharedPrefs.edit().putBoolean("cameraPillEnabled", false).apply()
+        val delegate = delegate()
+        val activity = Robolectric.buildActivity(AppCompatActivity::class.java).setup().get()
+        activity.setContentView(android.widget.FrameLayout(activity))
+        delegate.syncSystemUi(activity)
+        val content = activity.findViewById<android.view.View>(android.R.id.content)!!
+        androidx.core.view.ViewCompat.dispatchApplyWindowInsets(
+            content,
+            androidx.core.view.WindowInsetsCompat.Builder()
+                .setInsets(
+                    androidx.core.view.WindowInsetsCompat.Type.statusBars(),
+                    androidx.core.graphics.Insets.of(0, 80, 0, 0),
+                )
+                .build(),
+        )
+        assertEquals(80, content.paddingTop)
     }
 
     @Test

@@ -58,7 +58,7 @@ class CameraPillIslandNightContrastTest {
     fun nightQualifier_paperColorMeetsContrastOnIslandInk() {
         val app = ApplicationProvider.getApplicationContext<RobolectricQKApplication>()
         val paper = app.getColor(R.color.qd_camera_pill_paper)
-        val ink = CameraPillIslandGeometry.INK_COLOR
+        val ink = CameraPillIslandGeometry.INK_COLOR_NIGHT
         val ratio = accentContrastRatio(paper and 0xFFFFFF, ink and 0xFFFFFF)
         assertTrue("paper on ink ratio $ratio", ratio >= CameraPillIslandTheme.MIN_BODY_CONTRAST_ON_INK)
     }
@@ -75,8 +75,8 @@ class CameraPillIslandNightContrastTest {
             ),
         )
         val name = overlay.findViewById<TextView>(R.id.cameraPillFirstName)
-        val ink = CameraPillIslandGeometry.INK_COLOR
-        val ratio = accentContrastRatio(name.currentTextColor and 0xFFFFFF, ink and 0xFFFFFF)
+        val ink = CameraPillIslandTheme.islandSurfaceArgb(colors) and 0xFFFFFF
+        val ratio = accentContrastRatio(name.currentTextColor and 0xFFFFFF, ink)
         assertTrue("label contrast $ratio", ratio >= CameraPillIslandTheme.MIN_BODY_CONTRAST_ON_INK)
         assertEquals(CameraPillIslandTheme.paperOnInk(), name.currentTextColor)
     }
@@ -94,7 +94,8 @@ class CameraPillIslandNightContrastTest {
         val code = overlay.findViewById<TextView>(R.id.cameraPillOtpCode)
         val expected = CameraPillIslandTheme.accentTextOnInk(colors, 7L)
         assertEquals(expected, code.currentTextColor)
-        val ratio = accentContrastRatio(code.currentTextColor and 0xFFFFFF, CameraPillIslandGeometry.INK_COLOR and 0xFFFFFF)
+        val surface = CameraPillIslandTheme.islandSurfaceArgb(colors) and 0xFFFFFF
+        val ratio = accentContrastRatio(code.currentTextColor and 0xFFFFFF, surface)
         assertTrue("OTP contrast $ratio", ratio >= CameraPillIslandTheme.MIN_BODY_CONTRAST_ON_INK)
     }
 

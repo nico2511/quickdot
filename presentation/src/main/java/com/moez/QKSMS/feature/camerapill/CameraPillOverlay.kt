@@ -581,6 +581,11 @@ class CameraPillOverlay @JvmOverloads constructor(
         islandFonts = fontProvider
         applyStatusClockTheme()
         applyIslandTheme(latest)
+        val placement = latestPlacement
+        val rect = committedHostRect
+        if (placement != null && rect != null && latest.phase != CameraPillController.Phase.REST) {
+            updateIslandChrome(latest.phase, placement, rect)
+        }
     }
 
     internal fun bindIslandThemeForTest(colors: Colors, fontProvider: FontProvider) {
@@ -1135,12 +1140,13 @@ class CameraPillOverlay @JvmOverloads constructor(
     }
 
     private fun islandInkDrawable(cornerRadiusPx: Float, maxSidePx: Int): GradientDrawable {
-        val cap = maxSidePx / 2f
-        val r = min(cornerRadiusPx, cap)
-        return GradientDrawable().apply {
-            setColor(CameraPillIslandGeometry.INK_COLOR)
-            cornerRadius = r
-        }
+        val night = islandColors?.accentNight() == true
+        return CameraPillIslandGeometry.buildInkDrawable(
+            night = night,
+            cornerRadiusPx = cornerRadiusPx,
+            maxSidePx = maxSidePx,
+            density = resources.displayMetrics.density,
+        )
     }
 
     private fun expandedHoleReservePx(placement: CameraCutoutPlacement, islandTop: Int): Int {
@@ -2012,7 +2018,7 @@ class CameraPillOverlay @JvmOverloads constructor(
         private const val COMPACT_AVATAR_DP = 24
         const val COMPACT_DEFAULT_MAX_WIDTH_PX = 460
         private const val INCOMING_EXPAND_MAX_WIDTH_DP = 320
-        val INK_COLOR_LIGHT: Int = CameraPillIslandGeometry.INK_COLOR
+        val INK_COLOR_LIGHT: Int = CameraPillIslandGeometry.INK_COLOR_LIGHT
         val PAPER_COLOR_LIGHT: Int = Color.parseColor("#FFF7F6F2")
         const val HOLE_CLEARANCE_DP = CameraPillIslandGeometry.HOLE_SIDE_CLEARANCE_DP
         private const val STATUS_CLOCK_MARGIN_START_DP = 19

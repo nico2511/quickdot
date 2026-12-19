@@ -16,7 +16,7 @@ import dev.octoshrimpy.quik.util.accentContrastRatio
 import dev.octoshrimpy.quik.util.accentTextOnSurface
 import dev.octoshrimpy.quik.util.textColorOnAccent
 
-/** Typography and ink colours for the camera island (always on [CameraPillIslandGeometry.INK_COLOR]). */
+/** Typography and island surface colours for the camera pill. */
 object CameraPillIslandTheme {
 
     const val PAPER_ON_INK_ARGB: Int = 0xFFF7F6F2.toInt()
@@ -35,11 +35,16 @@ object CameraPillIslandTheme {
         }
     }
 
-    /** Accent ink on the black island (OTP, dot, avatar ring). */
+    fun islandSurfaceArgb(colors: Colors): Int =
+        CameraPillIslandGeometry.inkColor(colors.accentNight())
+
+    private fun islandSurfaceRgb(colors: Colors): Int = islandSurfaceArgb(colors) and 0xFFFFFF
+
+    /** Accent ink on the island (OTP, dot, avatar ring). */
     fun accentOnInk(colors: Colors, threadId: Long): Int {
         val accent = resolveAccentArgb(colors, threadId)
-        val inkRgb = CameraPillIslandGeometry.INK_COLOR and 0xFFFFFF
-        return if (accentContrastRatio(accent and 0xFFFFFF, inkRgb) >= WCAG_ACCENT_SURFACE_MIN_RATIO) {
+        val surfaceRgb = islandSurfaceRgb(colors)
+        return if (accentContrastRatio(accent and 0xFFFFFF, surfaceRgb) >= WCAG_ACCENT_SURFACE_MIN_RATIO) {
             accent
         } else {
             Color.WHITE
@@ -50,7 +55,7 @@ object CameraPillIslandTheme {
         val accent = resolveAccentArgb(colors, threadId)
         return accentTextOnSurface(
             accent,
-            CameraPillIslandGeometry.INK_COLOR and 0xFFFFFF,
+            islandSurfaceRgb(colors),
             MIN_BODY_CONTRAST_ON_INK,
         )
     }

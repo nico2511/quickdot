@@ -269,7 +269,9 @@ class Colors @Inject constructor(
     }
 
     fun theme(recipient: Recipient? = null, threadId: Long = 0L): Theme {
-        return if (threadId != 0L) themeForThread(threadId) else Theme(accentColor(), this)
+        if (threadId != 0L) return themeForThread(threadId)
+        val accent = accentColor()
+        return Theme(accent, this, textColorOnAccent(accent))
     }
 
     fun themeObservable(recipient: Recipient? = null, threadId: Long = 0L): Observable<Theme> {
@@ -278,7 +280,8 @@ class Colors @Inject constructor(
                 prefs.theme().asObservable(),
                 prefs.quickdotPro.asObservable(),
             ) { color, proUnlocked ->
-                Theme(paintedAccent(color, proUnlocked), this@Colors)
+                val accent = paintedAccent(color, proUnlocked)
+                Theme(accent, this@Colors, textColorOnAccent(accent))
             }
         }
         return Observable.combineLatest(

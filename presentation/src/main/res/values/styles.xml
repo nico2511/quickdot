@@ -38,6 +38,7 @@
     <style name="TextStamp" parent="TextTertiary">
         <item name="android:fontFamily">@font/doto_bold</item>
         <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/doto_title</item>
         <item name="android:textStyle">bold</item>
         <item name="fontFamily">@font/doto_bold</item>
         <item name="textFont">display</item>
@@ -52,7 +53,7 @@
     <style name="TextDisplay">
         <item name="android:fontFamily">@font/doto_bold</item>
         <item name="android:includeFontPadding">false</item>
-        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textColor">@color/doto_title</item>
         <item name="android:textStyle">bold</item>
         <item name="fontFamily">@font/doto_bold</item>
         <item name="textFont">display</item>
@@ -62,7 +63,7 @@
     <!-- Dialog and sheet titles. Same face as TextDisplay, size set by the view. -->
     <style name="TextHeadline">
         <item name="android:fontFamily">@font/doto_bold</item>
-        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textColor">@color/doto_title</item>
         <item name="android:textStyle">bold</item>
         <item name="fontFamily">@font/doto_bold</item>
         <item name="textFont">display</item>
@@ -75,6 +76,7 @@
         <item name="android:fontFamily">@font/doto_bold</item>
         <item name="android:maxLines">1</item>
         <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/doto_title</item>
         <item name="android:textStyle">bold</item>
         <item name="fontFamily">@font/doto_bold</item>
         <item name="textFont">display</item>
@@ -84,7 +86,7 @@
          long French labels on one line inside the existing row. -->
     <style name="TextMenu">
         <item name="android:fontFamily">@font/doto_bold</item>
-        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textColor">@color/doto_title</item>
         <item name="android:textStyle">bold</item>
         <item name="fontFamily">@font/doto_bold</item>
         <item name="textFont">display</item>
@@ -163,7 +165,7 @@
         <item name="android:fontFamily">@font/doto_bold</item>
         <item name="android:gravity">start|center_vertical</item>
         <item name="android:maxLines">1</item>
-        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textColor">@color/doto_title</item>
         <item name="android:textStyle">bold</item>
         <item name="fontFamily">@font/doto_bold</item>
         <item name="textFont">display</item>

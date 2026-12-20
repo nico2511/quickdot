@@ -4,9 +4,11 @@
 package dev.octoshrimpy.quik.test.ui
 
 import android.app.Activity
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -23,6 +25,11 @@ import dev.octoshrimpy.quik.common.util.Colors
 import dev.octoshrimpy.quik.common.util.extensions.dpToPx
 import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
 import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
+import dev.octoshrimpy.quik.common.util.extensions.setTint
+import dev.octoshrimpy.quik.common.util.AccentPaint
+import dev.octoshrimpy.quik.feature.compose.ComposeAttachMenuChrome
+import dev.octoshrimpy.quik.util.textColorOnAccent
+import dev.octoshrimpy.quik.util.accentTextOnSurface
 import dev.octoshrimpy.quik.common.widget.AvatarView
 import dev.octoshrimpy.quik.common.widget.GroupAvatarView
 import dev.octoshrimpy.quik.common.widget.RadioPreferenceView
@@ -69,6 +76,7 @@ object QuickdotUiScreenshotMoreScenes {
         column.addView(mainRoot)
 
         val drawer = inflater.inflate(R.layout.drawer_view, column, false)
+        paintDrawerChrome(activity, drawer)
         val drawerMax = (UiScreenshotHarness.SCREEN_HEIGHT_PX * 0.38f).toInt()
         UiScreenshotHarness.clampMaxHeight(drawer, UiScreenshotHarness.SCREEN_WIDTH_PX, drawerMax)
         column.addView(drawer)
@@ -177,8 +185,11 @@ object QuickdotUiScreenshotMoreScenes {
     fun buildBlocking(activity: Activity): View =
         UiScreenshotHarness.inflateScrollableScreen(activity, R.layout.blocking_controller)
 
-    fun buildBackup(activity: Activity): View =
-        UiScreenshotHarness.inflateScrollableScreen(activity, R.layout.backup_controller)
+    fun buildBackup(activity: Activity): View {
+        val root = UiScreenshotHarness.inflateScrollableScreen(activity, R.layout.backup_controller)
+        paintBackupFab(activity, root)
+        return root
+    }
 
     fun buildSwipeActions(activity: Activity): View {
         val root = UiScreenshotHarness.inflateScrollableScreen(activity, R.layout.swipe_actions_controller)
@@ -312,7 +323,7 @@ object QuickdotUiScreenshotMoreScenes {
 
         val grid = binding.featurePalette.featurePreview.findViewById<GridLayout>(R.id.paletteGrid)
         if (grid != null && grid.childCount == 0) {
-            val columnCount = 6
+            val columnCount = 8
             val rowCount = (colors.accents.size + columnCount - 1) / columnCount
             grid.columnCount = columnCount
             grid.rowCount = rowCount
@@ -358,6 +369,8 @@ object QuickdotUiScreenshotMoreScenes {
         binding.attaching.isVisible = false
         binding.message.setText("Message…")
         binding.send.setBackgroundTint(ContextCompat.getColor(activity, R.color.accent))
+        val onSurface = activity.resolveThemeColor(android.R.attr.textColorPrimary)
+        ComposeAttachMenuChrome.applyTheme(binding, onSurface)
         UiScreenshotHarness.measureExact(field, UiScreenshotHarness.SCREEN_WIDTH_PX, 88.dpToPx(activity))
         bar.addView(
             field,
@@ -478,7 +491,48 @@ object QuickdotUiScreenshotMoreScenes {
     }
 
     private fun stampInitial(avatar: AvatarView, initial: String) {
-        avatar.findViewById<TextView>(R.id.initial).text = initial
+        val initialView = avatar.findViewById<TextView>(R.id.initial)
+        initialView.text = initial
+        avatar.findViewById<ImageView>(R.id.icon).visibility = View.GONE
+        initialView.visibility = View.VISIBLE
+        val prefs = preferences(avatar.context as Activity)
+        val colors = Colors(avatar.context, prefs, ProBillingHook(prefs, PlayStyleEnforcement()))
+        val ink = when {
+            avatar.threadId != 0L -> textColorOnAccent(colors.accentForThread(avatar.threadId))
+            avatar.speakerInk -> Colors.Theme(colors.speakerInk("ui-stamp"), colors).textPrimary
+            else -> textColorOnAccent(colors.accentColor())
+        }
+        initialView.setTextColor(ink)
+    }
+
+    private fun paintDrawerChrome(activity: Activity, drawer: View) {
+        val accent = ContextCompat.getColor(activity, R.color.accent)
+        val bubble = activity.resolveThemeColor(R.attr.bubbleColor)
+        val primary = activity.resolveThemeColor(android.R.attr.textColorPrimary)
+        val secondary = activity.resolveThemeColor(android.R.attr.textColorSecondary)
+        val states = arrayOf(
+            intArrayOf(android.R.attr.state_activated),
+            intArrayOf(-android.R.attr.state_activated),
+        )
+        val rowTint = ColorStateList(states, intArrayOf(primary, secondary))
+        drawer.findViewById<ImageView>(R.id.inboxIcon).imageTintList = rowTint
+        drawer.findViewById<ImageView>(R.id.archivedIcon).imageTintList = rowTint
+        val night = (activity.resources.configuration.uiMode and
+            android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+        drawer.findViewById<TextView>(R.id.rateOkay).setTextColor(
+            accentTextOnSurface(AccentPaint.displayText(accent, night), bubble),
+        )
+        drawer.findViewById<ImageView>(R.id.rateIcon).setTint(accent)
+    }
+
+    private fun paintBackupFab(activity: Activity, root: View) {
+        val accent = ContextCompat.getColor(activity, R.color.accent)
+        val onAccent = textColorOnAccent(accent)
+        val fab = root.findViewById<View>(R.id.fab)
+        fab.setBackgroundTint(accent)
+        root.findViewById<ImageView>(R.id.fabIcon).setTint(onAccent)
+        root.findViewById<TextView>(R.id.fabLabel).setTextColor(onAccent)
     }
 
     private fun realmRecipients(activity: Activity, name: String, threadId: Long): List<Recipient> {

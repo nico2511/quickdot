@@ -18,6 +18,7 @@
   ~ along with QKSMS.  If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources>
+    <color name="dotoTitle">#FAFAFA</color>
     <color name="dialogSurface">@color/backgroundDark</color>
     <color name="bubbleOutgoing">#F5F5F5</color>
     <color name="bubbleOutgoingText">#111111</color>

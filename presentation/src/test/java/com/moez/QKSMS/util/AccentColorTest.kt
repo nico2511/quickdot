@@ -46,4 +46,17 @@ class AccentColorTest {
         assertEquals(ratio, accentContrastRatio(0xFFFFFF.toInt(), QuickdotDesignTokens.PRIMARY and 0xFFFFFF), 0.001)
         assertTrue(ratio > WCAG_ACCENT_SURFACE_MIN_RATIO)
     }
+
+    @Test
+    fun accentTextOnSurface_meetsContrastOnDrawerCardSurfaces() {
+        val accent = QuickdotDesignTokens.PRIMARY
+        val lightBubble = 0xFFE8E8E8.toInt()
+        val darkBubble = 0xFF1A1A1A.toInt()
+        val lightInk = accentTextOnSurface(accent, lightBubble)
+        val darkInk = accentTextOnSurface(accent, darkBubble)
+        assertTrue(accentContrastRatio(lightInk, lightBubble) >= WCAG_ACCENT_TEXT_MIN_RATIO)
+        assertTrue(accentContrastRatio(darkInk, darkBubble) >= WCAG_ACCENT_TEXT_MIN_RATIO)
+        assertTrue(accentRelativeLuminance(lightInk) < accentRelativeLuminance(lightBubble))
+        assertTrue(accentRelativeLuminance(darkInk) > accentRelativeLuminance(darkBubble))
+    }
 }

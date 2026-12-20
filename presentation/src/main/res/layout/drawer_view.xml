@@ -65,7 +65,7 @@
                 android:id="@+id/inboxIcon"
                 style="@style/DrawerIcon"
                 android:src="@drawable/qd_inbox"
-                tools:tint="?android:attr/textColorPrimary" />
+                app:tint="?android:attr/textColorSecondary" />
 
             <dev.octoshrimpy.quik.common.widget.QkTextView
                 android:id="@+id/inboxLabel"
@@ -84,7 +84,7 @@
                 android:id="@+id/archivedIcon"
                 style="@style/DrawerIcon"
                 android:src="@drawable/qd_archive"
-                tools:tint="?android:attr/textColorSecondary" />
+                app:tint="?android:attr/textColorSecondary" />
 
             <dev.octoshrimpy.quik.common.widget.QkTextView
                 android:id="@+id/archivedLabel"

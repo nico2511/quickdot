@@ -400,9 +400,9 @@
     <string name="pro_recap_feature_accent_title">Custom accent everywhere</string>
     <string name="pro_recap_feature_accent_summary">Your accent on bubbles, Send, rules, avatars, and notifications in every conversation.</string>
     <string name="pro_recap_feature_palette_title">Extended palette</string>
-    <string name="pro_recap_feature_palette_summary">Twelve preset accents, including the default red.</string>
+    <string name="pro_recap_feature_palette_summary">32 preset accents, including the default red.</string>
     <string name="pro_recap_feature_hex_title">Hex picker</string>
-    <string name="pro_recap_feature_hex_summary">Enter any #RRGGBB colour with a contrast check on your background.</string>
+    <string name="pro_recap_feature_hex_summary">Visual HSV and #RRGGBB picker with a contrast check on your background.</string>
     <string name="pro_recap_feature_conversation_title">Per-conversation accent</string>
     <string name="pro_recap_feature_conversation_summary">A different accent per thread on bubbles, Send, rules, avatars, and notifications.</string>
     <string name="pro_recap_feature_quote_title">Reply with quote</string>

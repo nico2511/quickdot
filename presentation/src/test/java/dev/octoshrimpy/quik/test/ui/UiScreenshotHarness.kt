@@ -22,6 +22,7 @@ import androidx.core.content.ContextCompat
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.StyleRes
+import androidx.recyclerview.widget.RecyclerView
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
 import org.robolectric.Robolectric
@@ -183,6 +184,41 @@ object UiScreenshotHarness {
         val heightSpec = View.MeasureSpec.makeMeasureSpec(heightPx, View.MeasureSpec.EXACTLY)
         view.measure(widthSpec, heightSpec)
         view.layout(0, 0, widthPx, heightPx)
+    }
+
+    /** Binds pre-built row views for Robolectric screenshots (no adapter diffing). */
+    fun bindStaticRows(recyclerView: RecyclerView, rowViews: List<View>) {
+        recyclerView.adapter = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+            override fun getItemCount(): Int = rowViews.size
+            override fun getItemViewType(position: Int): Int = position
+            override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+                val row = rowViews[viewType]
+                (row.parent as? ViewGroup)?.removeView(row)
+                return object : RecyclerView.ViewHolder(row) {}
+            }
+            override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) = Unit
+        }
+        recyclerView.setHasFixedSize(false)
+        val listWidth = if (recyclerView.layoutParams.width > 0) {
+            recyclerView.layoutParams.width
+        } else {
+            SCREEN_WIDTH_PX
+        }
+        measureExactWidth(recyclerView, listWidth)
+    }
+
+    fun clampMaxHeight(view: View, widthPx: Int, maxHeightPx: Int) {
+        measureExactWidth(view, widthPx)
+        if (view.measuredHeight > maxHeightPx) {
+            measureExact(view, widthPx, maxHeightPx)
+        }
+    }
+
+    fun inflateScrollableScreen(activity: Activity, layoutId: Int, maxHeightFraction: Float = 0.85f): View {
+        val root = activity.layoutInflater.inflate(layoutId, null, false)
+        val targetHeight = (SCREEN_HEIGHT_PX * maxHeightFraction).toInt()
+        measureExact(root, SCREEN_WIDTH_PX, targetHeight)
+        return root
     }
 
     fun renderToBitmap(view: View): Bitmap {

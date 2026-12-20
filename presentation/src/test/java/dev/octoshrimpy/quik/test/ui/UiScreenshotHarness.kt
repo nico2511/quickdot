@@ -5,6 +5,12 @@ package dev.octoshrimpy.quik.test.ui
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
+import android.view.LayoutInflater
+import android.widget.ImageView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.appcompat.widget.AppCompatImageView
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -68,20 +74,58 @@ object UiScreenshotHarness {
             ThemeVariant.LIGHT -> RuntimeEnvironment.setQualifiers("+notnight")
             ThemeVariant.DARK, ThemeVariant.BLACK_OLED -> RuntimeEnvironment.setQualifiers("+night")
         }
-    }
-
-    fun newThemedActivity(variant: ThemeVariant): Activity {
-        applyRobolectricQualifiers(variant)
-        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
-        activity.setTheme(
+        AppCompatDelegate.setDefaultNightMode(
             when (variant) {
-                ThemeVariant.LIGHT, ThemeVariant.DARK -> R.style.AppTheme
-                ThemeVariant.BLACK_OLED -> R.style.AppTheme_Black
+                ThemeVariant.LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
+                ThemeVariant.DARK, ThemeVariant.BLACK_OLED -> AppCompatDelegate.MODE_NIGHT_YES
             },
         )
+    }
+
+    fun newThemedActivity(variant: ThemeVariant): AppCompatActivity {
+        applyRobolectricQualifiers(variant)
+        val themeRes = when (variant) {
+            ThemeVariant.LIGHT, ThemeVariant.DARK -> R.style.AppTheme
+            ThemeVariant.BLACK_OLED -> R.style.AppTheme_Black
+        }
+        UiScreenshotHostActivity.pendingThemeRes = themeRes
+        val activity = Robolectric.buildActivity(
+            UiScreenshotHostActivity::class.java,
+            Intent().putExtra(UiScreenshotHostActivity.EXTRA_THEME_RES, themeRes),
+        ).setup().get()
         applyXxhdpiPhoneMetrics(activity)
         assertThemePalette(activity, variant)
         return activity
+    }
+
+    /**
+     * Ensures [AppCompatViewInflater] ran: `app:tint="?android:attr/textColorPrimary"` must apply.
+     */
+    fun assertAppCompatIconPrimaryTint(activity: Activity, variant: ThemeVariant) {
+        val root = activity.layoutInflater.inflate(R.layout.conversation_recipient_list_item, null, false)
+        val themeIcon = root.findViewById<ImageView>(R.id.theme)
+        assert(themeIcon is AppCompatImageView) {
+            "expected AppCompatImageView, got ${themeIcon?.javaClass?.simpleName}"
+        }
+        val tintList = themeIcon.imageTintList
+        assert(tintList != null) { "imageTintList missing on conversation recipient theme icon" }
+        val expectedTint = resolveThemeColorAttr(activity, android.R.attr.textColorPrimary)
+        val actualTint = tintList!!.defaultColor
+        assert((actualTint and 0xFFFFFF) == (expectedTint and 0xFFFFFF)) {
+            "icon tint #${actualTint and 0xFFFFFF} != textColorPrimary #${expectedTint and 0xFFFFFF}"
+        }
+        when (variant) {
+            ThemeVariant.DARK, ThemeVariant.BLACK_OLED -> {
+                assert(normalizedLuma(actualTint) > 0.8f) {
+                    "dark theme icon tint should be light (got ${actualTint and 0xFFFFFF})"
+                }
+            }
+            ThemeVariant.LIGHT -> {
+                assert(normalizedLuma(actualTint) < 0.2f) {
+                    "light theme icon tint should be dark (got ${actualTint and 0xFFFFFF})"
+                }
+            }
+        }
     }
 
     fun assertThemePalette(activity: Activity, variant: ThemeVariant) {

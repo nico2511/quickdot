@@ -5,6 +5,7 @@ package dev.octoshrimpy.quik.test.ui
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.view.LayoutInflater
@@ -56,7 +57,7 @@ object QuickdotUiScreenshotScenes {
     data class ConversationListCaptureMeta(val selectedRowTop: Int, val selectedRowBottom: Int)
 
     fun buildConversationList(activity: Activity): Pair<View, ConversationListCaptureMeta> {
-        val inflater = LayoutInflater.from(activity)
+        val inflater = activity.layoutInflater
         val rows = listOf(
             RowSpec("Alex", "Prêt pour demain ?", false, 11L),
             RowSpec("Pharmacie", "Ordonnance à retirer", true, 12L),
@@ -99,7 +100,7 @@ object QuickdotUiScreenshotScenes {
     }
 
     fun buildThread(activity: Activity): View {
-        val inflater = LayoutInflater.from(activity)
+        val inflater = activity.layoutInflater
         val column = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(activity.resolveThemeColor(android.R.attr.windowBackground))
@@ -141,7 +142,7 @@ object QuickdotUiScreenshotScenes {
     }
 
     fun buildConversationDetails(activity: Activity): View {
-        val inflater = LayoutInflater.from(activity)
+        val inflater = activity.layoutInflater
         val column = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(activity.resolveThemeColor(android.R.attr.windowBackground))
@@ -165,7 +166,7 @@ object QuickdotUiScreenshotScenes {
     }
 
     fun buildSettings(activity: Activity): View {
-        val root = LayoutInflater.from(activity).inflate(R.layout.settings_controller, null, false)
+        val root = activity.layoutInflater.inflate(R.layout.settings_controller, null, false)
         UiScreenshotHarness.measureExactWidth(root, UiScreenshotHarness.SCREEN_WIDTH_PX)
         val maxHeight = (UiScreenshotHarness.SCREEN_HEIGHT_PX * 0.82f).toInt()
         if (root.measuredHeight > maxHeight) {
@@ -227,15 +228,16 @@ object QuickdotUiScreenshotScenes {
         fonts: FontProvider,
         render: (CameraPillOverlay) -> Unit,
     ): Bitmap {
+        val themeRes = when (variant) {
+            UiScreenshotHarness.ThemeVariant.LIGHT, UiScreenshotHarness.ThemeVariant.DARK ->
+                R.style.AppTheme
+            UiScreenshotHarness.ThemeVariant.BLACK_OLED -> R.style.AppTheme_Black
+        }
         UiScreenshotHarness.applyRobolectricQualifiers(variant)
-        val pillActivity = Robolectric.buildActivity(AppCompatActivity::class.java).setup().get()
-        pillActivity.setTheme(
-            when (variant) {
-                UiScreenshotHarness.ThemeVariant.LIGHT, UiScreenshotHarness.ThemeVariant.DARK ->
-                    R.style.AppTheme
-                UiScreenshotHarness.ThemeVariant.BLACK_OLED -> R.style.AppTheme_Black
-            },
-        )
+        val pillActivity = Robolectric.buildActivity(
+            UiScreenshotHostActivity::class.java,
+            Intent().putExtra(UiScreenshotHostActivity.EXTRA_THEME_RES, themeRes),
+        ).setup().get()
         UiScreenshotHarness.applyXxhdpiPhoneMetrics(pillActivity)
         pillActivity.setContentView(
             android.widget.FrameLayout(pillActivity).apply {

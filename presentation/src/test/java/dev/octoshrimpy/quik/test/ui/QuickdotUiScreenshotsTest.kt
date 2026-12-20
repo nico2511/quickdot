@@ -3,8 +3,8 @@
  */
 package dev.octoshrimpy.quik.test.ui
 
-import android.app.Activity
 import android.graphics.Bitmap
+import androidx.appcompat.app.AppCompatActivity
 import androidx.test.core.app.ApplicationProvider
 import dev.octoshrimpy.quik.feature.camerapill.CameraPillNothing3aTestSupport
 import dev.octoshrimpy.quik.feature.compose.GalleryStripRobolectric
@@ -25,6 +25,7 @@ import java.nio.file.StandardCopyOption
 @Config(
     sdk = [33],
     qualifiers = "fr-rFR-w360dp-h798dp-xxhdpi",
+    packageName = "app.quickdot.sms",
     application = RobolectricQKApplication::class,
 )
 class QuickdotUiScreenshotsTest {
@@ -37,6 +38,9 @@ class QuickdotUiScreenshotsTest {
         val app = ApplicationProvider.getApplicationContext<RobolectricQKApplication>()
         GalleryStripRobolectric.ensureAppComponent()
         CameraPillNothing3aTestSupport.prepareDeviceDefaults(app)
+        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
+            androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM,
+        )
         outputDir = UiScreenshotHarness.outputRoot()
         perTheme.clear()
     }
@@ -46,6 +50,7 @@ class QuickdotUiScreenshotsTest {
         UiScreenshotHarness.ThemeVariant.values().forEach { variant ->
             val activity = UiScreenshotHarness.newThemedActivity(variant)
             UiScreenshotHarness.assertThemePalette(activity, variant)
+            UiScreenshotHarness.assertAppCompatIconPrimaryTint(activity, variant)
         }
     }
 
@@ -80,7 +85,7 @@ class QuickdotUiScreenshotsTest {
 
     private fun captureGroup(
         token: String,
-        renderScene: (Activity, UiScreenshotHarness.ThemeVariant) -> Bitmap,
+        renderScene: (AppCompatActivity, UiScreenshotHarness.ThemeVariant) -> Bitmap,
     ) {
         val map = mutableMapOf<UiScreenshotHarness.ThemeVariant, Bitmap>()
         UiScreenshotHarness.ThemeVariant.values().forEach { variant ->
@@ -94,7 +99,7 @@ class QuickdotUiScreenshotsTest {
         perTheme[token] = map
     }
 
-    private fun render(activity: Activity, view: android.view.View): Bitmap {
+    private fun render(activity: AppCompatActivity, view: android.view.View): Bitmap {
         UiScreenshotHarness.measureExactWidth(view, UiScreenshotHarness.SCREEN_WIDTH_PX)
         return UiScreenshotHarness.renderToBitmap(view)
     }

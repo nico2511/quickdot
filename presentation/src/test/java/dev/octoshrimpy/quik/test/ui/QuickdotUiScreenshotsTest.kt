@@ -81,6 +81,39 @@ class QuickdotUiScreenshotsTest {
         captureGroup("theme-picker") { activity, variant ->
             render(activity, QuickdotUiScreenshotScenes.buildThemePicker(activity, variant))
         }
+        captureGroup("main-drawer") { activity, _ ->
+            render(activity, QuickdotUiScreenshotMoreScenes.buildMainDrawer(activity))
+        }
+        captureGroup("compose") { activity, _ ->
+            render(activity, QuickdotUiScreenshotMoreScenes.buildCompose(activity))
+        }
+        captureGroup("pro-recap") { activity, _ ->
+            render(activity, QuickdotUiScreenshotMoreScenes.buildProRecap(activity))
+        }
+        captureGroup("about") { activity, _ ->
+            render(activity, QuickdotUiScreenshotMoreScenes.buildAbout(activity))
+        }
+        captureGroup("scheduled") { activity, _ ->
+            render(activity, QuickdotUiScreenshotMoreScenes.buildScheduled(activity))
+        }
+        captureGroup("blocking") { activity, _ ->
+            render(activity, QuickdotUiScreenshotMoreScenes.buildBlocking(activity))
+        }
+        captureGroup("backup") { activity, _ ->
+            render(activity, QuickdotUiScreenshotMoreScenes.buildBackup(activity))
+        }
+        captureGroup("swipe-actions") { activity, _ ->
+            render(activity, QuickdotUiScreenshotMoreScenes.buildSwipeActions(activity))
+        }
+        captureGroup("notifications") { activity, _ ->
+            render(activity, QuickdotUiScreenshotMoreScenes.buildNotifications(activity))
+        }
+        captureGroup("qkreply") { activity, _ ->
+            render(activity, QuickdotUiScreenshotMoreScenes.buildQkReply(activity))
+        }
+        captureGroup("dialog") { activity, _ ->
+            render(activity, QuickdotUiScreenshotMoreScenes.buildDialog(activity))
+        }
         writeComparisonSheets()
         copySheetsToArtifacts()
         assertTrue(outputDir.listFiles()?.any { it.extension == "png" } == true)
@@ -103,7 +136,9 @@ class QuickdotUiScreenshotsTest {
     }
 
     private fun render(activity: AppCompatActivity, view: android.view.View): Bitmap {
-        UiScreenshotHarness.measureExactWidth(view, UiScreenshotHarness.SCREEN_WIDTH_PX)
+        if (view.measuredHeight < 400) {
+            UiScreenshotHarness.measureExactWidth(view, UiScreenshotHarness.SCREEN_WIDTH_PX)
+        }
         return UiScreenshotHarness.renderToBitmap(view)
     }
 
@@ -129,17 +164,16 @@ class QuickdotUiScreenshotsTest {
 
     private fun copySheetsToArtifacts() {
         val artifacts = UiScreenshotHarness.artifactsDir()
-        listOf(
-            "sheet-conversations.png",
-            "sheet-thread.png",
-            "sheet-camera-island.png",
-            "sheet-details.png",
-            "sheet-settings.png",
-            "sheet-theme-picker.png",
-        ).forEach { name ->
+        val sheets = outputDir.listFiles { file -> file.isFile && file.name.startsWith("sheet-") && file.extension == "png" }
+            ?.map { it.name }
+            ?.sorted()
+            ?: emptyList()
+        assertTrue("expected 17 comparison sheets, got ${sheets.size}: $sheets", sheets.size >= 17)
+        sheets.forEach { name ->
             val src = File(outputDir, name)
-            assertTrue("$name missing under ${outputDir.absolutePath}", src.exists())
-            Files.copy(src.toPath(), File(artifacts, name).toPath(), StandardCopyOption.REPLACE_EXISTING)
+            val dest = File(artifacts, name)
+            Files.copy(src.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING)
+            assertTrue("$name should not be empty", dest.length() > 4_096)
         }
     }
 }

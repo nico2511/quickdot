@@ -70,6 +70,7 @@
     <color name="bubbleBlack">#141414</color>
 
     <color name="avatarNeutralLight">#111111</color>
+    <color name="theme_picker_label_muted">#383838</color>
     <color name="avatarNeutralDark">#E8E8E8</color>
 
     <!-- Outgoing: ink body on light theme; incoming outline uses [outlineVariant] in code. -->

@@ -11,7 +11,7 @@
         android:layout_height="match_parent"
         android:clipToPadding="false"
         android:paddingStart="12dp"
-        android:paddingTop="12dp"
+        android:paddingTop="20dp"
         android:paddingEnd="12dp"
         android:paddingBottom="24dp">
 
@@ -28,17 +28,21 @@
                 android:drawableStart="@drawable/matrix_band"
                 android:drawableEnd="@drawable/matrix_band"
                 android:drawablePadding="8dp"
-                android:drawableTint="?android:attr/textColorTertiary"
-                android:text="@string/theme_section_preview" />
+                android:drawableTint="?android:attr/textColorSecondary"
+                android:text="@string/theme_section_preview"
+                android:textColor="?android:attr/textColorPrimary" />
 
             <LinearLayout
                 android:id="@+id/preview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="?attr/bubbleColor"
+                android:background="@drawable/theme_picker_surface_card"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:paddingStart="16dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="16dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -46,55 +50,55 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <View
+                    <dev.octoshrimpy.quik.common.widget.QkTextView
                         android:id="@+id/previewAvatar"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:background="@drawable/rounded_rectangle_4dp" />
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="@string/theme_preview_initials"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
 
                     <dev.octoshrimpy.quik.common.widget.QkTextView
                         android:id="@+id/previewIncoming"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/square_outline"
-                        android:paddingStart="12dp"
-                        android:paddingTop="8dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="8dp"
-                        android:text="@string/theme_preview_in"
-                        android:textColor="?android:attr/textColorPrimary" />
+                        android:layout_marginStart="10dp"
+                        android:text="@string/theme_preview_in" />
 
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="12dp"
                     android:gravity="end|center_vertical"
                     android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/previewComposeStub"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/rounded_rectangle_16dp"
+                        android:backgroundTint="@color/surfaceContainerLow" />
 
                     <dev.octoshrimpy.quik.common.widget.QkTextView
                         android:id="@+id/previewOutgoing"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/square_key"
-                        android:backgroundTint="@color/bubbleOutgoing"
-                        android:paddingStart="12dp"
-                        android:paddingTop="8dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="8dp"
-                        android:text="@string/theme_preview_out"
-                        android:textColor="@color/bubbleOutgoingText" />
+                        android:text="@string/theme_preview_out" />
 
                     <ImageView
                         android:id="@+id/previewSend"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/square_key"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="10dp"
+                        android:background="@drawable/rounded_rectangle_16dp"
                         android:contentDescription="@string/compose_send_cd"
-                        android:padding="8dp"
+                        android:padding="10dp"
                         android:src="@drawable/qd_send"
                         app:tint="@color/white" />
 
@@ -107,12 +111,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="24dp"
                 android:drawableStart="@drawable/matrix_band"
                 android:drawableEnd="@drawable/matrix_band"
                 android:drawablePadding="8dp"
-                android:drawableTint="?android:attr/textColorTertiary"
-                android:text="@string/theme_section_accent" />
+                android:drawableTint="?android:attr/textColorSecondary"
+                android:text="@string/theme_section_accent"
+                android:textColor="?android:attr/textColorPrimary" />
 
             <androidx.gridlayout.widget.GridLayout
                 android:id="@+id/swatches"
@@ -120,7 +125,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 app:alignmentMode="alignBounds"
-                app:columnCount="3"
+                app:columnCount="4"
                 app:useDefaultMargins="false" />
 
             <dev.octoshrimpy.quik.common.widget.QkTextView
@@ -140,13 +145,13 @@
 
             <dev.octoshrimpy.quik.common.widget.QkTextView
                 android:id="@+id/resetConversationAccent"
+                style="@style/TextStamp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:background="?attr/selectableItemBackground"
                 android:gravity="center"
                 android:padding="16dp"
-                style="@style/TextStamp"
                 android:text="@string/theme_reset_conversation_accent"
                 android:textColor="?android:attr/textColorSecondary"
                 android:visibility="gone"

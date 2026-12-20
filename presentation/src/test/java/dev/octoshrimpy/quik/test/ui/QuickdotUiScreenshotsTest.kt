@@ -78,6 +78,9 @@ class QuickdotUiScreenshotsTest {
         captureGroup("settings") { activity, variant ->
             render(activity, QuickdotUiScreenshotScenes.buildSettings(activity))
         }
+        captureGroup("theme-picker") { activity, variant ->
+            render(activity, QuickdotUiScreenshotScenes.buildThemePicker(activity, variant))
+        }
         writeComparisonSheets()
         copySheetsToArtifacts()
         assertTrue(outputDir.listFiles()?.any { it.extension == "png" } == true)
@@ -132,6 +135,7 @@ class QuickdotUiScreenshotsTest {
             "sheet-camera-island.png",
             "sheet-details.png",
             "sheet-settings.png",
+            "sheet-theme-picker.png",
         ).forEach { name ->
             val src = File(outputDir, name)
             assertTrue("$name missing under ${outputDir.absolutePath}", src.exists())

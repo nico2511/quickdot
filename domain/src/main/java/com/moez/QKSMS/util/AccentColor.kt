@@ -74,14 +74,14 @@ fun accentTextOnSurface(foreground: Int, background: Int = NIGHT_PAGE_RGB, minRa
         return 0xFF000000.toInt() or rgb
     }
     val hsv = rgbToHsv(rgb)
-    repeat(48) {
+    while (hsv[2] < 1f) {
         hsv[2] = min(1f, hsv[2] + 0.02f)
         rgb = hsvToRgb(hsv)
         if (accentContrastRatio(rgb, bg) >= minRatio) {
             return 0xFF000000.toInt() or rgb
         }
     }
-    return 0xFF000000.toInt() or rgb
+    return 0xFFFFFFFF.toInt()
 }
 
 /** Returns [h, s, v] with h in 0–360, s and v in 0–1. */
@@ -125,21 +125,43 @@ internal fun hsvToRgb(hsv: FloatArray): Int {
 /** Preset swatches shown on the theme screen (Signal first). */
 object AccentPresets {
     const val SIGNAL = QuickdotDesignTokens.PRIMARY
-    const val COBALT = 0xFF2457C5.toInt()
-    const val PINE = 0xFF1B7F4E.toInt()
-    const val OXIDE = 0xFFC44914.toInt()
-    const val PLUM = 0xFF8A3D6E.toInt()
-    const val GRAPHITE = 0xFF3A3A3A.toInt()
-    const val TEAL = 0xFF0A7A7A.toInt()
-    const val DUSK = 0xFF4E5088.toInt()
-    const val HONEY = 0xFFB8860B.toInt()
-    const val FOG = 0xFF5A7A96.toInt()
-    const val LICHEN = 0xFF5F7A42.toInt()
+    const val CRIMSON = 0xFFE60023.toInt()
     const val ROSE = 0xFFA63D5C.toInt()
+    const val FUCHSIA = 0xFFE1306C.toInt()
+    const val CORAL = 0xFFFF6347.toInt()
+    const val EMBER = 0xFFFF4500.toInt()
+    const val OXIDE = 0xFFC44914.toInt()
+    const val AMBER = 0xFFFF9500.toInt()
+    const val HONEY = 0xFFB8860B.toInt()
+    const val GOLD = 0xFFEAB308.toInt()
+    const val COPPER = 0xFFCD7F32.toInt()
+    const val PINE = 0xFF1B7F4E.toInt()
+    const val VERDANT = 0xFF1DB954.toInt()
+    const val SPRING = 0xFF25D366.toInt()
+    const val LICHEN = 0xFF5F7A42.toInt()
+    const val EMERALD = 0xFF10B981.toInt()
+    const val MINT = 0xFF2DD4BF.toInt()
+    const val TEAL = 0xFF0C8585.toInt()
+    const val AQUA = 0xFF00B2FF.toInt()
+    const val SKY = 0xFF229ED9.toInt()
+    const val FOG = 0xFF5A7A96.toInt()
+    const val CYAN = 0xFF06B6D4.toInt()
+    const val AZURE = 0xFF007AFF.toInt()
+    const val ROYAL = 0xFF3A76F0.toInt()
+    const val COBALT = 0xFF2457C5.toInt()
+    const val INDIGO = 0xFF5865F2.toInt()
+    const val DUSK = 0xFF4E5088.toInt()
+    const val AMETHYST = 0xFF9146FF.toInt()
+    const val PLUM = 0xFF8A3D6E.toInt()
+    const val MAGENTA = 0xFFD946EF.toInt()
+    const val GRAPHITE = 0xFF3A3A3A.toInt()
+    const val STONE = 0xFF6B7280.toInt()
 
     val colors: List<Int> = listOf(
-        SIGNAL, COBALT, PINE, OXIDE, PLUM, GRAPHITE,
-        TEAL, DUSK, HONEY, FOG, LICHEN, ROSE
+        SIGNAL, CRIMSON, ROSE, FUCHSIA, CORAL, EMBER, OXIDE, AMBER,
+        HONEY, GOLD, COPPER, PINE, VERDANT, SPRING, LICHEN, EMERALD,
+        MINT, TEAL, AQUA, SKY, FOG, CYAN, AZURE, ROYAL, COBALT, INDIGO,
+        DUSK, AMETHYST, PLUM, MAGENTA, GRAPHITE, STONE,
     )
 
     fun isPreset(color: Int): Boolean = colors.contains(opaqueRgb(color))

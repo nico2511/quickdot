@@ -4,99 +4,141 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="12dp"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:paddingTop="4dp"
-    android:paddingBottom="4dp">
+    android:layout_marginTop="24dp"
+    android:orientation="vertical">
 
-    <FrameLayout
-        android:id="@+id/hexPreviewFrame"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="@drawable/square_outline"
-        android:padding="6dp">
-
-        <View
-            android:id="@+id/hexPreview"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/rounded_rectangle_4dp"
-            tools:backgroundTint="#D71921" />
-
-        <ImageView
-            android:id="@+id/hexLock"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_gravity="center"
-            android:contentDescription="@string/theme_hex_locked_cd"
-            android:src="@drawable/qd_lock"
-            android:visibility="gone"
-            app:tint="@color/white"
-            tools:visibility="visible" />
-
-    </FrameLayout>
+    <dev.octoshrimpy.quik.common.widget.QkTextView
+        style="@style/TextSection"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:drawableStart="@drawable/matrix_band"
+        android:drawableEnd="@drawable/matrix_band"
+        android:drawablePadding="8dp"
+        android:drawableTint="?android:attr/textColorSecondary"
+        android:text="@string/theme_section_custom_color"
+        android:textColor="?android:attr/textColorPrimary" />
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_weight="1"
-        android:orientation="vertical">
+        android:layout_marginTop="12dp"
+        android:background="@drawable/theme_picker_surface_card"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="16dp">
+
+        <dev.octoshrimpy.quik.feature.themepicker.HSVPickerView
+            android:id="@+id/hsvPicker"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <dev.octoshrimpy.quik.common.widget.QkTextView
-                style="@style/TextStamp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/theme_hex"
-                app:textSize="secondary" />
+            <FrameLayout
+                android:id="@+id/hexPreviewFrame"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/square_outline"
+                android:padding="5dp">
 
-            <dev.octoshrimpy.quik.common.widget.QkTextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:text="#"
-                android:textColor="?android:attr/textColorPrimary"
-                android:textStyle="bold"
-                app:textSize="secondary"
-                tools:ignore="HardcodedText" />
+                <View
+                    android:id="@+id/hexPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/circle"
+                    tools:backgroundTint="#D71921" />
 
-            <dev.octoshrimpy.quik.common.widget.QkEditText
-                android:id="@+id/hexInput"
+                <ImageView
+                    android:id="@+id/hexLock"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/theme_hex_locked_cd"
+                    android:src="@drawable/qd_lock"
+                    android:visibility="gone"
+                    app:tint="@color/white"
+                    tools:visibility="visible" />
+
+            </FrameLayout>
+
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:layout_weight="1"
-                android:background="@null"
-                android:digits="0123456789abcdefABCDEF"
-                android:hint="RRGGBB"
-                android:imeOptions="actionDone"
-                android:inputType="textNoSuggestions|textCapCharacters"
-                android:maxLength="6"
-                android:singleLine="true"
-                android:textAllCaps="true"
-                android:textColor="?android:attr/textColorPrimary"
-                app:textSize="secondary"
-                tools:ignore="HardcodedText" />
+                android:background="@drawable/theme_picker_hex_field"
+                android:orientation="vertical"
+                android:paddingStart="12dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <dev.octoshrimpy.quik.common.widget.QkTextView
+                        style="@style/TextStamp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/theme_hex"
+                        android:textColor="?android:attr/textColorSecondary"
+                        app:textSize="secondary" />
+
+                    <dev.octoshrimpy.quik.common.widget.QkTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text="#"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textStyle="bold"
+                        app:textSize="secondary"
+                        tools:ignore="HardcodedText" />
+
+                    <dev.octoshrimpy.quik.common.widget.QkEditText
+                        android:id="@+id/hexInput"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:digits="0123456789abcdefABCDEF"
+                        android:hint="RRGGBB"
+                        android:imeOptions="actionDone"
+                        android:inputType="textNoSuggestions|textCapCharacters"
+                        android:maxLength="6"
+                        android:singleLine="true"
+                        android:textAllCaps="true"
+                        android:textColor="?android:attr/textColorPrimary"
+                        app:textSize="secondary"
+                        tools:ignore="HardcodedText" />
+
+                </LinearLayout>
+
+                <dev.octoshrimpy.quik.common.widget.QkTextView
+                    android:id="@+id/hexContrastWarning"
+                    style="@style/TextSecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/theme_hex_contrast_warning"
+                    android:visibility="gone"
+                    app:textFont="body"
+                    app:textSize="tertiary"
+                    tools:visibility="visible" />
+
+            </LinearLayout>
 
         </LinearLayout>
-
-        <dev.octoshrimpy.quik.common.widget.QkTextView
-            android:id="@+id/hexContrastWarning"
-            style="@style/TextSecondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/theme_hex_contrast_warning"
-            android:visibility="gone"
-            app:textFont="body"
-            app:textSize="tertiary"
-            tools:visibility="visible" />
 
     </LinearLayout>
 

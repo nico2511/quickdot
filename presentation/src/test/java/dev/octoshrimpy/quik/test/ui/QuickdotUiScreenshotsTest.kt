@@ -79,7 +79,7 @@ class QuickdotUiScreenshotsTest {
             render(activity, QuickdotUiScreenshotScenes.buildSettings(activity))
         }
         captureGroup("theme-picker") { activity, variant ->
-            render(activity, QuickdotUiScreenshotScenes.buildThemePicker(activity))
+            render(activity, QuickdotUiScreenshotScenes.buildThemePicker(activity, variant))
         }
         writeComparisonSheets()
         copySheetsToArtifacts()

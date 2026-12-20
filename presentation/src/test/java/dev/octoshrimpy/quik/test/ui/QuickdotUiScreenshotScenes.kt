@@ -167,7 +167,7 @@ object QuickdotUiScreenshotScenes {
         return column
     }
 
-    fun buildThemePicker(activity: Activity): View {
+    fun buildThemePicker(activity: Activity, variant: UiScreenshotHarness.ThemeVariant): View {
         val prefs = preferences(activity)
         prefs.theme().set(AccentPresets.COBALT)
         val colors = Colors(activity, prefs, ProBillingHook(prefs, PlayStyleEnforcement()))
@@ -182,7 +182,8 @@ object QuickdotUiScreenshotScenes {
             onLockedClick = {},
         )
         val hexBinding = ThemePickerUiBinder.HexBinding()
-        ThemePickerUiBinder.applyTheme(binding, colors, AccentPresets.COBALT, hexBinding)
+        val previewNight = variant != UiScreenshotHarness.ThemeVariant.LIGHT
+        ThemePickerUiBinder.applyTheme(binding, colors, AccentPresets.COBALT, hexBinding, previewNight)
         ThemePickerUiBinder.setAccentLocks(binding, showLocks = false)
         binding.proNote.isVisible = false
         binding.resetConversationAccent.isVisible = false

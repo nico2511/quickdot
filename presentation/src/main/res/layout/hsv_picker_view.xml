@@ -6,37 +6,15 @@
     android:layout_height="wrap_content"
     tools:parentTag="dev.octoshrimpy.quik.feature.themepicker.HSVPickerView">
 
-    <View
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@drawable/rounded_rectangle_16dp"
-        android:backgroundTint="@color/white"
-        app:layout_constraintBottom_toBottomOf="@id/saturation"
-        app:layout_constraintEnd_toEndOf="@id/saturation"
-        app:layout_constraintStart_toStartOf="@id/saturation"
-        app:layout_constraintTop_toTopOf="@id/saturation" />
-
-    <View
+    <dev.octoshrimpy.quik.feature.themepicker.SaturationValuePanel
         android:id="@+id/saturation"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="4dp"
-        android:background="@drawable/color_picker_gradient"
         app:layout_constraintDimensionRatio="1.35:1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:backgroundTint="@color/tools_theme" />
-
-    <View
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@drawable/color_picker_gradient"
-        android:rotation="90"
-        app:layout_constraintBottom_toBottomOf="@id/saturation"
-        app:layout_constraintEnd_toEndOf="@id/saturation"
-        app:layout_constraintStart_toStartOf="@id/saturation"
-        app:layout_constraintTop_toTopOf="@id/saturation" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/swatch"
@@ -54,7 +32,8 @@
         android:id="@+id/hueGroup"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:clipToPadding="false"
+        android:clipChildren="true"
+        android:clipToPadding="true"
         android:paddingTop="16dp"
         android:paddingBottom="4dp"
         app:layout_constraintBottom_toBottomOf="parent"

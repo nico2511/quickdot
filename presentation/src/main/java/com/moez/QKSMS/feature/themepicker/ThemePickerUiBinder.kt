@@ -7,7 +7,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.core.content.ContextCompat
 import androidx.core.widget.TextViewCompat
 import androidx.gridlayout.widget.GridLayout
 import dev.octoshrimpy.quik.R
@@ -41,10 +40,12 @@ object ThemePickerUiBinder {
     ) {
         grid.removeAllViews()
         val inflater = LayoutInflater.from(context)
+        val mutedLabel = context.getColorCompat(R.color.theme_picker_label_muted)
         colors.accents.forEachIndexed { index, accent ->
             val swatch = AccentSwatchBinding.inflate(inflater, grid, false)
             swatch.root.tag = accent.color
             swatch.label.text = context.getString(accent.nameRes)
+            swatch.label.setTextColor(mutedLabel)
             fitAccentLabel(swatch.label)
             swatch.swatch.setTint(colors.displayAccent(accent.color))
             swatch.lock.visibility = if (showLocks && accent.color != Preferences.DEFAULT_THEME_COLOR) {
@@ -74,9 +75,11 @@ object ThemePickerUiBinder {
         colors: Colors,
         color: Int,
         hexBinding: HexBinding,
+        previewNight: Boolean? = null,
     ) {
         val ctx = binding.root.context
-        val night = colors.accentNight()
+        val preview = previewNight?.let(ThemePickerPreviewPalette::forNight)
+            ?: ThemePickerPreviewPalette.fromContext(ctx)
         val snapped = colors.snapAccent(color)
         val paint = colors.displayAccent(snapped)
         val density = ctx.resources.displayMetrics.density
@@ -85,43 +88,20 @@ object ThemePickerUiBinder {
         binding.previewSend.setBackgroundTint(paint)
         binding.previewSend.setTint(textColorOnAccent(paint))
 
-        val avatarBg = ctx.getColorCompat(
-            if (night) R.color.speakerInk0 else R.color.avatarNeutralLight,
+        binding.previewAvatar.background = ThemePickerPreviewPalette.avatarBackground(
+            ctx, preview, paint, avatarBorderPx,
         )
-        binding.previewAvatar.background = GradientDrawable().apply {
-            shape = GradientDrawable.OVAL
-            setColor(avatarBg)
-            setStroke(avatarBorderPx, paint)
-        }
+        binding.previewAvatar.setTextColor(preview.avatarInk)
 
-        AsymmetricBubbleStyle.apply(
-            binding.previewIncoming,
-            ctx,
-            isOutgoing = false,
-            segment = AsymmetricBubbleStyle.Segment.ONLY,
-            night = night,
-            customOutgoingFill = null,
-            threadAccent = paint,
-        )
+        binding.previewIncoming.background = ThemePickerPreviewPalette.incomingBubble(ctx, preview, paint)
+        binding.previewIncoming.setTextColor(preview.incomingInk)
 
-        val outgoingFill = AsymmetricBubbleStyle.defaultOutgoingFill(ctx, night)
-        AsymmetricBubbleStyle.apply(
-            binding.previewOutgoing,
-            ctx,
-            isOutgoing = true,
-            segment = AsymmetricBubbleStyle.Segment.ONLY,
-            night = night,
-            customOutgoingFill = outgoingFill,
-            threadAccent = null,
-        )
-        val outgoingInk = if (night) {
-            ctx.getColorCompat(R.color.bubbleOutgoingText)
-        } else {
-            ContextCompat.getColor(ctx, R.color.white)
-        }
-        binding.previewOutgoing.setTextColor(outgoingInk)
+        binding.previewOutgoing.background = ThemePickerPreviewPalette.outgoingBubble(ctx, preview)
+        binding.previewOutgoing.setTextColor(preview.outgoingInk)
 
         val preset = colors.isPresetAccent(snapped)
+        val primaryLabel = ctx.resolveThemeColor(android.R.attr.textColorPrimary)
+        val mutedLabel = ctx.getColorCompat(R.color.theme_picker_label_muted)
         for (index in 0 until binding.swatches.childCount) {
             val child = binding.swatches.getChildAt(index)
             val childColor = child.tag as Int
@@ -142,23 +122,15 @@ object ThemePickerUiBinder {
                 frame.setBackgroundResource(R.drawable.square_outline)
             }
             child.findViewById<ImageView>(R.id.swatch).setTint(swatchPaint)
-            label.setTextColor(
-                ctx.resolveThemeColor(
-                    if (selected) android.R.attr.textColorPrimary else android.R.attr.textColorSecondary,
-                ),
-            )
+            label.setTextColor(if (selected) primaryLabel else mutedLabel)
         }
 
         val lowContrast = accentContrastTooLow(paint, colors.themeSurfaceColor())
+        val hexBody = formatAccentHex(snapped)
         hexBinding.suppress = true
         binding.hexPicker.hsvPicker.setColor(paint)
-        if (preset) {
-            setHexField(binding, colors, null, selected = false)
-            setHexPreview(binding, colors, snapped, lowContrast)
-        } else {
-            setHexField(binding, colors, formatAccentHex(snapped), selected = true)
-            setHexPreview(binding, colors, snapped, lowContrast)
-        }
+        setHexField(binding, colors, hexBody, selected = !preset)
+        setHexPreview(binding, colors, snapped, lowContrast)
         hexBinding.suppress = false
     }
 

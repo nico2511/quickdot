@@ -28,8 +28,9 @@
                 android:drawableStart="@drawable/matrix_band"
                 android:drawableEnd="@drawable/matrix_band"
                 android:drawablePadding="8dp"
-                android:drawableTint="?android:attr/textColorTertiary"
-                android:text="@string/theme_section_preview" />
+                android:drawableTint="?android:attr/textColorSecondary"
+                android:text="@string/theme_section_preview"
+                android:textColor="?android:attr/textColorPrimary" />
 
             <LinearLayout
                 android:id="@+id/preview"
@@ -56,7 +57,6 @@
                         android:gravity="center"
                         android:includeFontPadding="false"
                         android:text="@string/theme_preview_initials"
-                        android:textColor="?android:attr/textColorPrimary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
@@ -65,8 +65,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
-                        android:text="@string/theme_preview_in"
-                        android:textColor="?android:attr/textColorPrimary" />
+                        android:text="@string/theme_preview_in" />
 
                 </LinearLayout>
 
@@ -116,8 +115,9 @@
                 android:drawableStart="@drawable/matrix_band"
                 android:drawableEnd="@drawable/matrix_band"
                 android:drawablePadding="8dp"
-                android:drawableTint="?android:attr/textColorTertiary"
-                android:text="@string/theme_section_accent" />
+                android:drawableTint="?android:attr/textColorSecondary"
+                android:text="@string/theme_section_accent"
+                android:textColor="?android:attr/textColorPrimary" />
 
             <androidx.gridlayout.widget.GridLayout
                 android:id="@+id/swatches"

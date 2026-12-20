@@ -15,8 +15,9 @@
         android:drawableStart="@drawable/matrix_band"
         android:drawableEnd="@drawable/matrix_band"
         android:drawablePadding="8dp"
-        android:drawableTint="?android:attr/textColorTertiary"
-        android:text="@string/theme_section_custom_color" />
+        android:drawableTint="?android:attr/textColorSecondary"
+        android:text="@string/theme_section_custom_color"
+        android:textColor="?android:attr/textColorPrimary" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -91,6 +92,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/theme_hex"
+                        android:textColor="?android:attr/textColorSecondary"
                         app:textSize="secondary" />
 
                     <dev.octoshrimpy.quik.common.widget.QkTextView
@@ -98,7 +100,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
                         android:text="#"
-                        android:textColor="?android:attr/textColorPrimary"
+                        android:textColor="?android:attr/textColorSecondary"
                         android:textStyle="bold"
                         app:textSize="secondary"
                         tools:ignore="HardcodedText" />

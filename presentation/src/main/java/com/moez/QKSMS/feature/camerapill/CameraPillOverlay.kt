@@ -1328,9 +1328,9 @@ class CameraPillOverlay @JvmOverloads constructor(
         trailing.isVisible = true
         leading.updateLayoutParams<FrameLayout.LayoutParams> {
             leftMargin = 0
-            topMargin = 0
+            topMargin = if (leading.id == R.id.cameraPillCompactAvatar) 2.dp else 0
             rightMargin = 0
-            bottomMargin = 0
+            bottomMargin = if (leading.id == R.id.cameraPillCompactAvatar) 2.dp else 0
         }
         trailing.updateLayoutParams<FrameLayout.LayoutParams> {
             leftMargin = 0
@@ -2015,7 +2015,7 @@ class CameraPillOverlay @JvmOverloads constructor(
         private const val SIDE_MARGIN_DP = 12
         private const val COMPACT_LOBE_OUTER_PAD_DP = 14
         private const val COMPACT_LOBE_HOLE_GAP_DP = 8
-        private const val COMPACT_AVATAR_DP = 24
+        private const val COMPACT_AVATAR_DP = 20
         const val COMPACT_DEFAULT_MAX_WIDTH_PX = 460
         private const val INCOMING_EXPAND_MAX_WIDTH_DP = 320
         val INK_COLOR_LIGHT: Int = CameraPillIslandGeometry.INK_COLOR_LIGHT

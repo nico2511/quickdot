@@ -45,6 +45,7 @@ import com.uber.autodispose.android.lifecycle.scope
 import com.uber.autodispose.autoDisposable
 import dagger.android.AndroidInjection
 import dev.octoshrimpy.quik.R
+import dev.octoshrimpy.quik.util.accentTextOnSurface
 import dev.octoshrimpy.quik.common.ExternalNavigator
 import dev.octoshrimpy.quik.common.androidxcompat.drawerOpen
 import dev.octoshrimpy.quik.common.base.QkThemedActivity
@@ -204,8 +205,9 @@ class MainActivity : QkThemedActivity(), MainView {
                 .autoDisposable(scope())
                 .subscribe { theme ->
                     val accent = theme.theme
+                    val bubble = resolveThemeColor(R.attr.bubbleColor)
                     tintAccentMarks(binding.drawer.root, accent)
-                    binding.drawer.rateOkay.setTextColor(accent)
+                    binding.drawer.rateOkay.setTextColor(accentTextOnSurface(accent, bubble))
                     val states = arrayOf(
                             intArrayOf(android.R.attr.state_activated),
                             intArrayOf(-android.R.attr.state_activated))

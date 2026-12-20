@@ -44,6 +44,7 @@ import dev.octoshrimpy.quik.common.widget.PreferenceView
 import dev.octoshrimpy.quik.injection.appComponent
 import dev.octoshrimpy.quik.repository.BackupRepository
 import dev.octoshrimpy.quik.databinding.BackupControllerBinding
+import dev.octoshrimpy.quik.util.textColorOnAccent
 import io.reactivex.Observable
 import io.reactivex.subjects.PublishSubject
 import io.reactivex.subjects.Subject
@@ -142,8 +143,9 @@ class BackupController : QkController<BackupControllerBinding, BackupView, Backu
             binding.progressBar.indeterminateTintList = ColorStateList.valueOf(theme.theme)
             binding.progressBar.progressTintList = ColorStateList.valueOf(theme.theme)
             binding.fab.setBackgroundTint(theme.theme)
-            binding.fabIcon.setTint(theme.textPrimary)
-            binding.fabLabel.setTextColor(theme.textPrimary)
+            val onAccent = textColorOnAccent(theme.theme)
+            binding.fabIcon.setTint(onAccent)
+            binding.fabLabel.setTextColor(onAccent)
         }
 
         // Make the list titles bold

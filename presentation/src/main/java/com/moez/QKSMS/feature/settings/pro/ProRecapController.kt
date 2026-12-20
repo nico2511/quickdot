@@ -133,6 +133,9 @@ class ProRecapController : QkController<ProRecapControllerBinding, ProRecapView,
         if (grid != null && grid.childCount == 0) {
             val size = 20.dpToPx(grid.context)
             val margin = 4.dpToPx(grid.context)
+            val columns = 8
+            grid.columnCount = columns
+            grid.rowCount = (colors.accents.size + columns - 1) / columns
             colors.accents.forEachIndexed { index, item ->
                 val dot = View(grid.context).apply {
                     setBackgroundResource(R.drawable.rounded_rectangle_4dp)
@@ -141,8 +144,8 @@ class ProRecapController : QkController<ProRecapControllerBinding, ProRecapView,
                 val params = GridLayout.LayoutParams().apply {
                     width = size
                     height = size
-                    columnSpec = GridLayout.spec(index % 6)
-                    rowSpec = GridLayout.spec(index / 6)
+                    columnSpec = GridLayout.spec(index % columns)
+                    rowSpec = GridLayout.spec(index / columns)
                     setMargins(margin, margin, margin, margin)
                 }
                 grid.addView(dot, params)

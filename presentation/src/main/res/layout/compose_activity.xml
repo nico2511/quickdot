@@ -788,6 +788,7 @@
         android:contentDescription="@string/compose_attach_cd"
         android:padding="10dp"
         android:src="@drawable/qd_add"
+        app:tint="?android:attr/textColorPrimary"
         app:layout_constraintBottom_toBottomOf="@id/messageBackground"
         app:layout_constraintStart_toStartOf="parent"
         tools:backgroundTint="@color/tools_theme"

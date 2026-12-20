@@ -4,5 +4,5 @@
     android:id="@+id/paletteGrid"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:columnCount="6"
-    app:rowCount="2" />
+    app:columnCount="8"
+    app:rowCount="4" />

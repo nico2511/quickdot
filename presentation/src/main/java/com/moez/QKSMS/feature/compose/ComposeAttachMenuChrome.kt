@@ -61,9 +61,11 @@ object ComposeAttachMenuChrome {
 
     fun applyOpenState(binding: ComposeActivityBinding, attaching: Boolean, menuElevationPx: Float, shadeElevationPx: Float) {
         binding.attach.rotation = 0f
+        val onSurface = binding.attach.imageTintList?.defaultColor
         binding.attach.setImageResource(
             if (attaching) R.drawable.qd_add_rotated_45 else R.drawable.qd_add,
         )
+        onSurface?.let(binding.attach::setTint)
 
         val menuViews = menuIconIds.map { id -> binding.root.findViewById<View>(id) } +
             menuLabelIds.map { id -> binding.root.findViewById<View>(id) } +

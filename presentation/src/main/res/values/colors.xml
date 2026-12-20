@@ -48,6 +48,9 @@
     <color name="qd_camera_pill_ring">#38111111</color>
     <color name="qd_camera_pill_success">#FFFFFF</color>
 
+  <!-- Slightly stronger than body text so Doto dot matrix stays readable. -->
+    <color name="dotoTitle">#0A0A0A</color>
+
     <color name="textPrimary">#141414</color>
     <color name="textPrimaryDisabled">#4C141414</color>
     <color name="textSecondary">#525252</color>

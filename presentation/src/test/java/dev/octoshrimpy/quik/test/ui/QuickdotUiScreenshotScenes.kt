@@ -37,6 +37,8 @@ import dev.octoshrimpy.quik.feature.camerapill.CameraPillNothing3aTestSupport
 import dev.octoshrimpy.quik.feature.camerapill.CameraPillOverlay
 import dev.octoshrimpy.quik.feature.compose.AsymmetricBubbleStyle
 import dev.octoshrimpy.quik.feature.compose.BubbleUtils
+import dev.octoshrimpy.quik.feature.compose.ComposeAttachMenuChrome
+import dev.octoshrimpy.quik.util.textColorOnAccent
 import dev.octoshrimpy.quik.feature.compose.sessions.ThreadMomentRowBinder
 import dev.octoshrimpy.quik.feature.compose.sessions.ThreadSessionEngine
 import dev.octoshrimpy.quik.model.Contact
@@ -137,6 +139,10 @@ object QuickdotUiScreenshotScenes {
         binding.loading.isVisible = false
         binding.messagesEmpty.isVisible = false
         binding.message.setText("Répondre…")
+        ComposeAttachMenuChrome.applyTheme(
+            binding,
+            activity.resolveThemeColor(android.R.attr.textColorPrimary),
+        )
         column.addView(composeRoot)
 
         UiScreenshotHarness.measureExactWidth(column, UiScreenshotHarness.SCREEN_WIDTH_PX)
@@ -373,7 +379,18 @@ object QuickdotUiScreenshotScenes {
     }
 
     private fun stampInitial(avatar: AvatarView, initial: String) {
-        avatar.findViewById<TextView>(R.id.initial).text = initial
+        val initialView = avatar.findViewById<TextView>(R.id.initial)
+        initialView.text = initial
+        avatar.findViewById<View>(R.id.icon).visibility = View.GONE
+        initialView.visibility = View.VISIBLE
+        val prefs = preferences(avatar.context as Activity)
+        val colors = Colors(avatar.context, prefs, ProBillingHook(prefs, PlayStyleEnforcement()))
+        val ink = when {
+            avatar.threadId != 0L -> textColorOnAccent(colors.accentForThread(avatar.threadId))
+            avatar.speakerInk -> Colors.Theme(colors.speakerInk("ui-stamp"), colors).textPrimary
+            else -> textColorOnAccent(colors.accentColor())
+        }
+        initialView.setTextColor(ink)
     }
 
     private fun realmRecipients(activity: Activity, name: String, threadId: Long): List<Recipient> {

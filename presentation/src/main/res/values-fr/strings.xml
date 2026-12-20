@@ -475,9 +475,9 @@
     <string name="pro_recap_feature_accent_title">Accent personnalisé partout</string>
     <string name="pro_recap_feature_accent_summary">Votre accent sur les bulles, Envoyer, repères, avatars et notifications dans chaque conversation.</string>
     <string name="pro_recap_feature_palette_title">Palette étendue</string>
-    <string name="pro_recap_feature_palette_summary">Douze accents prédéfinis, dont le rouge par défaut.</string>
+    <string name="pro_recap_feature_palette_summary">32 accents prédéfinis, dont le rouge par défaut.</string>
     <string name="pro_recap_feature_hex_title">Sélecteur hexadécimal</string>
-    <string name="pro_recap_feature_hex_summary">Saisissez une couleur #RRGGBB avec contrôle de contraste sur le fond.</string>
+    <string name="pro_recap_feature_hex_summary">Sélecteur visuel HSV et saisie #RRGGBB avec contrôle de contraste sur le fond.</string>
     <string name="pro_recap_feature_conversation_title">Accent par conversation</string>
     <string name="pro_recap_feature_conversation_summary">Un accent par fil sur bulles, Envoyer, repères, avatars et notifications.</string>
     <string name="pro_recap_feature_quote_title">Répondre avec citation</string>

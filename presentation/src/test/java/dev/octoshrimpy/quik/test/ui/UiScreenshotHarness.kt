@@ -5,21 +5,24 @@ package dev.octoshrimpy.quik.test.ui
 
 import android.app.Activity
 import android.content.Context
-import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.util.DisplayMetrics
+import android.util.TypedValue
+import androidx.core.content.ContextCompat
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.StyleRes
 import dev.octoshrimpy.quik.R
+import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
+import org.robolectric.Robolectric
+import org.robolectric.RuntimeEnvironment
 import java.io.File
 import java.io.FileOutputStream
 import kotlin.math.max
-import kotlin.math.min
 
 /** Robolectric JVM rendering: measure, layout, rasterize to PNG under `presentation/build/ui-screenshots/`. */
 object UiScreenshotHarness {
@@ -56,29 +59,55 @@ object UiScreenshotHarness {
         }
     }
 
-    fun themedActivity(activity: Activity, variant: ThemeVariant): Activity {
+    /**
+     * Sets Robolectric resource qualifiers (`values/` vs `values-night/`) **before** the activity
+     * is created so [Activity.setTheme] resolves the correct style graph.
+     */
+    fun applyRobolectricQualifiers(variant: ThemeVariant) {
+        when (variant) {
+            ThemeVariant.LIGHT -> RuntimeEnvironment.setQualifiers("+notnight")
+            ThemeVariant.DARK, ThemeVariant.BLACK_OLED -> RuntimeEnvironment.setQualifiers("+night")
+        }
+    }
+
+    fun newThemedActivity(variant: ThemeVariant): Activity {
+        applyRobolectricQualifiers(variant)
+        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        activity.setTheme(
+            when (variant) {
+                ThemeVariant.LIGHT, ThemeVariant.DARK -> R.style.AppTheme
+                ThemeVariant.BLACK_OLED -> R.style.AppTheme_Black
+            },
+        )
         applyXxhdpiPhoneMetrics(activity)
-        val config = Configuration(activity.resources.configuration)
+        assertThemePalette(activity, variant)
+        return activity
+    }
+
+    fun assertThemePalette(activity: Activity, variant: ThemeVariant) {
+        val background = resolveThemeColorAttr(activity, android.R.attr.windowBackground)
+        val textPrimary = resolveThemeColorAttr(activity, android.R.attr.textColorPrimary)
+        val bgL = normalizedLuma(background)
+        val textL = normalizedLuma(textPrimary)
         when (variant) {
             ThemeVariant.LIGHT -> {
-                config.uiMode = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
-                    Configuration.UI_MODE_NIGHT_NO
-                activity.setTheme(R.style.AppTheme)
+                assert(bgL > 0.8f) { "LIGHT windowBackground too dark (luma=$bgL rgb=${background and 0xFFFFFF})" }
+                assert(textL < 0.2f) { "LIGHT textColorPrimary too light (luma=$textL)" }
             }
             ThemeVariant.DARK -> {
-                config.uiMode = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
-                    Configuration.UI_MODE_NIGHT_YES
-                activity.setTheme(R.style.AppTheme)
+                assert(bgL < 0.15f) { "DARK windowBackground too bright (luma=$bgL rgb=${background and 0xFFFFFF})" }
+                assert((background and 0xFFFFFF) != 0) {
+                    "DARK should use anthracite (#111111), not pure black"
+                }
+                assert(textL > 0.8f) { "DARK textColorPrimary too dark (luma=$textL)" }
             }
             ThemeVariant.BLACK_OLED -> {
-                config.uiMode = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
-                    Configuration.UI_MODE_NIGHT_YES
-                activity.setTheme(R.style.AppTheme_Black)
+                assert((background and 0xFFFFFF) == 0) {
+                    "BLACK_OLED windowBackground must be #000000 (got #${(background and 0xFFFFFF).toString(16)})"
+                }
+                assert(textL > 0.8f) { "BLACK_OLED textColorPrimary too dark (luma=$textL)" }
             }
         }
-        @Suppress("DEPRECATION")
-        activity.resources.updateConfiguration(config, activity.resources.displayMetrics)
-        return activity
     }
 
     fun wrapContent(
@@ -196,6 +225,8 @@ object UiScreenshotHarness {
 
     fun isMostlySingleColor(bitmap: Bitmap): Boolean = countDistinctColors(bitmap, sampleStep = 12) <= 3
 
+    fun normalizedLuma(argb: Int): Float = luma(argb) / 255f
+
     private fun luma(argb: Int): Int {
         val r = (argb shr 16) and 0xFF
         val g = (argb shr 8) and 0xFF
@@ -203,10 +234,17 @@ object UiScreenshotHarness {
         return (r * 299 + g * 587 + b * 114) / 1000
     }
 
-    private fun Context.resolveThemeBackground(): Int {
-        val ta = theme.obtainStyledAttributes(intArrayOf(android.R.attr.windowBackground))
-        val color = ta.getColor(0, Color.WHITE)
-        ta.recycle()
-        return color
+    private fun Context.resolveThemeBackground(): Int =
+        resolveThemeColor(android.R.attr.windowBackground)
+
+    private fun resolveThemeColorAttr(context: Context, attr: Int): Int {
+        val typed = TypedValue()
+        val resolved = context.theme.resolveAttribute(attr, typed, true)
+        assert(resolved) { "theme attribute $attr not resolved" }
+        return when {
+            typed.type in TypedValue.TYPE_FIRST_COLOR_INT..TypedValue.TYPE_LAST_COLOR_INT -> typed.data
+            typed.resourceId != 0 -> ContextCompat.getColor(context, typed.resourceId)
+            else -> error("theme attribute $attr has unsupported type ${typed.type}")
+        }
     }
 }

@@ -194,10 +194,10 @@ object QuickdotUiScreenshotScenes {
         val colors = Colors(activity, prefs, ProBillingHook(prefs, PlayStyleEnforcement()))
         val fonts = FontProvider(activity)
 
-        val compact = renderIslandSlice(activity, colors, fonts) {
+        val compact = renderIslandSlice(variant, activity, colors, fonts) {
             it.renderModelForTest(CameraPillController.UiModel(phase = CameraPillController.Phase.REST))
         }
-        val expanded = renderIslandSlice(activity, colors, fonts) {
+        val expanded = renderIslandSlice(variant, activity, colors, fonts) {
             it.renderModelForTest(
                 CameraPillController.UiModel(
                     phase = CameraPillController.Phase.INCOMING_HOLD,
@@ -221,14 +221,22 @@ object QuickdotUiScreenshotScenes {
     }
 
     private fun renderIslandSlice(
+        variant: UiScreenshotHarness.ThemeVariant,
         activity: Activity,
         colors: Colors,
         fonts: FontProvider,
         render: (CameraPillOverlay) -> Unit,
     ): Bitmap {
+        UiScreenshotHarness.applyRobolectricQualifiers(variant)
         val pillActivity = Robolectric.buildActivity(AppCompatActivity::class.java).setup().get()
+        pillActivity.setTheme(
+            when (variant) {
+                UiScreenshotHarness.ThemeVariant.LIGHT, UiScreenshotHarness.ThemeVariant.DARK ->
+                    R.style.AppTheme
+                UiScreenshotHarness.ThemeVariant.BLACK_OLED -> R.style.AppTheme_Black
+            },
+        )
         UiScreenshotHarness.applyXxhdpiPhoneMetrics(pillActivity)
-        pillActivity.setTheme(activity.theme)
         pillActivity.setContentView(
             android.widget.FrameLayout(pillActivity).apply {
                 setBackgroundColor(activity.resolveThemeColor(android.R.attr.windowBackground))

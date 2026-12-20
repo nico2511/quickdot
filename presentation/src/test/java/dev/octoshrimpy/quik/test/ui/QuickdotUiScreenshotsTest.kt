@@ -13,7 +13,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
@@ -43,28 +42,36 @@ class QuickdotUiScreenshotsTest {
     }
 
     @Test
+    fun themeVariantsResolveCorrectDayNightResources() {
+        UiScreenshotHarness.ThemeVariant.values().forEach { variant ->
+            val activity = UiScreenshotHarness.newThemedActivity(variant)
+            UiScreenshotHarness.assertThemePalette(activity, variant)
+        }
+    }
+
+    @Test
     fun captureAllKeyScreensAcrossThemes() {
         captureGroup("conversations") { activity, variant ->
             val (view, meta) = QuickdotUiScreenshotScenes.buildConversationList(activity)
-            val bitmap = render(activity, variant, view)
+            val bitmap = render(activity, view)
             UiScreenshotHarness.assertRowSelectionContrast(bitmap, meta.selectedRowTop, meta.selectedRowBottom)
             bitmap
         }
         captureGroup("thread") { activity, variant ->
-            render(activity, variant, QuickdotUiScreenshotScenes.buildThread(activity))
+            render(activity, QuickdotUiScreenshotScenes.buildThread(activity))
         }
         captureGroup("camera-island") { activity, variant ->
-            val bitmap = render(activity, variant, QuickdotUiScreenshotScenes.buildCameraIsland(activity, variant))
+            val bitmap = render(activity, QuickdotUiScreenshotScenes.buildCameraIsland(activity, variant))
             val file = File(outputDir, "camera-island-${variant.fileToken}.png")
             UiScreenshotHarness.savePng(bitmap, file)
             QuickdotUiScreenshotScenes.assertIslandOptionalQuality(file)
             bitmap
         }
         captureGroup("details") { activity, variant ->
-            render(activity, variant, QuickdotUiScreenshotScenes.buildConversationDetails(activity))
+            render(activity, QuickdotUiScreenshotScenes.buildConversationDetails(activity))
         }
         captureGroup("settings") { activity, variant ->
-            render(activity, variant, QuickdotUiScreenshotScenes.buildSettings(activity))
+            render(activity, QuickdotUiScreenshotScenes.buildSettings(activity))
         }
         writeComparisonSheets()
         copySheetsToArtifacts()
@@ -77,8 +84,7 @@ class QuickdotUiScreenshotsTest {
     ) {
         val map = mutableMapOf<UiScreenshotHarness.ThemeVariant, Bitmap>()
         UiScreenshotHarness.ThemeVariant.values().forEach { variant ->
-            val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
-            UiScreenshotHarness.themedActivity(activity, variant)
+            val activity = UiScreenshotHarness.newThemedActivity(variant)
             val bitmap = renderScene(activity, variant)
             UiScreenshotHarness.assertBitmapHasVisualContent(bitmap)
             val out = File(outputDir, "$token-${variant.fileToken}.png")
@@ -88,8 +94,7 @@ class QuickdotUiScreenshotsTest {
         perTheme[token] = map
     }
 
-    private fun render(activity: Activity, variant: UiScreenshotHarness.ThemeVariant, view: android.view.View): Bitmap {
-        UiScreenshotHarness.themedActivity(activity, variant)
+    private fun render(activity: Activity, view: android.view.View): Bitmap {
         UiScreenshotHarness.measureExactWidth(view, UiScreenshotHarness.SCREEN_WIDTH_PX)
         return UiScreenshotHarness.renderToBitmap(view)
     }

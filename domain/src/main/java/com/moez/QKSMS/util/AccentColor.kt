@@ -64,8 +64,8 @@ const val WCAG_ACCENT_TEXT_MIN_RATIO = 4.5
 const val NIGHT_PAGE_RGB = 0x111111
 
 /**
- * Lightens [foreground] until it meets [minRatio] against [background] (opaque RGB).
- * Used when painting accent-coloured text on the night page.
+ * Adjusts [foreground] value until it meets [minRatio] against [background] (opaque RGB).
+ * Lightens on dark surfaces and darkens on light ones so accent ink never falls back to white-on-light.
  */
 fun accentTextOnSurface(foreground: Int, background: Int = NIGHT_PAGE_RGB, minRatio: Double = WCAG_ACCENT_TEXT_MIN_RATIO): Int {
     val bg = background and 0xFFFFFF
@@ -73,15 +73,25 @@ fun accentTextOnSurface(foreground: Int, background: Int = NIGHT_PAGE_RGB, minRa
     if (accentContrastRatio(rgb, bg) >= minRatio) {
         return 0xFF000000.toInt() or rgb
     }
-    val hsv = rgbToHsv(rgb)
-    while (hsv[2] < 1f) {
-        hsv[2] = min(1f, hsv[2] + 0.02f)
-        rgb = hsvToRgb(hsv)
+    val baseHsv = rgbToHsv(rgb)
+    var v = baseHsv[2]
+    while (v < 1f) {
+        v = min(1f, v + 0.02f)
+        rgb = hsvToRgb(floatArrayOf(baseHsv[0], baseHsv[1], v))
         if (accentContrastRatio(rgb, bg) >= minRatio) {
             return 0xFF000000.toInt() or rgb
         }
     }
-    return 0xFFFFFFFF.toInt()
+    v = baseHsv[2]
+    while (v > 0f) {
+        v = max(0f, v - 0.02f)
+        rgb = hsvToRgb(floatArrayOf(baseHsv[0], baseHsv[1], v))
+        if (accentContrastRatio(rgb, bg) >= minRatio) {
+            return 0xFF000000.toInt() or rgb
+        }
+    }
+    val fallbackV = if (accentRelativeLuminance(bg) > 0.5) 0.32f else 0.78f
+    return 0xFF000000.toInt() or hsvToRgb(floatArrayOf(baseHsv[0], baseHsv[1], fallbackV))
 }
 
 /** Returns [h, s, v] with h in 0–360, s and v in 0–1. */

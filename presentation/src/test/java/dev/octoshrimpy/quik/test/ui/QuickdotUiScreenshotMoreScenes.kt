@@ -26,8 +26,10 @@ import dev.octoshrimpy.quik.common.util.extensions.dpToPx
 import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
 import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 import dev.octoshrimpy.quik.common.util.extensions.setTint
+import dev.octoshrimpy.quik.common.util.AccentPaint
 import dev.octoshrimpy.quik.feature.compose.ComposeAttachMenuChrome
 import dev.octoshrimpy.quik.util.textColorOnAccent
+import dev.octoshrimpy.quik.util.accentTextOnSurface
 import dev.octoshrimpy.quik.common.widget.AvatarView
 import dev.octoshrimpy.quik.common.widget.GroupAvatarView
 import dev.octoshrimpy.quik.common.widget.RadioPreferenceView
@@ -515,8 +517,11 @@ object QuickdotUiScreenshotMoreScenes {
         val rowTint = ColorStateList(states, intArrayOf(primary, secondary))
         drawer.findViewById<ImageView>(R.id.inboxIcon).imageTintList = rowTint
         drawer.findViewById<ImageView>(R.id.archivedIcon).imageTintList = rowTint
+        val night = (activity.resources.configuration.uiMode and
+            android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
         drawer.findViewById<TextView>(R.id.rateOkay).setTextColor(
-            dev.octoshrimpy.quik.util.accentTextOnSurface(accent, bubble),
+            accentTextOnSurface(AccentPaint.displayText(accent, night), bubble),
         )
         drawer.findViewById<ImageView>(R.id.rateIcon).setTint(accent)
     }

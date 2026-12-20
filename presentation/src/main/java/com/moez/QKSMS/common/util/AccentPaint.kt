@@ -33,6 +33,7 @@ object AccentPaint {
         (AccentPresets.COBALT and 0xFFFFFF) to 0xFF3A6DDB.toInt(),
         (AccentPresets.PLUM and 0xFFFFFF) to 0xFFA6598A.toInt(),
         (AccentPresets.DUSK and 0xFFFFFF) to 0xFF6C6EA6.toInt(),
+        (AccentPresets.TEAL and 0xFFFFFF) to 0xFF1A9898.toInt(),
         (AccentPresets.ROSE and 0xFFFFFF) to 0xFFB9506F.toInt(),
         (AccentPresets.SIGNAL and 0xFFFFFF) to 0xFFF04249.toInt(),
     )

@@ -20,10 +20,13 @@ package dev.octoshrimpy.quik.feature.themepicker
 
 import android.content.Context
 import android.graphics.Color
+import android.graphics.Outline
 import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.MotionEvent
+import android.view.View
+import android.view.ViewOutlineProvider
 import androidx.constraintlayout.widget.ConstraintLayout
 import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 import dev.octoshrimpy.quik.common.util.extensions.setTint
@@ -37,6 +40,8 @@ class HSVPickerView @JvmOverloads constructor(
 ) : ConstraintLayout(context, attrs) {
 
     val selectedColor: Subject<Int> = BehaviorSubject.create()
+
+    private var suppressEmit = false
 
     private val hues = arrayOf(0xFFFF0000, 0xFFFFFF00, 0xFF00FF00, 0xFF00FFFF, 0xFF0000FF, 0xFFFF00FF, 0xFFFF0000)
             .map { it.toInt() }.toIntArray()
@@ -58,13 +63,23 @@ class HSVPickerView @JvmOverloads constructor(
         var swatchX = 0f
         var swatchY = 0f
 
+        val cornerPx = 16f * resources.displayMetrics.density
+        binding.saturation.clipToOutline = true
+        binding.saturation.outlineProvider = object : ViewOutlineProvider() {
+            override fun getOutline(view: View, outline: Outline) {
+                outline.setRoundRect(0, 0, view.width, view.height, cornerPx)
+            }
+        }
+        binding.saturation.addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
+            view.invalidateOutline()
+        }
         binding.saturation.setOnTouchListener { _, event ->
             setupBounds()
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
                     swatchX = event.x - event.rawX
                     swatchY = event.y - event.rawY
-                    parent.requestDisallowInterceptTouchEvent(true)
+                    disallowParentIntercept(true)
                 }
 
                 MotionEvent.ACTION_MOVE -> {
@@ -75,8 +90,8 @@ class HSVPickerView @JvmOverloads constructor(
                     updateSelectedColor()
                 }
 
-                MotionEvent.ACTION_UP -> {
-                    parent.requestDisallowInterceptTouchEvent(false)
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    disallowParentIntercept(false)
                 }
 
                 else -> return@setOnTouchListener false
@@ -91,7 +106,7 @@ class HSVPickerView @JvmOverloads constructor(
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
                     hueThumbX = event.x - event.rawX
-                    parent.requestDisallowInterceptTouchEvent(true)
+                    disallowParentIntercept(true)
                 }
 
                 MotionEvent.ACTION_MOVE -> {
@@ -103,8 +118,8 @@ class HSVPickerView @JvmOverloads constructor(
                     updateSelectedColor()
                 }
 
-                MotionEvent.ACTION_UP -> {
-                    parent.requestDisallowInterceptTouchEvent(false)
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    disallowParentIntercept(false)
                 }
 
                 else -> return@setOnTouchListener false
@@ -113,7 +128,19 @@ class HSVPickerView @JvmOverloads constructor(
         }
 
         binding.hueTrack.clipToOutline = true
-        binding.hueTrack.setImageDrawable(GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, hues))
+        binding.hueTrack.setImageDrawable(
+            GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, hues).apply {
+                cornerRadius = 6f * resources.displayMetrics.density
+            },
+        )
+    }
+
+    private fun disallowParentIntercept(disallow: Boolean) {
+        var parent = parent
+        while (parent != null) {
+            parent.requestDisallowInterceptTouchEvent(disallow)
+            parent = parent.parent
+        }
     }
 
     private fun setupBounds() {
@@ -131,18 +158,19 @@ class HSVPickerView @JvmOverloads constructor(
         val color = Color.HSVToColor(hsv)
 
         binding.swatch.setTint(color)
-        selectedColor.onNext(color)
+        if (!suppressEmit) {
+            selectedColor.onNext(color)
+        }
     }
 
     fun setColor(color: Int) {
-        // Convert the rgb color to HSV
         val hsv = FloatArray(3).apply {
             Color.colorToHSV(color, this)
             hue = this[0]
         }
 
-        // Set the position of the swatch
         post {
+            suppressEmit = true
             setupBounds()
             val range = max - min
 
@@ -151,6 +179,7 @@ class HSVPickerView @JvmOverloads constructor(
             binding.swatch.y = range * (1 - hsv[2]) + min
 
             updateSelectedColor()
+            suppressEmit = false
         }
     }
 

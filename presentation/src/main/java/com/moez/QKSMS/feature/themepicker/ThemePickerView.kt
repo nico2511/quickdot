@@ -7,6 +7,8 @@ interface ThemePickerView : QkViewContract<ThemePickerState> {
 
     fun themeSelected(): Observable<Int>
 
+    fun hsvColorSelected(): Observable<Int>
+
     fun resetAccentClicks(): Observable<*>
 
     fun hexInputChanges(): Observable<String>

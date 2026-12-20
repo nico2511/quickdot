@@ -27,6 +27,7 @@
     <color name="conversationSnippet">#C0C0C0</color>
     <color name="bubbleColor80">#CC1A1A1A</color>
     <color name="conversationInfoCardSurface">#212121</color>
+    <color name="surfaceContainerLow">#1A1A1A</color>
     <color name="outlineVariant">#2E2E2E</color>
     <color name="attachMenuScrim">#99000000</color>
 

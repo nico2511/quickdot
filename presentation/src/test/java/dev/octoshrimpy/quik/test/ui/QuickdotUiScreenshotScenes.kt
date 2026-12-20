@@ -30,6 +30,8 @@ import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
 import dev.octoshrimpy.quik.common.widget.AvatarView
 import dev.octoshrimpy.quik.common.widget.GroupAvatarView
 import dev.octoshrimpy.quik.databinding.ComposeActivityBinding
+import dev.octoshrimpy.quik.databinding.ThemePickerControllerBinding
+import dev.octoshrimpy.quik.feature.themepicker.ThemePickerUiBinder
 import dev.octoshrimpy.quik.feature.camerapill.CameraPillIslandVisualCapture
 import dev.octoshrimpy.quik.feature.camerapill.CameraPillNothing3aTestSupport
 import dev.octoshrimpy.quik.feature.camerapill.CameraPillOverlay
@@ -163,6 +165,29 @@ object QuickdotUiScreenshotScenes {
 
         UiScreenshotHarness.measureExactWidth(column, UiScreenshotHarness.SCREEN_WIDTH_PX)
         return column
+    }
+
+    fun buildThemePicker(activity: Activity): View {
+        val prefs = preferences(activity)
+        prefs.theme().set(AccentPresets.COBALT)
+        val colors = Colors(activity, prefs, ProBillingHook(prefs, PlayStyleEnforcement()))
+        val root = activity.layoutInflater.inflate(R.layout.theme_picker_controller, null, false)
+        val binding = ThemePickerControllerBinding.bind(root)
+        ThemePickerUiBinder.populateSwatches(
+            context = activity,
+            grid = binding.swatches,
+            colors = colors,
+            showLocks = false,
+            onPresetSelected = {},
+            onLockedClick = {},
+        )
+        val hexBinding = ThemePickerUiBinder.HexBinding()
+        ThemePickerUiBinder.applyTheme(binding, colors, AccentPresets.COBALT, hexBinding)
+        ThemePickerUiBinder.setAccentLocks(binding, showLocks = false)
+        binding.proNote.isVisible = false
+        binding.resetConversationAccent.isVisible = false
+        UiScreenshotHarness.measureExactWidth(root, UiScreenshotHarness.SCREEN_WIDTH_PX)
+        return root
     }
 
     fun buildSettings(activity: Activity): View {

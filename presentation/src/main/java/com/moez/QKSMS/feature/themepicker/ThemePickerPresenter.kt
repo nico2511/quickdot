@@ -57,6 +57,12 @@ class ThemePickerPresenter @Inject constructor(
                 .autoDisposable(view.scope())
                 .subscribe { color -> applyPreset(view, color) }
 
+        view.hsvColorSelected()
+                .debounce(80, TimeUnit.MILLISECONDS)
+                .observeOn(AndroidSchedulers.mainThread())
+                .autoDisposable(view.scope())
+                .subscribe { color -> onHsvColor(view, color) }
+
         view.lockedAccentClicks()
                 .map { }
                 .mergeWith(
@@ -97,6 +103,13 @@ class ThemePickerPresenter @Inject constructor(
 
     private fun applyPreset(view: ThemePickerView, color: Int) {
         if (isPresetAccentLocked(color, proBillingHook.enforcementEnabled, proBillingHook.isUnlocked())) {
+            return
+        }
+        apply(view, colors.snapAccent(color))
+    }
+
+    private fun onHsvColor(view: ThemePickerView, color: Int) {
+        if (isHexAccentLocked(proBillingHook.enforcementEnabled, proBillingHook.isUnlocked())) {
             return
         }
         apply(view, colors.snapAccent(color))

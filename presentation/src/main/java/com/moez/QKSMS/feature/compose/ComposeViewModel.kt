@@ -1384,4 +1384,9 @@ class ComposeViewModel @Inject constructor(
         return ReplyTarget(QuoteText.sanitizeName(rawName), excerpt)
     }
 
+    fun recordAudioCloseRecording() {
+        bluetoothMicManager?.close()
+        FileUtils.deleteFile(MediaRecorderManager.stopRecording())
+    }
+
 }

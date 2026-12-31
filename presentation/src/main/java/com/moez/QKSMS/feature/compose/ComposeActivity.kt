@@ -522,8 +522,9 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
 
         galleryStripCoordinator.detach()
 
-        // stop any playing audio
+        // stop any playing audio and close any ongoing recordings
         QkMediaPlayer.reset()
+        viewModel.recordAudioCloseRecording()
 
         seekBarUpdater?.dispose()
     }

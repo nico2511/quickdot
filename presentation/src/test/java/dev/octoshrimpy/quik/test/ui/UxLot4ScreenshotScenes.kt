@@ -13,8 +13,11 @@ import dev.octoshrimpy.quik.billing.PlayStyleEnforcement
 import dev.octoshrimpy.quik.common.util.Colors
 import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
 import dev.octoshrimpy.quik.databinding.MainPermissionHintBinding
+import dev.octoshrimpy.quik.databinding.MainPermissionIntroBinding
 import dev.octoshrimpy.quik.util.AccentPresets
 import dev.octoshrimpy.quik.util.ProBillingHook
+import dev.octoshrimpy.quik.util.textColorOnAccent
+import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 
 object UxLot4ScreenshotScenes {
 
@@ -30,14 +33,26 @@ object UxLot4ScreenshotScenes {
         return root
     }
 
-    fun buildFirstLaunchIntro(activity: AppCompatActivity): View {
-        val root = activity.layoutInflater.inflate(R.layout.main_permission_intro, null, false)
+    fun buildFirstLaunchIntro(
+        activity: AppCompatActivity,
+        heightPx: Int = UiScreenshotHarness.SCREEN_HEIGHT_PX,
+    ): View {
+        val binding = MainPermissionIntroBinding.inflate(activity.layoutInflater, null, false)
+        paintIntroContinueButton(activity, binding)
         UiScreenshotHarness.measureExact(
-            root,
+            binding.root,
             UiScreenshotHarness.SCREEN_WIDTH_PX,
-            UiScreenshotHarness.SCREEN_HEIGHT_PX,
+            heightPx,
         )
-        return root
+        return binding.root
+    }
+
+    private fun paintIntroContinueButton(activity: AppCompatActivity, binding: MainPermissionIntroBinding) {
+        val prefs = QuickdotUiScreenshotScenes.preferencesForScreenshot(activity)
+        prefs.theme().set(AccentPresets.COBALT)
+        val accent = Colors(activity, prefs, ProBillingHook(prefs, PlayStyleEnforcement())).accentColor()
+        binding.introContinue.setBackgroundTint(accent)
+        binding.introContinue.setTextColor(textColorOnAccent(accent))
     }
 
     fun buildPermissionOpenSettings(activity: AppCompatActivity): View {

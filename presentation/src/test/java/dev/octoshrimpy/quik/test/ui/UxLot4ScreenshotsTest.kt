@@ -60,10 +60,33 @@ class UxLot4ScreenshotsTest {
                 bitmap.recycle()
             }
         }
+        if (phase == "after") {
+            captureFirstLaunchSmallLight()
+        }
+    }
+
+    private fun captureFirstLaunchSmallLight() {
+        val activity = UiScreenshotHarness.newThemedActivity(UiScreenshotHarness.ThemeVariant.LIGHT)
+        val view = UxLot4ScreenshotScenes.buildFirstLaunchIntro(
+            activity,
+            heightPx = UiScreenshotHarness.SMALL_SCREEN_HEIGHT_PX,
+        )
+        val bitmap = render(activity, view)
+        UiScreenshotHarness.assertBitmapHasVisualContent(bitmap)
+        val file = File(outputDir, "first-launch-small-clair.png")
+        UiScreenshotHarness.savePng(bitmap, file)
+        Files.copy(
+            file.toPath(),
+            File(artifactsDir, file.name).toPath(),
+            StandardCopyOption.REPLACE_EXISTING,
+        )
+        bitmap.recycle()
     }
 
     private fun render(activity: AppCompatActivity, view: View): Bitmap {
-        UiScreenshotHarness.measureExactWidth(view, UiScreenshotHarness.SCREEN_WIDTH_PX)
+        if (view.measuredWidth != UiScreenshotHarness.SCREEN_WIDTH_PX || view.measuredHeight <= 1) {
+            UiScreenshotHarness.measureExactWidth(view, UiScreenshotHarness.SCREEN_WIDTH_PX)
+        }
         return UiScreenshotHarness.renderToBitmap(view)
     }
 }

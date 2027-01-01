@@ -120,7 +120,7 @@
     <string name="main_permission_open_settings">Open settings</string>
     <string name="main_permission_dismiss">Dismiss</string>
     <string name="main_permission_intro_title">Before you start</string>
-    <string name="main_permission_intro_body">Quickdot must be your default SMS app to send and receive messages on this device.\n\nSMS access lets the app show your threads and deliver texts.\n\nContacts let you find Alex, Sam, or your pharmacy quickly when you compose a message.\n\nNotifications alert you when a new message arrives while Quickdot is in the background.</string>
+    <string name="main_permission_intro_body">Quickdot must be your default SMS app to send and receive messages on this device.\n\nSMS access lets the app show your threads and receive and send your messages.\n\nContacts access shows names and makes choosing a recipient easier.\n\nNotifications alert you when a new message arrives while Quickdot is in the background.</string>
     <string name="main_permission_intro_continue">Continue</string>
 
     <string name="scheduled_menu_send_now">Send now</string>

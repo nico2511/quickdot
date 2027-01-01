@@ -48,6 +48,7 @@ import dev.octoshrimpy.quik.R
 import android.content.res.Configuration
 import dev.octoshrimpy.quik.common.util.AccentPaint
 import dev.octoshrimpy.quik.util.accentTextOnSurface
+import dev.octoshrimpy.quik.util.textColorOnAccent
 import dev.octoshrimpy.quik.common.ExternalNavigator
 import dev.octoshrimpy.quik.common.androidxcompat.drawerOpen
 import dev.octoshrimpy.quik.common.base.QkThemedActivity
@@ -402,7 +403,9 @@ class MainActivity : QkThemedActivity(), MainView {
         if (state.permissionIntroVisible) {
             val intro = permissionIntroBinding ?: MainPermissionIntroBinding.bind(binding.permissionIntro.inflate()).also {
                 permissionIntroBinding = it
-                it.introContinue.setBackgroundTint(colors.accentColor())
+                val accent = colors.accentColor()
+                it.introContinue.setBackgroundTint(accent)
+                it.introContinue.setTextColor(textColorOnAccent(accent))
                 it.introContinue.clicks()
                     .autoDisposable(scope(Lifecycle.Event.ON_DESTROY))
                     .subscribe(permissionIntroContinueIntent)

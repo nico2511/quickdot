@@ -78,7 +78,7 @@
     <string name="main_permission_open_settings">Ouvrir les réglages</string>
     <string name="main_permission_dismiss">Fermer</string>
     <string name="main_permission_intro_title">Avant de commencer</string>
-    <string name="main_permission_intro_body">Quickdot doit être votre appli SMS par défaut pour envoyer et recevoir des messages sur cet appareil.\n\nL’accès aux SMS permet d’afficher vos conversations et de délivrer les textos.\n\nLes contacts permettent de trouver Alex, Sam ou votre pharmacie rapidement lors de la rédaction.\n\nLes notifications vous informent d’un nouveau message lorsque Quickdot est en arrière-plan.</string>
+    <string name="main_permission_intro_body">Quickdot doit être votre appli SMS par défaut pour envoyer et recevoir des messages sur cet appareil.\n\nL’accès aux SMS permet d’afficher vos conversations et de recevoir et envoyer vos messages.\n\nL’accès aux contacts affiche leurs noms et facilite le choix d’un destinataire.\n\nLes notifications vous informent d’un nouveau message lorsque Quickdot est en arrière-plan.</string>
     <string name="main_permission_intro_continue">Continuer</string>
     <string name="scheduled_menu_send_now">Envoyer maintenant</string>
     <string name="scheduled_menu_edit_message">Modifier le message</string>

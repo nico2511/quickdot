@@ -80,6 +80,7 @@ class Navigator @Inject constructor(
         intent.putExtra("subscriptionId", scheduledMessage.subId)
         intent.putExtra("sendAsGroup", scheduledMessage.sendAsGroup)
         intent.putExtra("scheduleDateTime", scheduledMessage.date)
+        intent.putExtra("editingScheduledMessageId", scheduledMessage.id)
 
         scheduledMessage.recipients
             .takeIf { it.isNotEmpty() }

@@ -156,9 +156,12 @@ class BackupRepositoryImpl @Inject constructor(
             }
         } catch (e: Exception) {
             Timber.w(e)
+            backupProgress.onNext(BackupRepository.Progress.Failed())
+            return
         }
 
-        // Mark the task finished, and set it as Idle a second later
+        prefs.lastSuccessfulBackupTime.set(System.currentTimeMillis())
+
         backupProgress.onNext(BackupRepository.Progress.Finished())
         Timer().schedule(1000) { backupProgress.onNext(BackupRepository.Progress.Idle()) }
     }
@@ -208,10 +211,15 @@ class BackupRepositoryImpl @Inject constructor(
                 ?.buffer()
                 ?.use(adapter::fromJson)
 
-        val messageCount = backup?.messages?.size ?: 0
+        if (backup == null) {
+            restoreProgress.onNext(BackupRepository.Progress.Failed())
+            return
+        }
+
+        val messageCount = backup.messages.size
         var errorCount = 0
 
-        backup?.messages?.forEachIndexed { index, message ->
+        backup.messages.forEachIndexed { index, message ->
             if (stopFlag) {
                 stopFlag = false
                 restoreProgress.onNext(BackupRepository.Progress.Idle())
@@ -255,8 +263,8 @@ class BackupRepositoryImpl @Inject constructor(
         restoreProgress.onNext(BackupRepository.Progress.Syncing())
         syncRepo.syncMessages()
 
-        // Mark the task finished, and set it as Idle a second later
-        restoreProgress.onNext(BackupRepository.Progress.Finished())
+        val restoredCount = messageCount - errorCount
+        restoreProgress.onNext(BackupRepository.Progress.Finished(restoredCount, errorCount))
         Timer().schedule(1000) { restoreProgress.onNext(BackupRepository.Progress.Idle()) }
     }
 
@@ -264,6 +272,14 @@ class BackupRepositoryImpl @Inject constructor(
 
     override fun stopRestore() {
         stopFlag = true
+    }
+
+    override fun resetBackupProgress() {
+        backupProgress.onNext(BackupRepository.Progress.Idle())
+    }
+
+    override fun resetRestoreProgress() {
+        restoreProgress.onNext(BackupRepository.Progress.Idle())
     }
 
     private fun isBackupOrRestoreRunning(): Boolean {

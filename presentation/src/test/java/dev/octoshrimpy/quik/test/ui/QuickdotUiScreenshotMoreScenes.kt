@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.gridlayout.widget.GridLayout
 import androidx.recyclerview.widget.RecyclerView
@@ -22,6 +23,8 @@ import com.f2prateek.rx.preferences2.RxSharedPreferences
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.billing.PlayStyleEnforcement
 import dev.octoshrimpy.quik.common.util.Colors
+import dev.octoshrimpy.quik.common.util.DateFormatter
+import java.util.Calendar
 import dev.octoshrimpy.quik.common.util.extensions.dpToPx
 import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
 import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
@@ -559,6 +562,164 @@ object QuickdotUiScreenshotMoreScenes {
     private fun preferences(activity: Activity): Preferences {
         val shared = PreferenceManager.getDefaultSharedPreferences(activity)
         return Preferences(activity, RxSharedPreferences.create(shared), shared)
+    }
+
+    fun buildBackupFailed(activity: Activity): View {
+        val inflater = activity.layoutInflater
+        val root = inflater.inflate(R.layout.backup_controller, null, false)
+        val accent = ContextCompat.getColor(activity, R.color.accent)
+        root.findViewById<View>(R.id.progress).isVisible = true
+        root.findViewById<ImageView>(R.id.progressIcon).apply {
+            setImageResource(R.drawable.qd_upload)
+            setTint(accent)
+        }
+        root.findViewById<TextView>(R.id.progressTitle).apply {
+            setText(R.string.backup_failed_title)
+            setTextColor(accent)
+        }
+        root.findViewById<View>(R.id.progressSummary).isVisible = false
+        root.findViewById<TextView>(R.id.progressErrorMessage).apply {
+            isVisible = true
+            text = activity.getString(R.string.backup_progress_failed)
+        }
+        root.findViewById<View>(R.id.progressBar).isVisible = false
+        root.findViewById<View>(R.id.progressActions).isVisible = true
+        root.findViewById<View>(R.id.fab).isVisible = false
+        val sampleTime = Calendar.getInstance().apply {
+            set(2027, Calendar.JANUARY, 1, 10, 45, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        root.findViewById<TextView>(R.id.lastBackup).text = activity.getString(
+            R.string.backup_last_success,
+            DateFormatter(activity).getLastBackupTimestamp(sampleTime),
+        )
+        root.findViewById<dev.octoshrimpy.quik.common.widget.PreferenceView>(R.id.location).summary =
+            "Quickdot/Backups"
+        UiScreenshotHarness.measureExactWidth(root, UiScreenshotHarness.SCREEN_WIDTH_PX)
+        return root
+    }
+
+    fun buildSharedDraftDialog(activity: Activity): View = qkActionListDialog(
+        activity,
+        activity.getString(R.string.compose_shared_draft_title),
+        activity.getString(R.string.compose_shared_draft_message),
+        listOf(
+            activity.getString(R.string.compose_shared_draft_append),
+            activity.getString(R.string.compose_shared_draft_replace),
+            activity.getString(R.string.compose_shared_draft_keep),
+        ),
+    )
+
+    fun buildExactAlarmDialog(activity: Activity): View = qkConfirmationDialog(
+        activity,
+        activity.getString(R.string.compose_exact_alarm_title),
+        activity.getString(R.string.compose_exact_alarm_message),
+        activity.getString(R.string.compose_exact_alarm_allow),
+        activity.getString(R.string.compose_exact_alarm_continue),
+        stackActionButtons = true,
+    )
+
+    /** Short-label QkDialog; default horizontal button bar (regression guard). */
+    fun buildQkDialogHorizontalReference(activity: Activity): View = qkConfirmationDialog(
+        activity,
+        activity.getString(R.string.button_delete),
+        activity.getString(R.string.compose_shared_draft_message),
+        activity.getString(R.string.button_yes),
+        activity.getString(R.string.button_cancel),
+        stackActionButtons = false,
+    )
+
+    fun buildSchedulePickerDialog(activity: Activity): View = qkActionListDialog(
+        activity,
+        activity.getString(R.string.compose_schedule_picker_title),
+        message = null,
+        listOf(
+            activity.getString(R.string.compose_schedule_in_one_hour),
+            activity.getString(R.string.compose_schedule_tomorrow_9),
+            activity.getString(R.string.compose_schedule_pick_date),
+        ),
+    )
+
+    private fun menuActionRow(inflater: LayoutInflater, parent: ViewGroup, label: String): View {
+        val row = inflater.inflate(R.layout.menu_list_item, parent, false)
+        row.findViewById<View>(R.id.check).isVisible = false
+        row.findViewById<TextView>(R.id.title).text = label
+        return row
+    }
+
+    private fun qkActionListDialog(
+        activity: Activity,
+        title: String,
+        message: String?,
+        options: List<String>,
+    ): View {
+        val inflater = activity.layoutInflater
+        val root = inflater.inflate(R.layout.qk_dialog, null, false)
+        root.findViewById<TextView>(R.id.title).apply {
+            isVisible = true
+            text = title
+        }
+        root.findViewById<TextView>(R.id.subtitle).apply {
+            isVisible = !message.isNullOrBlank()
+            text = message.orEmpty()
+        }
+        val list = root.findViewById<RecyclerView>(R.id.list)
+        list.isVisible = true
+        UiScreenshotHarness.bindStaticRows(
+            list,
+            options.map { label -> menuActionRow(inflater, list, label) },
+        )
+        root.findViewById<TextView>(R.id.positiveButton).isVisible = false
+        root.findViewById<TextView>(R.id.negativeButton).isVisible = false
+        UiScreenshotHarness.measureExactWidth(root, UiScreenshotHarness.SCREEN_WIDTH_PX)
+        return root
+    }
+
+    private fun qkConfirmationDialog(
+        activity: Activity,
+        title: String,
+        message: String,
+        positive: String,
+        negative: String,
+        stackActionButtons: Boolean,
+    ): View {
+        val inflater = activity.layoutInflater
+        val root = inflater.inflate(R.layout.qk_dialog, null, false)
+        root.findViewById<TextView>(R.id.title).apply {
+            isVisible = true
+            text = title
+        }
+        root.findViewById<TextView>(R.id.subtitle).apply {
+            isVisible = true
+            text = message
+        }
+        root.findViewById<RecyclerView>(R.id.list).isVisible = false
+        root.findViewById<TextView>(R.id.positiveButton).apply {
+            isVisible = true
+            text = positive
+        }
+        root.findViewById<TextView>(R.id.negativeButton).apply {
+            isVisible = true
+            text = negative
+        }
+        applyQkDialogButtonBarOrientation(root, stackActionButtons)
+        UiScreenshotHarness.measureExactWidth(root, UiScreenshotHarness.SCREEN_WIDTH_PX)
+        return root
+    }
+
+    private fun applyQkDialogButtonBarOrientation(root: View, stackActionButtons: Boolean) {
+        val bar = root.findViewById<LinearLayout>(R.id.buttonBar)
+        bar.orientation = if (stackActionButtons) {
+            LinearLayout.VERTICAL
+        } else {
+            LinearLayout.HORIZONTAL
+        }
+        val gravity = if (stackActionButtons) android.view.Gravity.END else android.view.Gravity.NO_GRAVITY
+        listOf(R.id.negativeButton, R.id.positiveButton).forEach { id ->
+            root.findViewById<TextView>(id).updateLayoutParams<LinearLayout.LayoutParams> {
+                this.gravity = gravity
+            }
+        }
     }
 
 }

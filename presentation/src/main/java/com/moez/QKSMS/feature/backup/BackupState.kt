@@ -23,6 +23,8 @@ import dev.octoshrimpy.quik.repository.BackupRepository
 data class BackupState(
     val backupProgress: BackupRepository.Progress = BackupRepository.Progress.Idle(),
     val restoreProgress: BackupRepository.Progress = BackupRepository.Progress.Idle(),
+    val backupFolderLabel: String = "",
+    val lastBackupLabel: String = "",
 
     val showLocationRationale: Boolean = false,
     val showSelectedBackupError: Boolean = false,

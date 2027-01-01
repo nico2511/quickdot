@@ -19,10 +19,13 @@
 package dev.octoshrimpy.quik.common.widget
 
 import android.app.Activity
+import android.view.Gravity
 import android.view.LayoutInflater
+import android.widget.LinearLayout
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.base.QkAdapter
 import dev.octoshrimpy.quik.databinding.QkDialogBinding
@@ -98,8 +101,30 @@ class QkDialog(private val context: Activity) : AlertDialog(context, R.style.Qui
             setOnCancelListener { value?.invoke() }
         }
 
+    /** When true, action buttons stack vertically (e.g. long labels on narrow widths). */
+    var stackActionButtons: Boolean = false
+        set(value) {
+            field = value
+            applyButtonBarOrientation()
+        }
+
     init {
         setView(view.root)
+    }
+
+    private fun applyButtonBarOrientation() {
+        view.buttonBar.orientation = if (stackActionButtons) {
+            LinearLayout.VERTICAL
+        } else {
+            LinearLayout.HORIZONTAL
+        }
+        val buttonGravity = if (stackActionButtons) Gravity.END else Gravity.NO_GRAVITY
+        view.negativeButton.updateLayoutParams<LinearLayout.LayoutParams> {
+            gravity = buttonGravity
+        }
+        view.positiveButton.updateLayoutParams<LinearLayout.LayoutParams> {
+            gravity = buttonGravity
+        }
     }
 
 }

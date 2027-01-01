@@ -40,6 +40,9 @@ interface BackupView : QkViewContract<BackupState> {
     fun stopRestoreConfirmed(): Observable<*>
     fun stopRestoreCancel(): Observable<*>
 
+    fun backupRetryClicks(): Observable<*>
+    fun backupChangeFolderClicks(): Observable<*>
+
     fun documentTreeSelected(): Observable<Uri>
     fun documentSelected(): Observable<Uri>
 

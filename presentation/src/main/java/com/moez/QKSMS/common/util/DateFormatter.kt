@@ -53,6 +53,13 @@ class DateFormatter @Inject constructor(val context: Context) {
         return getFormatter("M/d/y, h:mm:ss a").format(date)
     }
 
+    /** Medium date and short time in the user locale (e.g. Jan 1, 2027, 10:45 AM). */
+    fun getLastBackupTimestamp(date: Long): String {
+        val datePart = DateFormat.getDateFormat(context).format(date)
+        val timePart = DateFormat.getTimeFormat(context).format(date)
+        return "$datePart, $timePart"
+    }
+
     fun getTimestamp(date: Long): String {
         return getFormatter("h:mm a").format(date)
     }

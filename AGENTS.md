@@ -6,6 +6,28 @@
 
 **Vérifier fait partie du travail.** Si tu ne peux pas montrer que ta modification fonctionne, tu n'as pas fini.
 
+## Cartographie incrémentale du dépôt (`REPO_MAP.md`)
+
+Ton objectif est d'intervenir vite, juste et avec un minimum de tokens consommés. Pour éviter les recherches répétitives et aveugles dans le codebase, maintiens et exploite un index architectural léger dans `REPO_MAP.md`.
+
+### 1. Exploitation (priorité à la lecture ciblée)
+- **Réflexe initial** : Avant toute recherche globale (`grep`, `find`, parcours d'arborescence), lis `REPO_MAP.md` s'il existe afin d'identifier immédiatement le dossier, le module ou le point d'entrée pertinent.
+- **Hiérarchie de vérité** : La carte n'est qu'un index d'orientation pour tes outils de recherche. Le code source lu en direct reste l'unique source de vérité pour les signatures, la logique exacte et les numéros de lignes.
+
+### 2. Mise à jour conditionnelle (zéro surcoût sur les tâches mineures)
+- **Ne mets PAS à jour** `REPO_MAP.md` pour un correctif local, un ajustement de logique interne, du renommage de variable ou une modification mineure.
+- **Mets-le à jour immédiatement** uniquement lors d'un changement structurel :
+  - création, suppression, déplacement ou renommage d'un module, service, composant ou dossier clé ;
+  - ajout ou modification d'un point d'entrée, d'une route, d'un script de build/test ou d'un flux de données majeur ;
+  - évolution d'un schéma de base de données, d'un type global ou d'un contrat d'API.
+- **Auto-correction** : Si, pendant une tâche de code, tu constates qu'une entrée de la carte est obsolète ou fausse, corrige-la à la volée.
+
+### 3. Discipline d'écriture et budget de tokens
+- **Patch chirurgical** : Modifie uniquement les lignes concernées. Ne réécris jamais l'intégralité du fichier.
+- **Format strict (120 lignes max)** : N'y mets ni extraits de code, ni documentation verbeuse, ni inventaire de fichiers triviaux. Utilise une ligne synthétique par module :
+  `chemin/du/module` — responsabilité en 1 phrase — dépendance, entrée ou contrat critique.
+- **Initialisation** : Si `REPO_MAP.md` est absent sur un dépôt de plus de ~10 fichiers sources, génère une première carte minimale lors de la prochaine PR prévue (sans ouvrir une PR dédiée uniquement pour cela), puis continue ta tâche.
+
 ## Avant d'écrire du code
 
 1. **Reproduis d'abord.** Lance l'app ou le test concerné et constate le bug ou le comportement actuel. Si tu ne peux pas reproduire, dis-le et explique ce que tu as essayé.

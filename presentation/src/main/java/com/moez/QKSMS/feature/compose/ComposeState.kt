@@ -31,6 +31,11 @@ data class ReplyTarget(
     val excerpt: String,
 )
 
+data class SharedDraftPrompt(
+    val existingDraft: String,
+    val sharedText: String,
+)
+
 data class ComposeState(
     val hasError: Boolean = false,
     val editingMode: Boolean = false,
@@ -60,4 +65,7 @@ data class ComposeState(
     val saveDraft: Boolean = true,
     val reply: ReplyTarget? = null,
     val replyProLocked: Boolean = false,
+    val sharedDraftPrompt: SharedDraftPrompt? = null,
+    val showExactAlarmDialog: Boolean = false,
+    val allowInexactScheduledSend: Boolean = false,
 )

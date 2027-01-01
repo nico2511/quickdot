@@ -785,6 +785,7 @@ class MessagesAdapter @Inject constructor(
                 else -> false
             }
             setVisible(visible)
+            contentDescription = if (visible) text else null
             val marks = when {
                 message.isFailedMessage() -> listOf(accentText, accentText, accentText)
                 message.isDelivered() -> listOf(quiet, quiet, accentText)

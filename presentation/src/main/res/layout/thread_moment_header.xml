@@ -33,7 +33,7 @@
         android:gravity="center"
         android:textAlignment="center"
         android:textAllCaps="false"
-        android:textColor="?android:attr/textColorTertiary"
+        android:textColor="?android:attr/textColorSecondary"
         app:fontFamily="@font/doto_bold"
         app:textFont="display"
         app:textSize="tertiary"

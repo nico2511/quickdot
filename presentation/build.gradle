@@ -100,7 +100,6 @@ android {
             applicationIdSuffix ".debug"
             versionNameSuffix "-debug"
             resValue("string", "app_name", "Quickdot")
-            resValue("string", "application_id", defaultConfig.applicationId)
             signingConfig signingConfigs.debug
         }
         fdroid {
@@ -149,6 +148,10 @@ android {
         signingConfigs.release.storePassword = System.getenv("keystore_password")
         signingConfigs.release.keyAlias = System.getenv("key_alias")
         signingConfigs.release.keyPassword = System.getenv("key_password")
+    }
+
+    applicationVariants.configureEach { variant ->
+        variant.resValue("string", "application_id", variant.applicationId)
     }
 }
 

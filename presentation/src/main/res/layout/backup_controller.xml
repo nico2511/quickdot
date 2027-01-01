@@ -195,7 +195,7 @@
                 android:layout_marginStart="72dp"
                 android:layout_marginEnd="24dp"
                 android:layout_marginBottom="8dp"
-                android:textColor="?android:attr/textColorTertiary"
+                android:textColor="?android:attr/textColorSecondary"
                 app:textSize="secondary"
                 tools:text="Last successful backup: Jan 1, 2026" />
 
@@ -219,7 +219,7 @@
                 android:layout_marginEnd="24dp"
                 android:layout_marginBottom="24dp"
                 android:text="@string/backup_disclaimer"
-                android:textColor="?android:attr/textColorTertiary"
+                android:textColor="?android:attr/textColorSecondary"
                 app:textSize="secondary" />
 
         </LinearLayout>

@@ -197,6 +197,27 @@ object QuickdotUiScreenshotScenes {
         return root
     }
 
+    fun buildThreadOutgoingStatus(activity: Activity): View {
+        val root = activity.layoutInflater.inflate(R.layout.message_list_item_out, null, false)
+        val status = root.findViewById<TextView>(R.id.status)
+        status.text = activity.getString(R.string.message_status_failed)
+        status.isVisible = true
+        root.findViewById<View>(R.id.resendIcon).isVisible = true
+        root.findViewById<TextView>(R.id.body).text = "À demain, Alex."
+        UiScreenshotHarness.measureExactWidth(root, UiScreenshotHarness.SCREEN_WIDTH_PX)
+        return root
+    }
+
+    fun buildDrawer(activity: Activity): View {
+        val root = activity.layoutInflater.inflate(R.layout.drawer_view, null, false)
+        UiScreenshotHarness.measureExactWidth(root, UiScreenshotHarness.SCREEN_WIDTH_PX)
+        val maxHeight = (UiScreenshotHarness.SCREEN_HEIGHT_PX * 0.92f).toInt()
+        if (root.measuredHeight > maxHeight) {
+            UiScreenshotHarness.measureExact(root, UiScreenshotHarness.SCREEN_WIDTH_PX, maxHeight)
+        }
+        return root
+    }
+
     fun buildSettings(activity: Activity): View {
         val root = activity.layoutInflater.inflate(R.layout.settings_controller, null, false)
         UiScreenshotHarness.measureExactWidth(root, UiScreenshotHarness.SCREEN_WIDTH_PX)

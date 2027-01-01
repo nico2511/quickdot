@@ -478,6 +478,34 @@ class MainViewModel @Inject constructor(
                 .autoDisposable(view.scope())
                 .subscribe()
 
+        view.conversationArchiveIntent
+            .withLatestFrom(state) { threadId, state ->
+                threadId to (state.page is Archived)
+            }
+            .autoDisposable(view.scope())
+            .subscribe { (threadId, archivedPage) ->
+                if (archivedPage) {
+                    markUnarchived.execute(listOf(threadId))
+                    view.showArchivedSnackbar(1, false)
+                } else {
+                    markArchived.execute(listOf(threadId))
+                    lastArchivedThreadIds = listOf(threadId)
+                    view.showArchivedSnackbar(1, true)
+                }
+            }
+
+        view.conversationToggleReadIntent
+            .filter { permissionManager.isDefaultSms().also { if (!it) view.requestDefaultSms() } }
+            .autoDisposable(view.scope())
+            .subscribe { threadId ->
+                val conversation = conversationRepo.getConversation(threadId) ?: return@subscribe
+                if (conversation.unread) {
+                    markRead.execute(listOf(threadId))
+                } else {
+                    markUnread.execute(listOf(threadId))
+                }
+            }
+
         view.optionsItemIntent
                 .filter { itemId -> itemId == R.id.block }
                 .withLatestFrom(view.conversationsSelectedIntent) { _, conversations ->

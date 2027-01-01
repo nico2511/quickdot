@@ -55,7 +55,7 @@
     <color name="textPrimaryDisabled">#4C141414</color>
     <color name="textSecondary">#525252</color>
     <color name="textSecondaryDisabled">#4C5C5C5C</color>
-    <color name="textTertiary">#6E6E6E</color>
+    <color name="textTertiary">#525252</color>
     <color name="bubbleColor80">#CCE8E8E8</color>
     <!-- Conversation attach-menu scrim (content behind the menu, not the menu itself). -->
     <color name="attachMenuScrim">#66000000</color>
@@ -64,7 +64,7 @@
     <color name="textPrimaryDisabledDark">#7FF5F5F5</color>
     <color name="textSecondaryDark">#A3A3A3</color>
     <color name="textSecondaryDisabledDark">#668A8A8A</color>
-    <color name="textTertiaryDark">#8A8A8A</color>
+    <color name="textTertiaryDark">#A3A3A3</color>
 
     <color name="bubbleLight">#E8E8E8</color>
     <color name="bubbleDark">#1A1A1A</color>

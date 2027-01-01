@@ -51,7 +51,7 @@
             android:drawableStart="@drawable/matrix_band"
             android:drawableEnd="@drawable/matrix_band"
             android:drawablePadding="8dp"
-            android:drawableTint="?android:attr/textColorTertiary"
+            android:drawableTint="?android:attr/textColorSecondary"
             android:gravity="center"
             android:text="@string/drawer_section_mailbox" />
 
@@ -103,7 +103,7 @@
             android:drawableStart="@drawable/matrix_band"
             android:drawableEnd="@drawable/matrix_band"
             android:drawablePadding="8dp"
-            android:drawableTint="?android:attr/textColorTertiary"
+            android:drawableTint="?android:attr/textColorSecondary"
             android:gravity="center"
             android:text="@string/drawer_section_tools" />
 
@@ -185,7 +185,7 @@
             android:drawableStart="@drawable/matrix_band"
             android:drawableEnd="@drawable/matrix_band"
             android:drawablePadding="8dp"
-            android:drawableTint="?android:attr/textColorTertiary"
+            android:drawableTint="?android:attr/textColorSecondary"
             android:gravity="center"
             android:text="@string/drawer_section_app" />
 

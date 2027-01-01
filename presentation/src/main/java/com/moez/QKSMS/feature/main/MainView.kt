@@ -39,6 +39,8 @@ interface MainView : QkView<MainState> {
     val confirmDeleteIntent: Observable<List<Long>>
     val renameConversationIntent: Observable<String>
     val swipeConversationIntent: Observable<Pair<Long, Int>>
+    val conversationArchiveIntent: Observable<Long>
+    val conversationToggleReadIntent: Observable<Long>
     val changelogMoreIntent: Observable<*>
     val undoArchiveIntent: Observable<Unit>
     val snackbarButtonIntent: Observable<Unit>

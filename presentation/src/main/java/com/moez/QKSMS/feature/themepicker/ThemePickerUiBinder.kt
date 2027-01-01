@@ -108,6 +108,13 @@ object ThemePickerUiBinder {
             val selected = preset && childColor == snapped
             val frame = child.findViewById<View>(R.id.swatchFrame)
             val label = child.findViewById<TextView>(R.id.label)
+            child.isSelected = selected
+            child.contentDescription = label.text
+            child.stateDescription = if (selected) {
+                ctx.getString(R.string.theme_swatch_selected_state)
+            } else {
+                null
+            }
             val swatchPaint = colors.displayAccent(childColor)
             frame.elevation = if (selected) 3f else 0f
             if (selected) {

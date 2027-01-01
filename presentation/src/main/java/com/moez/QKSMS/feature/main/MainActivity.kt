@@ -123,6 +123,8 @@ class MainActivity : QkThemedActivity(), MainView {
     override val confirmDeleteIntent: Subject<List<Long>> = PublishSubject.create()
     override val renameConversationIntent: Subject<String> = PublishSubject.create()
     override val swipeConversationIntent by lazy { itemTouchCallback.swipes }
+    override val conversationArchiveIntent by lazy { conversationsAdapter.conversationArchiveIntent }
+    override val conversationToggleReadIntent by lazy { conversationsAdapter.conversationToggleReadIntent }
     override val changelogMoreIntent by lazy { changelogDialog.moreClicks }
     override val undoArchiveIntent: Subject<Unit> = PublishSubject.create()
     override val snackbarButtonIntent: Subject<Unit> = PublishSubject.create()
@@ -327,10 +329,16 @@ class MainActivity : QkThemedActivity(), MainView {
         }
         searchAdapter.emptyView = binding.empty.takeIf { state.page is Searching }
 
+        conversationsAdapter.isArchivedPage = state.page is Archived
+
         when (state.page) {
             is Inbox -> {
                 showBackButton(state.page.selected > 0)
-                title = getString(R.string.main_title_selected, state.page.selected)
+                title = resources.getQuantityString(
+                    R.plurals.main_title_selected,
+                    state.page.selected,
+                    state.page.selected,
+                )
                 if (binding.recyclerView.adapter !== conversationsAdapter)
                     binding.recyclerView.adapter = conversationsAdapter
                 conversationsAdapter.updateData(state.page.data)
@@ -349,7 +357,11 @@ class MainActivity : QkThemedActivity(), MainView {
             is Archived -> {
                 showBackButton(state.page.selected > 0)
                 title = when (state.page.selected != 0) {
-                    true -> getString(R.string.main_title_selected, state.page.selected)
+                    true -> resources.getQuantityString(
+                        R.plurals.main_title_selected,
+                        state.page.selected,
+                        state.page.selected,
+                    )
                     false -> getString(R.string.title_archived)
                 }
                 if (binding.recyclerView.adapter !== conversationsAdapter)

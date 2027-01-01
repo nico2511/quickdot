@@ -24,7 +24,7 @@
     <string name="title_archived">Archives</string>
     <string name="title_settings">Paramètres</string>
     <string name="title_notification_prefs">Notifications</string>
-    <string name="title_theme">Thème</string>
+    <string name="title_theme">Accent</string>
     <string name="title_conversation_accent">Accent de la conversation</string>
     <string name="title_conversations">Rechercher dans les conversations…</string>
     <string name="title_compose">Entrer un nom ou un numéro</string>
@@ -38,7 +38,10 @@
     <string name="menu_mms_part_forward">Transférer</string>
     <string name="menu_mms_part_open">Ouvrir en dehors de l\'appli</string>
     <string name="main_drawer_open_cd">Ouvrir le panneau de navigation</string>
-    <string name="main_title_selected">%d sélectionnée</string>
+    <plurals name="main_title_selected">
+        <item quantity="one">%d sélectionnée</item>
+        <item quantity="other">%d sélectionnées</item>
+    </plurals>
     <string name="main_menu_clear">Effacer</string>
     <string name="main_menu_select_all">Sélectionner tout</string>
     <string name="main_menu_archive">Archiver</string>
@@ -56,7 +59,10 @@
     <string name="main_syncing">Synchronisation des messages…</string>
     <string name="main_sender_you">Vous : %s</string>
     <string name="main_message_results_title">Résultats dans les messages</string>
-    <string name="main_message_results">%d messages</string>
+    <plurals name="main_message_results">
+        <item quantity="one">%d message</item>
+        <item quantity="other">%d messages</item>
+    </plurals>
     <string name="inbox_empty_text">Vos conversations apparaîtront ici</string>
     <string name="inbox_search_empty_text">Aucun résultat</string>
     <string name="archived_empty_text">Vos conversations archivées apparaîtront ici</string>
@@ -73,15 +79,15 @@
     <string name="scheduled_menu_send_now">Envoyer maintenant</string>
     <string name="scheduled_menu_edit_message">Modifier le message</string>
     <string name="drawer_inbox">Boîte de réception</string>
-    <string name="drawer_archived">Archivées</string>
-    <string name="drawer_scheduled">Programmés</string>
-    <string name="drawer_blocking">Bloquer</string>
+    <string name="drawer_archived">Archives</string>
+    <string name="drawer_scheduled">Messages programmés</string>
+    <string name="drawer_blocking">Blocage</string>
     <string name="drawer_more">Plus</string>
     <string name="drawer_settings">Paramètres</string>
     <string name="drawer_help">Aide &amp; commentaires</string>
     <string name="drawer_invite">Inviter des amis</string>
     <string name="rate_title">Vous aimez Quickdot ?</string>
-    <string name="rate_summary">Partagez votre amour et laissez nous une étoile sur GitHub !</string>
+    <string name="rate_summary">Laissez une étoile à Quickdot sur GitHub.</string>
     <string name="rate_okay">OK !</string>
     <string name="rate_dismiss">ANNULER</string>
     <string name="dialog_delete_title">Supprimer</string>
@@ -114,7 +120,10 @@
     <string name="compose_number_picker_default">%s • Défaut</string>
     <string name="compose_number_picker_once">Une seule fois</string>
     <string name="compose_number_picker_always">Toujours</string>
-    <string name="compose_title_selected">%d sélectionnée</string>
+    <plurals name="compose_title_selected">
+        <item quantity="one">%d sélectionnée</item>
+        <item quantity="other">%d sélectionnées</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d sur %2$d résultats</string>
     <string name="compose_send_group_title">Envoyer en tant que message groupé</string>
     <string name="compose_messages_empty">C’est le début de votre conversation. Dites quelque chose de sympa !</string>
@@ -190,7 +199,7 @@
     <string name="compose_toast_drag_stt">Déplacez le bouton de saisie vocale où vous le souhaitez</string>
     <string name="message_status_sending">Envoi…</string>
     <string name="message_status_delivered">Livré %s</string>
-    <string name="message_status_failed">Échec. Appuyer pour réessayer</string>
+    <string name="message_status_failed">Échec de l\'envoi. Appuyer sur Renvoyer.</string>
     <string name="message_body_too_long_to_display">⚠ Le message est long. Copiez ou sauvegardez pour le texte entier</string>
     <string name="info_title">Détails</string>
     <string name="info_copied_address">Adresse copiée</string>
@@ -244,7 +253,7 @@
     <string name="backup_notification_channel_name">Sauvegarde et restauration</string>
     <string name="clipboard_too_large_to_copy">La taille des données dépasse la limite du presse-papier</string>
     <string name="clipboard_unable_to_copy_to">Impossible de copier dans le presse-papier</string>
-    <string name="scheduled_title">Programmé</string>
+    <string name="scheduled_title">Messages programmés</string>
     <string name="scheduled_empty_description">Envoyer automatiquement un message, au moment précis que vous souhaitez</string>
     <string name="scheduled_empty_message_1">Hé ! Quand était ton anniversaire déjà ?</string>
     <string name="scheduled_empty_message_2">C’est le 23 décembre</string>
@@ -270,7 +279,7 @@
     <string name="thread_silence_hours_overnight">%1$d h nuit</string>
     <string name="thread_silence_hours">%1$d h</string>
     <string name="thread_margin_minutes">+%1$d min</string>
-    <string name="settings_category_qkreply">Réponse QK</string>
+    <string name="settings_category_qkreply">Réponse rapide</string>
     <string name="settings_theme_title">Accent</string>
     <string name="settings_night_title">Mode nuit</string>
     <string name="settings_black_title">Mode noir pur</string>
@@ -295,7 +304,7 @@
     <string name="settings_vibration_title">Vibration</string>
     <string name="settings_ringtone_title">Son</string>
     <string name="settings_ringtone_none">Aucun</string>
-    <string name="settings_qkreply_title">Réponse QK</string>
+    <string name="settings_qkreply_title">Réponse rapide</string>
     <string name="settings_qkreply_summary">Fenêtre pour les nouveaux messages</string>
     <string name="settings_qkreply_tap_dismiss_title">Appuyer pour annuler</string>
     <string name="settings_qkreply_tap_dismiss_summary">Appuyer en dehors de la fenêtre pour la fermer</string>
@@ -466,6 +475,14 @@
     <string name="theme_accent_locked_cd">Couleur d’accent (Quickdot Pro)</string>
     <string name="theme_section_preview">Aperçu</string>
     <string name="theme_section_accent">Accent</string>
+    <string name="compose_message_resend_cd">Renvoyer le message</string>
+    <string name="theme_swatch_selected_state">Sélectionnée</string>
+    <string name="theme_a11y_hue">Teinte</string>
+    <string name="theme_a11y_saturation">Saturation</string>
+    <string name="theme_a11y_brightness">Luminosité</string>
+    <string name="a11y_conversation_unread">Non lu</string>
+    <string name="a11y_conversation_pinned">Épinglée</string>
+    <string name="a11y_conversation_scheduled">Message programmé</string>
     <string name="theme_section_custom_color">Couleur personnalisée</string>
     <string name="theme_preview_initials">AL</string>
     <string name="theme_preview_in">En route</string>

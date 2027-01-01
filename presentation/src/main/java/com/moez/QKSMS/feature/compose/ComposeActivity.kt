@@ -125,6 +125,21 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
     private var renderState: ComposeState? = null
     private var replyProLocked = false
     private var replyActionView: View? = null
+    private var activeSharedDraftPrompt: SharedDraftPrompt? = null
+
+    private val exactAlarmDialog by lazy {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.compose_exact_alarm_title)
+            .setMessage(R.string.compose_exact_alarm_message)
+            .setPositiveButton(R.string.compose_exact_alarm_allow) { _, _ ->
+                exactAlarmAllowIntent.onNext(Unit)
+            }
+            .setNegativeButton(R.string.compose_exact_alarm_continue) { _, _ ->
+                exactAlarmContinueIntent.onNext(Unit)
+            }
+            .setCancelable(false)
+            .create()
+    }
 
     override val activityVisibleIntent: Subject<Boolean> = PublishSubject.create()
     override val chipsSelectedIntent: Subject<HashMap<String, String?>> = PublishSubject.create()
@@ -152,12 +167,19 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
     override val contactSelectedIntent: Subject<Uri> = PublishSubject.create()
     override val inputContentIntent by lazy { binding.message.inputContentSelected }
     override val scheduleSelectedIntent: Subject<Long> = PublishSubject.create()
+    override val sharedDraftAppendIntent: Subject<Unit> = PublishSubject.create()
+    override val sharedDraftReplaceIntent: Subject<Unit> = PublishSubject.create()
+    override val sharedDraftKeepIntent: Subject<Unit> = PublishSubject.create()
+    override val exactAlarmAllowIntent: Subject<Unit> = PublishSubject.create()
+    override val exactAlarmContinueIntent: Subject<Unit> = PublishSubject.create()
+    override val continueScheduledSendIntent: Subject<Unit> = PublishSubject.create()
     override val changeSimIntent by lazy { binding.sim.clicks() }
     override val scheduleCancelIntent by lazy { binding.scheduledCancel.clicks() }
     override val sendIntent by lazy {
         Observable.merge(
             binding.send.clicks(),
-            binding.scheduledSend.clicks()
+            binding.scheduledSend.clicks(),
+            continueScheduledSendIntent
         )
     }
     override val replyDismissIntent by lazy { binding.quoteClose.clicks() }
@@ -707,6 +729,36 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
                 binding.speechToTextFrame.y = (binding.contentView.y + (yPercent * binding.contentView.height))
             }
         }
+
+        state.sharedDraftPrompt?.let { prompt ->
+            if (activeSharedDraftPrompt != prompt) {
+                activeSharedDraftPrompt = prompt
+                showSharedDraftPromptDialog(prompt)
+            }
+        } ?: run { activeSharedDraftPrompt = null }
+
+        if (state.showExactAlarmDialog && !exactAlarmDialog.isShowing) {
+            exactAlarmDialog.show()
+        } else if (!state.showExactAlarmDialog && exactAlarmDialog.isShowing) {
+            exactAlarmDialog.dismiss()
+        }
+    }
+
+    private fun showSharedDraftPromptDialog(prompt: SharedDraftPrompt) {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.compose_shared_draft_title)
+            .setMessage(R.string.compose_shared_draft_message)
+            .setPositiveButton(R.string.compose_shared_draft_replace) { _, _ ->
+                sharedDraftReplaceIntent.onNext(Unit)
+            }
+            .setNeutralButton(R.string.compose_shared_draft_append) { _, _ ->
+                sharedDraftAppendIntent.onNext(Unit)
+            }
+            .setNegativeButton(R.string.compose_shared_draft_keep) { _, _ ->
+                sharedDraftKeepIntent.onNext(Unit)
+            }
+            .setCancelable(false)
+            .show()
     }
 
     override fun clearSelection() = messageAdapter.clearSelection()
@@ -759,21 +811,65 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
     }
 
     override fun requestDatePicker() {
-        val calendar = Calendar.getInstance()
-        DatePickerDialog(this, { _, year, month, day ->
-            TimePickerDialog(this, { _, hour, minute ->
-                calendar.set(Calendar.YEAR, year)
-                calendar.set(Calendar.MONTH, month)
-                calendar.set(Calendar.DAY_OF_MONTH, day)
-                calendar.set(Calendar.HOUR_OF_DAY, hour)
-                calendar.set(Calendar.MINUTE, minute)
-                scheduleSelectedIntent.onNext(calendar.timeInMillis)
-            }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), DateFormat.is24HourFormat(this))
-                .show()
-        }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH)).show()
-
-        // On some devices, the keyboard can cover the date picker
         binding.message.hideKeyboard()
+        AlertDialog.Builder(this)
+            .setTitle(R.string.compose_schedule_picker_title)
+            .setItems(
+                arrayOf(
+                    getString(R.string.compose_schedule_in_one_hour),
+                    getString(R.string.compose_schedule_tomorrow_9),
+                    getString(R.string.compose_schedule_pick_date),
+                )
+            ) { _, which ->
+                when (which) {
+                    0 -> scheduleSelectedIntent.onNext(System.currentTimeMillis() + 3_600_000L)
+                    1 -> scheduleSelectedIntent.onNext(tomorrowAtNineMillis())
+                    else -> showCustomSchedulePicker()
+                }
+            }
+            .show()
+    }
+
+    private fun tomorrowAtNineMillis(): Long {
+        val calendar = Calendar.getInstance()
+        calendar.add(Calendar.DAY_OF_YEAR, 1)
+        calendar.set(Calendar.HOUR_OF_DAY, 9)
+        calendar.set(Calendar.MINUTE, 0)
+        calendar.set(Calendar.SECOND, 0)
+        calendar.set(Calendar.MILLISECOND, 0)
+        return calendar.timeInMillis
+    }
+
+    private fun showCustomSchedulePicker() {
+        val calendar = Calendar.getInstance()
+        val startOfToday = calendar.clone() as Calendar
+        startOfToday.set(Calendar.HOUR_OF_DAY, 0)
+        startOfToday.set(Calendar.MINUTE, 0)
+        startOfToday.set(Calendar.SECOND, 0)
+        startOfToday.set(Calendar.MILLISECOND, 0)
+
+        DatePickerDialog(
+            this,
+            { _, year, month, day ->
+                TimePickerDialog(
+                    this,
+                    { _, hour, minute ->
+                        calendar.set(Calendar.YEAR, year)
+                        calendar.set(Calendar.MONTH, month)
+                        calendar.set(Calendar.DAY_OF_MONTH, day)
+                        calendar.set(Calendar.HOUR_OF_DAY, hour)
+                        calendar.set(Calendar.MINUTE, minute)
+                        scheduleSelectedIntent.onNext(calendar.timeInMillis)
+                    },
+                    calendar.get(Calendar.HOUR_OF_DAY),
+                    calendar.get(Calendar.MINUTE),
+                    DateFormat.is24HourFormat(this),
+                ).show()
+            },
+            calendar.get(Calendar.YEAR),
+            calendar.get(Calendar.MONTH),
+            calendar.get(Calendar.DAY_OF_MONTH),
+        ).apply { datePicker.minDate = startOfToday.timeInMillis }.show()
     }
 
     override fun requestContact() {

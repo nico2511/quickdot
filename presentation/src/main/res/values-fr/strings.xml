@@ -101,7 +101,7 @@
         <item quantity="other">Voulez-vous vraiment envoyer %d messages maintenant ?</item>
     </plurals>
     <string name="dialog_edit_scheduled_message_title">Modifier le message</string>
-    <string name="dialog_edit_scheduled_message">Modifier ce message va le retirer des messages programmés.\n\nAssurez-vous de le réenvoyer au prochain écran, ou il sera perdu.\n\nVoulez-vous continuer ?</string>
+    <string name="dialog_edit_scheduled_message">Vous pourrez modifier le message à l’écran suivant. L’envoi programmé est conservé tant que vous n’enregistrez pas vos changements.\n\nVoulez-vous continuer ?</string>
     <string name="dialog_edit_scheduled_message_positive_button">Oui, modifier le message</string>
     <string name="dialog_clear_compose_title">Effacer le message</string>
     <string name="dialog_clear_compose">Effacer ce message ? Cette action ne peut être annulée.</string>
@@ -121,6 +121,19 @@
     <string name="compose_vcard_label">Fiche du contact</string>
     <string name="compose_scheduled_for">Heure d\'envoi prévue :</string>
     <string name="compose_scheduled_future">Le moment choisi doit être dans le futur !</string>
+    <string name="compose_schedule_picker_title">Programmer l’envoi</string>
+    <string name="compose_schedule_in_one_hour">Dans 1 heure</string>
+    <string name="compose_schedule_tomorrow_9">Demain 9 h</string>
+    <string name="compose_schedule_pick_date">Choisir date et heure</string>
+    <string name="compose_exact_alarm_title">Heure d’envoi exacte</string>
+    <string name="compose_exact_alarm_message">Sans autorisation d’alarme exacte, le message peut partir en retard.</string>
+    <string name="compose_exact_alarm_allow">Autoriser l’heure exacte</string>
+    <string name="compose_exact_alarm_continue">Continuer sans</string>
+    <string name="compose_shared_draft_title">Brouillon existant</string>
+    <string name="compose_shared_draft_message">Cette conversation a déjà un brouillon différent. Que faire du texte partagé ?</string>
+    <string name="compose_shared_draft_append">Ajouter à la suite</string>
+    <string name="compose_shared_draft_replace">Remplacer</string>
+    <string name="compose_shared_draft_keep">Garder le brouillon</string>
     <string name="compose_scheduled_toast">Ajouté aux messages programmés</string>
     <string name="compose_hint">Écrire un message…</string>
     <string name="compose_no_valid_recipients">Impossible d’envoyer aux autres participants</string>
@@ -221,6 +234,12 @@
     <string name="backup_progress_saving">Enregistrement de la sauvegarde…</string>
     <string name="backup_progress_syncing">Synchronisation des messages…</string>
     <string name="backup_progress_finished">Terminé !</string>
+    <string name="backup_progress_failed">Impossible d’enregistrer la sauvegarde. Vérifiez que le dossier autorise l’écriture.</string>
+    <string name="backup_progress_restore_finished">Restauration terminée : %1$d messages restaurés, %2$d en échec.</string>
+    <string name="backup_failed_retry">Réessayer</string>
+    <string name="backup_failed_change_folder">Changer de dossier</string>
+    <string name="backup_folder_unset">Aucun dossier sélectionné</string>
+    <string name="backup_last_success">Dernière sauvegarde réussie : %1$s</string>
     <string name="backup_notification_channel_name">Sauvegarde et restauration</string>
     <string name="clipboard_too_large_to_copy">La taille des données dépasse la limite du presse-papier</string>
     <string name="clipboard_unable_to_copy_to">Impossible de copier dans le presse-papier</string>

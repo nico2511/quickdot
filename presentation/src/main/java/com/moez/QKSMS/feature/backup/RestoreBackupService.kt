@@ -110,6 +110,13 @@ class RestoreBackupService : Service() {
                 when (progress) {
                     is BackupRepository.Progress.Idle -> stop()
 
+                    is BackupRepository.Progress.Failed -> notification
+                        .setProgress(0, 0, false)
+                        .setContentText(progress.getLabel(this))
+                        .build()
+                        .let { if (canPostNotifications()) notificationManager.notify(NOTIFICATION_ID, it) }
+                        .also { stop() }
+
                     is BackupRepository.Progress.Running -> notification
                         .setProgress(progress.max, progress.count, progress.indeterminate)
                         .setContentText(progress.getLabel(this))

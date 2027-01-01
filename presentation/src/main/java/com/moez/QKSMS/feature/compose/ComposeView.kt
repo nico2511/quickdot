@@ -67,6 +67,12 @@ interface ComposeView : QkView<ComposeState> {
     val contactSelectedIntent: Observable<Uri>
     val inputContentIntent: Observable<InputContentInfoCompat>
     val scheduleSelectedIntent: Observable<Long>
+    val sharedDraftAppendIntent: Observable<*>
+    val sharedDraftReplaceIntent: Observable<*>
+    val sharedDraftKeepIntent: Observable<*>
+    val exactAlarmAllowIntent: Observable<*>
+    val exactAlarmContinueIntent: Observable<*>
+    val continueScheduledSendIntent: Subject<Unit>
     val scheduleCancelIntent: Observable<*>
     val changeSimIntent: Observable<*>
     val sendIntent: Observable<Unit>

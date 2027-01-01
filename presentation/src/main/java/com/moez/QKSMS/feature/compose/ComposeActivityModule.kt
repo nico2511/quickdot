@@ -119,6 +119,11 @@ class ComposeActivityModule {
         activity.intent.getLongExtra("scheduleDateTime", 0L)
 
     @Provides
+    @Named("editingScheduledMessageId")
+    fun provideEditingScheduledMessageId(activity: ComposeActivity): Long =
+        activity.intent.getLongExtra("editingScheduledMessageId", 0L)
+
+    @Provides
     @IntoMap
     @ViewModelKey(ComposeViewModel::class)
     fun provideComposeViewModel(viewModel: ComposeViewModel): ViewModel = viewModel

@@ -40,6 +40,7 @@ import dev.octoshrimpy.quik.common.util.extensions.setNegativeButton
 import dev.octoshrimpy.quik.common.util.extensions.setPositiveButton
 import dev.octoshrimpy.quik.common.util.extensions.setShowing
 import dev.octoshrimpy.quik.common.util.extensions.setTint
+import androidx.core.content.ContextCompat
 import dev.octoshrimpy.quik.common.widget.PreferenceView
 import dev.octoshrimpy.quik.injection.appComponent
 import dev.octoshrimpy.quik.repository.BackupRepository
@@ -156,8 +157,40 @@ class BackupController : QkController<BackupControllerBinding, BackupView, Backu
     }
 
     override fun render(state: BackupState) {
+        binding.location.summary = state.backupFolderLabel
+        binding.lastBackup.text = state.lastBackupLabel
+        binding.lastBackup.isVisible = state.lastBackupLabel.isNotEmpty()
+
         when {
+            state.backupProgress is BackupRepository.Progress.Failed -> {
+                binding.progressIcon.setImageResource(R.drawable.qd_upload)
+                binding.progressTitle.setText(R.string.backup_backing_up)
+                binding.progressSummary.text = state.backupProgress.getLabel(activity!!)
+                binding.progressSummary.isVisible = true
+                binding.progressCancel.isVisible = false
+                binding.progressBar.isVisible = false
+                binding.progressActions.isVisible = true
+                binding.progress.isVisible = true
+                binding.fab.isVisible = false
+                activity?.let { act ->
+                    binding.progressIcon.setTint(ContextCompat.getColor(act, R.color.accent))
+                }
+            }
+
+            state.restoreProgress is BackupRepository.Progress.Failed -> {
+                binding.progressIcon.setImageResource(R.drawable.qd_download)
+                binding.progressTitle.setText(R.string.backup_restoring)
+                binding.progressSummary.text = state.restoreProgress.getLabel(activity!!)
+                binding.progressSummary.isVisible = true
+                binding.progressCancel.isVisible = false
+                binding.progressBar.isVisible = false
+                binding.progressActions.isVisible = false
+                binding.progress.isVisible = true
+                binding.fab.isVisible = true
+            }
+
             state.backupProgress.running -> {
+                binding.progressActions.isVisible = false
                 binding.progressIcon.setImageResource(R.drawable.qd_upload)
                 binding.progressTitle.setText(R.string.backup_backing_up)
                 binding.progressSummary.text = state.backupProgress.getLabel(activity!!)
@@ -174,6 +207,7 @@ class BackupController : QkController<BackupControllerBinding, BackupView, Backu
             }
 
             state.restoreProgress.running -> {
+                binding.progressActions.isVisible = false
                 binding.progressIcon.setImageResource(R.drawable.qd_download)
                 binding.progressTitle.setText(R.string.backup_restoring)
                 binding.progressSummary.text = state.restoreProgress.getLabel(activity!!)
@@ -189,8 +223,28 @@ class BackupController : QkController<BackupControllerBinding, BackupView, Backu
                 binding.fab.isVisible = false
             }
 
+            state.backupProgress is BackupRepository.Progress.Finished ||
+                state.restoreProgress is BackupRepository.Progress.Finished -> {
+                val isRestore = state.restoreProgress is BackupRepository.Progress.Finished
+                binding.progressIcon.setImageResource(
+                    if (isRestore) R.drawable.qd_download else R.drawable.qd_upload
+                )
+                binding.progressTitle.setText(
+                    if (isRestore) R.string.backup_restoring else R.string.backup_backing_up
+                )
+                val progress = if (isRestore) state.restoreProgress else state.backupProgress
+                binding.progressSummary.text = progress.getLabel(activity!!)
+                binding.progressSummary.isVisible = binding.progressSummary.text.isNotEmpty()
+                binding.progressCancel.isVisible = false
+                binding.progressBar.isVisible = false
+                binding.progressActions.isVisible = false
+                binding.progress.isVisible = true
+                binding.fab.isVisible = !isRestore
+            }
+
             else -> {
                 binding.progress.isVisible = false
+                binding.progressActions.isVisible = false
                 binding.fab.isVisible = true
             }
         }
@@ -224,6 +278,10 @@ class BackupController : QkController<BackupControllerBinding, BackupView, Backu
     override fun stopRestoreConfirmed(): Observable<*> = stopRestoreConfirmSubject
 
     override fun stopRestoreCancel(): Observable<*> = stopRestoreCancelSubject
+
+    override fun backupRetryClicks(): Observable<*> = binding.progressRetry.clicks()
+
+    override fun backupChangeFolderClicks(): Observable<*> = binding.progressChangeFolder.clicks()
 
     override fun backupClicks(): Observable<*> = binding.fab.clicks()
 

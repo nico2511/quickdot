@@ -561,4 +561,98 @@ object QuickdotUiScreenshotMoreScenes {
         return Preferences(activity, RxSharedPreferences.create(shared), shared)
     }
 
+    fun buildBackupFailed(activity: Activity): View {
+        val root = UiScreenshotHarness.inflateScrollableScreen(activity, R.layout.backup_controller)
+        root.findViewById<View>(R.id.progress).isVisible = true
+        root.findViewById<ImageView>(R.id.progressIcon).setImageResource(R.drawable.qd_upload)
+        root.findViewById<TextView>(R.id.progressTitle).setText(R.string.backup_backing_up)
+        root.findViewById<TextView>(R.id.progressSummary).text =
+            activity.getString(R.string.backup_progress_failed)
+        root.findViewById<View>(R.id.progressBar).isVisible = false
+        root.findViewById<View>(R.id.progressActions).isVisible = true
+        root.findViewById<View>(R.id.fab).isVisible = false
+        root.findViewById<TextView>(R.id.lastBackup).text =
+            activity.getString(R.string.backup_last_success, "Sam, Jan 1 · 09:00")
+        root.findViewById<dev.octoshrimpy.quik.common.widget.PreferenceView>(R.id.location).summary =
+            "Quickdot/Backups"
+        return root
+    }
+
+    fun buildSharedDraftDialog(activity: Activity): View = listChoiceDialog(
+        activity,
+        activity.getString(R.string.compose_shared_draft_title),
+        activity.getString(R.string.compose_shared_draft_message),
+        listOf(
+            activity.getString(R.string.compose_shared_draft_append),
+            activity.getString(R.string.compose_shared_draft_replace),
+            activity.getString(R.string.compose_shared_draft_keep),
+        ),
+    )
+
+    fun buildExactAlarmDialog(activity: Activity): View = listChoiceDialog(
+        activity,
+        activity.getString(R.string.compose_exact_alarm_title),
+        activity.getString(R.string.compose_exact_alarm_message),
+        listOf(
+            activity.getString(R.string.compose_exact_alarm_allow),
+            activity.getString(R.string.compose_exact_alarm_continue),
+        ),
+    )
+
+    fun buildSchedulePickerDialog(activity: Activity): View {
+        val inflater = activity.layoutInflater
+        val root = inflater.inflate(R.layout.qk_dialog, null, false)
+        root.findViewById<TextView>(R.id.title).apply {
+            isVisible = true
+            text = activity.getString(R.string.compose_schedule_picker_title)
+        }
+        val list = root.findViewById<RecyclerView>(R.id.list)
+        list.isVisible = true
+        UiScreenshotHarness.bindStaticRows(
+            list,
+            listOf(
+                scheduleOption(inflater, list, activity.getString(R.string.compose_schedule_in_one_hour)),
+                scheduleOption(inflater, list, activity.getString(R.string.compose_schedule_tomorrow_9)),
+                scheduleOption(inflater, list, activity.getString(R.string.compose_schedule_pick_date)),
+            ),
+        )
+        UiScreenshotHarness.measureExactWidth(root, UiScreenshotHarness.SCREEN_WIDTH_PX)
+        return root
+    }
+
+    private fun scheduleOption(inflater: LayoutInflater, parent: ViewGroup, label: String): View {
+        val row = inflater.inflate(R.layout.phone_number_list_item, parent, false)
+        row.findViewById<RadioPreferenceView>(R.id.number).apply {
+            title = label
+            summary = ""
+        }
+        return row
+    }
+
+    private fun listChoiceDialog(
+        activity: Activity,
+        title: String,
+        message: String,
+        options: List<String>,
+    ): View {
+        val inflater = activity.layoutInflater
+        val root = inflater.inflate(R.layout.qk_dialog, null, false)
+        root.findViewById<TextView>(R.id.title).apply {
+            isVisible = true
+            text = title
+        }
+        root.findViewById<TextView>(R.id.subtitle).apply {
+            isVisible = true
+            text = message
+        }
+        val list = root.findViewById<RecyclerView>(R.id.list)
+        list.isVisible = true
+        UiScreenshotHarness.bindStaticRows(
+            list,
+            options.map { label -> scheduleOption(inflater, list, label) },
+        )
+        UiScreenshotHarness.measureExactWidth(root, UiScreenshotHarness.SCREEN_WIDTH_PX)
+        return root
+    }
+
 }

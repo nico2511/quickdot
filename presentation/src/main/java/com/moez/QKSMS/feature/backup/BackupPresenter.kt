@@ -28,6 +28,7 @@ import dev.octoshrimpy.quik.common.util.DateFormatter
 import dev.octoshrimpy.quik.common.util.extensions.makeToast
 import dev.octoshrimpy.quik.interactor.PerformBackup
 import dev.octoshrimpy.quik.repository.BackupRepository
+import dev.octoshrimpy.quik.util.Preferences
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.schedulers.Schedulers
@@ -39,14 +40,29 @@ class BackupPresenter @Inject constructor(
     private val context: Context,
     private val dateFormatter: DateFormatter,
     private val navigator: Navigator,
-    private val performBackup: PerformBackup
+    private val performBackup: PerformBackup,
+    private val prefs: Preferences,
 ) : QkPresenter<BackupView, BackupState>(BackupState()) {
 
     init {
+        newState { copy(lastBackupLabel = lastBackupSummary(), backupFolderLabel = folderSummary()) }
+
         disposables += backupRepo.getBackupProgress()
             .sample(16, TimeUnit.MILLISECONDS)
             .distinctUntilChanged()
-            .subscribe { progress -> newState { copy(backupProgress = progress) } }
+            .subscribe { progress ->
+                newState {
+                    val folder = if (progress is BackupRepository.Progress.Idle) {
+                        folderSummary()
+                    } else backupFolderLabel
+                    val last = when (progress) {
+                        is BackupRepository.Progress.Finished ->
+                            lastBackupSummary()
+                        else -> lastBackupLabel
+                    }
+                    copy(backupProgress = progress, backupFolderLabel = folder, lastBackupLabel = last)
+                }
+            }
 
         disposables += backupRepo.getRestoreProgress()
             .sample(16, TimeUnit.MILLISECONDS)
@@ -126,9 +142,28 @@ class BackupPresenter @Inject constructor(
             .autoDisposable(view.scope())
             .subscribe { newState { copy(showStopRestoreDialog = false) } }
 
+        view.backupRetryClicks()
+            .autoDisposable(view.scope())
+            .subscribe {
+                backupRepo.resetBackupProgress()
+                performBackup.execute(Unit)
+            }
+
+        view.backupChangeFolderClicks()
+            .autoDisposable(view.scope())
+            .subscribe {
+                backupRepo.resetBackupProgress()
+                view.selectFolder(backupRepo.getBackupPathUriForPicker())
+            }
+
         view.documentTreeSelected()
             .autoDisposable(view.scope())
-            .subscribe { uri -> backupRepo.persistBackupDirectory(uri) }
+            .subscribe { uri ->
+                backupRepo.persistBackupDirectory(uri)
+                newState {
+                    copy(backupFolderLabel = folderSummary(), backupProgress = BackupRepository.Progress.Idle())
+                }
+            }
 
         view.documentSelected()
             .observeOn(Schedulers.io())
@@ -144,6 +179,23 @@ class BackupPresenter @Inject constructor(
                     newState { copy(showSelectedBackupError = true) }
                 }
             }
+    }
+
+    private fun folderSummary(): String {
+        val tree = backupRepo.getBackupDocumentTree()
+            ?: return context.getString(R.string.backup_folder_unset)
+        return tree.name ?: tree.uri.lastPathSegment ?: context.getString(R.string.backup_folder_unset)
+    }
+
+    private fun lastBackupSummary(): String {
+        val timestamp = prefs.lastSuccessfulBackupTime.get()
+        return when {
+            timestamp <= 0L -> context.getString(R.string.backup_never)
+            else -> context.getString(
+                R.string.backup_last_success,
+                dateFormatter.getDetailedTimestamp(timestamp)
+            )
+        }
     }
 
 }

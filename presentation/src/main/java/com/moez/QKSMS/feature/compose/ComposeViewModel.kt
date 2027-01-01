@@ -59,6 +59,7 @@ import dev.octoshrimpy.quik.extensions.mapNotNull
 import dev.octoshrimpy.quik.interactor.ActionDelayedMessage
 import dev.octoshrimpy.quik.interactor.AddScheduledMessage
 import dev.octoshrimpy.quik.interactor.DeleteMessages
+import dev.octoshrimpy.quik.interactor.DeleteScheduledMessages
 import dev.octoshrimpy.quik.interactor.MarkRead
 import dev.octoshrimpy.quik.interactor.SendExistingMessage
 import dev.octoshrimpy.quik.interactor.SaveImage
@@ -112,6 +113,7 @@ class ComposeViewModel @Inject constructor(
     @Named("subscriptionId") val sharedSubscriptionId: Int,
     @Named("sendAsGroup") val sharedSendAsGroup: Boolean?,
     @Named("scheduleDateTime") val sharedScheduledDateTime: Long,
+    @Named("editingScheduledMessageId") private val editingScheduledMessageId: Long,
     private val contactRepo: ContactRepository,
     private val context: Context,
     private val activeConversationManager: ActiveConversationManager,
@@ -119,6 +121,7 @@ class ComposeViewModel @Inject constructor(
     private val actionDelayedMessage: ActionDelayedMessage,
     private val conversationRepo: ConversationRepository,
     private val deleteMessages: DeleteMessages,
+    private val deleteScheduledMessages: DeleteScheduledMessages,
     private val markRead: MarkRead,
     private val messageDetailsFormatter: MessageDetailsFormatter,
     private val messageRepo: MessageRepository,
@@ -148,6 +151,7 @@ class ComposeViewModel @Inject constructor(
 
     private var shouldShowContacts = threadId == 0L && addresses.isEmpty()
     private var showScheduledToast = false
+    private var sharedTextResolved = false
 
     private var bluetoothMicManager: BluetoothMicManager? = null
 
@@ -950,17 +954,57 @@ class ComposeViewModel @Inject constructor(
                 .distinctUntilChanged()
                 .autoDisposable(view.scope())
                 .subscribe { draft ->
-
-                    // If text was shared into the conversation, it should take priority over the
-                    // existing draft
-                    //
-                    // TODO: Show dialog warning user about overwriting draft
-                    if (sharedText.isNotBlank()) {
-                        view.setDraft(sharedText)
-                    } else {
-                        view.setDraft(draft)
+                    when {
+                        sharedTextResolved || sharedText.isBlank() -> view.setDraft(draft)
+                        SharedDraftConflict.shouldPrompt(draft, sharedText) ->
+                            newState { copy(sharedDraftPrompt = SharedDraftPrompt(draft, sharedText)) }
+                        else -> {
+                            sharedTextResolved = true
+                            view.setDraft(sharedText)
+                        }
                     }
                 }
+
+        view.sharedDraftAppendIntent
+            .withLatestFrom(state) { _, state -> state.sharedDraftPrompt }
+            .autoDisposable(view.scope())
+            .subscribe { prompt ->
+                prompt ?: return@subscribe
+                sharedTextResolved = true
+                view.setDraft(SharedDraftConflict.append(prompt.existingDraft, prompt.sharedText))
+                newState { copy(sharedDraftPrompt = null) }
+            }
+
+        view.sharedDraftReplaceIntent
+            .withLatestFrom(state) { _, state -> state.sharedDraftPrompt }
+            .autoDisposable(view.scope())
+            .subscribe { prompt ->
+                prompt ?: return@subscribe
+                sharedTextResolved = true
+                view.setDraft(prompt.sharedText)
+                newState { copy(sharedDraftPrompt = null) }
+            }
+
+        view.sharedDraftKeepIntent
+            .autoDisposable(view.scope())
+            .subscribe {
+                sharedTextResolved = true
+                newState { copy(sharedDraftPrompt = null) }
+            }
+
+        view.exactAlarmAllowIntent
+            .autoDisposable(view.scope())
+            .subscribe {
+                newState { copy(showExactAlarmDialog = false) }
+                externalNavigator.showExactAlarmsSettings()
+            }
+
+        view.exactAlarmContinueIntent
+            .autoDisposable(view.scope())
+            .subscribe {
+                newState { copy(showExactAlarmDialog = false, allowInexactScheduledSend = true) }
+                view.continueScheduledSendIntent.onNext(Unit)
+            }
 
         // set canSend state depending on if there is text input or an attachment
         Observables.combineLatest(
@@ -1239,10 +1283,11 @@ class ComposeViewModel @Inject constructor(
                     else -> 0
                 }
 
-                // Ask for exact alarms when the user picked a time. The send still
-                // proceeds: without the grant the alarm is inexact, not dropped.
-                if (state.scheduled != 0L && !permissionManager.hasExactAlarms()) {
-                    externalNavigator.showExactAlarmsSettings()
+                if (state.scheduled != 0L && !permissionManager.hasExactAlarms()
+                    && !state.allowInexactScheduledSend
+                ) {
+                    newState { copy(showExactAlarmDialog = true) }
+                    return@withLatestFrom false
                 }
 
                 val subId = state.subscription?.subscriptionId ?: -1
@@ -1272,7 +1317,10 @@ class ComposeViewModel @Inject constructor(
                                 conversationId
                         )
                     ).also {
-                        newState { copy(scheduled = 0) }
+                        if (editingScheduledMessageId != 0L) {
+                            deleteScheduledMessages.execute(listOf(editingScheduledMessageId))
+                        }
+                        newState { copy(scheduled = 0, allowInexactScheduledSend = false) }
                         showScheduledToast = true
                     }
 

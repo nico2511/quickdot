@@ -149,7 +149,7 @@
     </plurals>
 
     <string name="dialog_edit_scheduled_message_title">Edit message</string>
-    <string name="dialog_edit_scheduled_message">Editing this message will remove it from the schedule.\n\nMake sure to re-submit it on the next screen, or it will be lost.\n\nDo you want to continue?</string>
+    <string name="dialog_edit_scheduled_message">You can edit the message on the next screen. The scheduled send stays in place until you save your changes.\n\nDo you want to continue?</string>
     <string name="dialog_edit_scheduled_message_positive_button">Yes, edit the message</string>
 
     <string name="dialog_clear_compose_title">Clear message</string>
@@ -174,6 +174,19 @@
     <string name="compose_vcard_label">Contact card</string>
     <string name="compose_scheduled_for">Scheduled time:</string>
     <string name="compose_scheduled_future">Selected time must be in the future!</string>
+    <string name="compose_schedule_picker_title">Schedule send</string>
+    <string name="compose_schedule_in_one_hour">In 1 hour</string>
+    <string name="compose_schedule_tomorrow_9">Tomorrow 9:00 AM</string>
+    <string name="compose_schedule_pick_date">Pick date and time</string>
+    <string name="compose_exact_alarm_title">Exact send time</string>
+    <string name="compose_exact_alarm_message">Without permission for exact alarms, your message may be sent late.</string>
+    <string name="compose_exact_alarm_allow">Allow exact time</string>
+    <string name="compose_exact_alarm_continue">Continue without</string>
+    <string name="compose_shared_draft_title">Existing draft</string>
+    <string name="compose_shared_draft_message">This conversation already has a different draft. What should happen to the shared text?</string>
+    <string name="compose_shared_draft_append">Add after draft</string>
+    <string name="compose_shared_draft_replace">Replace draft</string>
+    <string name="compose_shared_draft_keep">Keep draft</string>
     <string name="compose_scheduled_toast">Added to scheduled messages</string>
     <string name="compose_scheduled_view">Scheduled messages for this conversation</string>
     <string name="compose_hint">Write a message…</string>
@@ -289,6 +302,12 @@
     <string name="backup_progress_saving">Saving backup…</string>
     <string name="backup_progress_syncing">Syncing messages…</string>
     <string name="backup_progress_finished">Finished!</string>
+    <string name="backup_progress_failed">Backup could not be saved. Check that the folder allows writing.</string>
+    <string name="backup_progress_restore_finished">Restore finished: %1$d messages restored, %2$d failed.</string>
+    <string name="backup_failed_retry">Retry</string>
+    <string name="backup_failed_change_folder">Change folder</string>
+    <string name="backup_folder_unset">No folder selected</string>
+    <string name="backup_last_success">Last successful backup: %1$s</string>
     <string name="backup_notification_channel_name">Backup and restore</string>
 
     <string name="clipboard_too_large_to_copy">Data size exceeds clipboard limit</string>

@@ -28,7 +28,16 @@ fun BackupRepository.Progress.getLabel(context: Context): String? {
         is BackupRepository.Progress.Running -> context.getString(R.string.backup_progress_running, count, max)
         is BackupRepository.Progress.Saving -> context.getString(R.string.backup_progress_saving)
         is BackupRepository.Progress.Syncing -> context.getString(R.string.backup_progress_syncing)
-        is BackupRepository.Progress.Finished -> context.getString(R.string.backup_progress_finished)
+        is BackupRepository.Progress.Failed -> context.getString(R.string.backup_progress_failed)
+        is BackupRepository.Progress.Finished -> when {
+            this.restoredCount > 0 || this.errorCount > 0 ->
+                context.getString(
+                    R.string.backup_progress_restore_finished,
+                    this.restoredCount,
+                    this.errorCount,
+                )
+            else -> context.getString(R.string.backup_progress_finished)
+        }
         else -> null
     }
 }

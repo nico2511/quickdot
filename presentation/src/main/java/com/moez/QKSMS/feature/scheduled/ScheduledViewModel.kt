@@ -126,10 +126,7 @@ class ScheduledViewModel @Inject constructor(
             .observeOn(Schedulers.io())
             .doOnNext { selectedMessageId ->
                 scheduledMessageRepo.getScheduledMessage(selectedMessageId)
-                    ?.let { scheduledMessage ->
-                        navigator.showCompose(scheduledMessage)
-                        scheduledMessageRepo.deleteScheduledMessage(scheduledMessage.id)
-                    }
+                    ?.let { scheduledMessage -> navigator.showCompose(scheduledMessage) }
             }
             .observeOn(AndroidSchedulers.mainThread())
             .autoDisposable(view.scope())

@@ -112,6 +112,7 @@ class Preferences @Inject constructor(
     val hasAskedForNotificationPermission = rxPrefs.getBoolean("hasAskedForNotificationPermission", false)
     val notificationPermissionHintDismissed = rxPrefs.getBoolean("notificationPermissionHintDismissed", false)
     val backupDirectory = rxPrefs.getObject("backupDirectory", Uri.EMPTY, UriPreferenceConverter())
+    val lastSuccessfulBackupTime = rxPrefs.getLong("lastSuccessfulBackupTime", 0L)
     @Deprecated("This should only be accessed when migrating to @blockingManager")
     val sia = rxPrefs.getBoolean("sia", false)
 

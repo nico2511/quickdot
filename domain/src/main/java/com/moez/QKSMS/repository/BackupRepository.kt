@@ -31,7 +31,11 @@ interface BackupRepository {
         class Running(val max: Int, val count: Int) : Progress(true, false)
         class Saving : Progress(true)
         class Syncing : Progress(true)
-        class Finished : Progress(true, false)
+        class Failed : Progress(false, false)
+        class Finished(
+            val restoredCount: Int = 0,
+            val errorCount: Int = 0,
+        ) : Progress(true, false)
     }
 
     fun getDefaultBackupPath(): String
@@ -53,5 +57,9 @@ interface BackupRepository {
     fun getRestoreProgress(): Observable<Progress>
 
     fun stopRestore()
+
+    fun resetBackupProgress()
+
+    fun resetRestoreProgress()
 
 }

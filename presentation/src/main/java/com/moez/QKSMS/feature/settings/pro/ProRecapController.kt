@@ -100,9 +100,10 @@ class ProRecapController : QkController<ProRecapControllerBinding, ProRecapView,
         if (state.showUnlockedBadge) {
             binding.unlockedBadge.setBackgroundTint(accent)
         }
-        binding.proActions.isVisible = state.actionsVisible
-        binding.proPurchase.isVisible = state.actionsVisible
+        binding.proPurchaseBar.isVisible = state.actionsVisible
         binding.proRestore.isVisible = state.actionsVisible && state.restoreVisible
+        binding.proPrice.isVisible = state.priceLabel.isNotEmpty()
+        binding.proPrice.text = state.priceLabel
         if (state.buyLabel.isNotEmpty()) binding.proPurchase.text = state.buyLabel
         binding.proPurchase.isEnabled = state.buyEnabled
         binding.proPurchase.alpha = if (state.buyEnabled) 1f else 0.45f

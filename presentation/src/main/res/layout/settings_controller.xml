@@ -209,14 +209,7 @@
 
         <dev.octoshrimpy.quik.common.widget.QkTextView
             style="@style/PreferenceCategory"
-            android:text="@string/settings_category_general" />
-
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/notifications"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/qd_bell"
-            app:title="@string/settings_notifications_title" />
+            android:text="@string/settings_category_messages_sending" />
 
         <dev.octoshrimpy.quik.common.widget.PreferenceView
             android:id="@+id/autoEmoji"
@@ -250,15 +243,6 @@
             app:icon="@drawable/qd_check"
             app:summary="@string/settings_delivery_summary"
             app:title="@string/settings_delivery_title"
-            app:widget="@layout/settings_switch_widget" />
-
-        <dev.octoshrimpy.quik.common.widget.PreferenceView
-            android:id="@+id/unreadAtTop"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/qd_unread_top"
-            app:summary="@string/settings_unread_at_top_summary"
-            app:title="@string/settings_unread_at_top_title"
             app:widget="@layout/settings_switch_widget" />
 
         <dev.octoshrimpy.quik.common.widget.PreferenceView
@@ -313,6 +297,26 @@
             app:title="@string/settings_mms_weblink_title"
             tools:summary="100KB" />
 
+        <dev.octoshrimpy.quik.common.widget.QkTextView
+            style="@style/PreferenceCategory"
+            android:text="@string/settings_category_notifications" />
+
+        <dev.octoshrimpy.quik.common.widget.PreferenceView
+            android:id="@+id/notifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/qd_bell"
+            app:title="@string/settings_notifications_title" />
+
+        <dev.octoshrimpy.quik.common.widget.PreferenceView
+            android:id="@+id/unreadAtTop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/qd_unread_top"
+            app:summary="@string/settings_unread_at_top_summary"
+            app:title="@string/settings_unread_at_top_title"
+            app:widget="@layout/settings_switch_widget" />
+
         <dev.octoshrimpy.quik.common.widget.PreferenceView
             android:id="@+id/cameraPill"
             android:layout_width="match_parent"
@@ -321,6 +325,10 @@
             app:summary="@string/settings_camera_pill_summary"
             app:title="@string/settings_camera_pill_title"
             app:widget="@layout/settings_switch_widget" />
+
+        <dev.octoshrimpy.quik.common.widget.QkTextView
+            style="@style/PreferenceCategory"
+            android:text="@string/settings_category_privacy" />
 
         <dev.octoshrimpy.quik.common.widget.PreferenceView
             android:id="@+id/disableScreenshots"

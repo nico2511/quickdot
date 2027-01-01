@@ -140,21 +140,38 @@ object QuickdotUiScreenshotMoreScenes {
         return wrapper
     }
 
-    fun buildProRecap(activity: AppCompatActivity): View {
+    fun buildProRecap(activity: AppCompatActivity): View =
+        buildProRecapInternal(activity, foss = true)
+
+    fun buildProRecapPlayLocked(activity: AppCompatActivity): View =
+        buildProRecapInternal(activity, foss = false)
+
+    private fun buildProRecapInternal(activity: AppCompatActivity, foss: Boolean): View {
         val prefs = preferences(activity)
         prefs.theme().set(AccentPresets.COBALT)
         val colors = Colors(activity, prefs, ProBillingHook(prefs, PlayStyleEnforcement()))
         val binding = ProRecapControllerBinding.inflate(activity.layoutInflater, null, false)
         buildProRecapFeatureRows(activity, binding)
         paintProRecapPreviews(binding, colors)
-        binding.statusTitle.text = activity.getString(R.string.pro_recap_foss_title)
-        binding.statusSummary.text = activity.getString(R.string.pro_recap_foss_summary)
-        binding.unlockedBadge.isVisible = false
-        binding.proActions.isVisible = false
+        if (foss) {
+            binding.statusTitle.text = activity.getString(R.string.pro_recap_foss_title)
+            binding.statusSummary.text = activity.getString(R.string.pro_recap_foss_summary)
+            binding.unlockedBadge.isVisible = false
+            binding.proPurchaseBar.isVisible = false
+        } else {
+            binding.statusTitle.text = activity.getString(R.string.settings_pro_purchase)
+            binding.statusSummary.text = activity.getString(R.string.settings_pro_summary)
+            binding.unlockedBadge.isVisible = false
+            binding.proPurchaseBar.isVisible = true
+            binding.proPrice.text = "€1,00"
+            binding.proPurchase.text = activity.getString(R.string.settings_pro_purchase)
+            binding.proRestore.text = activity.getString(R.string.settings_pro_restore)
+            binding.proPurchase.setBackgroundTint(colors.accentColor())
+        }
         UiScreenshotHarness.measureExact(
             binding.root,
             UiScreenshotHarness.SCREEN_WIDTH_PX,
-            (UiScreenshotHarness.SCREEN_HEIGHT_PX * 0.92f).toInt(),
+            UiScreenshotHarness.SCREEN_HEIGHT_PX,
         )
         return binding.root
     }

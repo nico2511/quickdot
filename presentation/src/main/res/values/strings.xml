@@ -117,7 +117,11 @@
     <string name="main_permission_contacts">Quickdot needs permission to view your contacts</string>
     <string name="main_permission_notifications">Quickdot needs permission to display notifications</string>
     <string name="main_permission_allow">Allow</string>
+    <string name="main_permission_open_settings">Open settings</string>
     <string name="main_permission_dismiss">Dismiss</string>
+    <string name="main_permission_intro_title">Before you start</string>
+    <string name="main_permission_intro_body">Quickdot must be your default SMS app to send and receive messages on this device.\n\nSMS access lets the app show your threads and deliver texts.\n\nContacts let you find Alex, Sam, or your pharmacy quickly when you compose a message.\n\nNotifications alert you when a new message arrives while Quickdot is in the background.</string>
+    <string name="main_permission_intro_continue">Continue</string>
 
     <string name="scheduled_menu_send_now">Send now</string>
     <string name="scheduled_menu_edit_message">Edit message</string>
@@ -345,6 +349,9 @@
     <string name="settings_category_appearance">Appearance</string>
     <string name="settings_category_conversation_display">Conversation display</string>
     <string name="settings_category_general">General</string>
+    <string name="settings_category_messages_sending">Message sending</string>
+    <string name="settings_category_notifications">Notifications</string>
+    <string name="settings_category_privacy">Privacy</string>
     <string name="settings_chronologie_moments_title">Timeline in moments</string>
     <string name="settings_chronologie_moments_summary">Group the thread into sessions with day headers and quiet gaps between them.</string>
     <string name="thread_day_today">Today</string>
@@ -424,7 +431,7 @@
     <string name="settings_pro_summary_pending">Payment is pending. Pro unlocks when Google Play finishes the purchase.</string>
     <string name="settings_pro_summary_unavailable">Google Play billing is not available on this device.</string>
     <string name="settings_pro_purchase">Buy</string>
-    <string name="settings_pro_restore">Restore</string>
+    <string name="settings_pro_restore">Restore purchase</string>
     <string name="settings_pro_owned">Unlocked</string>
     <string name="settings_pro_pending">Pending</string>
     <string name="settings_pro_restored">Purchase restored.</string>

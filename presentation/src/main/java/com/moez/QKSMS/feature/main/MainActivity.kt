@@ -64,6 +64,7 @@ import dev.octoshrimpy.quik.common.widget.TextInputDialog
 import dev.octoshrimpy.quik.feature.blocking.BlockingDialog
 import dev.octoshrimpy.quik.databinding.MainActivityBinding
 import dev.octoshrimpy.quik.databinding.MainPermissionHintBinding
+import dev.octoshrimpy.quik.databinding.MainPermissionIntroBinding
 import dev.octoshrimpy.quik.databinding.MainSyncingBinding
 import dev.octoshrimpy.quik.feature.camerapill.CameraPillActivityDelegate
 import dev.octoshrimpy.quik.feature.changelog.ChangelogDialog
@@ -130,6 +131,15 @@ class MainActivity : QkThemedActivity(), MainView {
     override val undoArchiveIntent: Subject<Unit> = PublishSubject.create()
     override val snackbarButtonIntent: Subject<Unit> = PublishSubject.create()
     override val snackbarDismissIntent: Subject<Unit> = PublishSubject.create()
+    override val permissionIntroContinueIntent: Subject<Unit> = PublishSubject.create()
+
+    private var permissionIntroBinding: MainPermissionIntroBinding? = null
+
+    private companion object {
+        private const val REQ_SMS = 1
+        private const val REQ_CONTACTS = 2
+        private const val REQ_NOTIFICATIONS = 3
+    }
 
     private val viewModel by lazy {
         ViewModelProviders.of(this, viewModelFactory)[MainViewModel::class.java]
@@ -384,13 +394,28 @@ class MainActivity : QkThemedActivity(), MainView {
         else if (!binding.drawerLayout.isDrawerVisible(GravityCompat.START) && state.drawerOpen)
             binding.drawerLayout.openDrawer(GravityCompat.START)
 
+        val showPermissionHint = !state.permissionIntroVisible && (!state.defaultSms ||
+            !state.smsPermission ||
+            !state.contactPermission ||
+            (!state.notificationPermission && !state.notificationPermissionHintDismissed))
+
+        if (state.permissionIntroVisible) {
+            val intro = permissionIntroBinding ?: MainPermissionIntroBinding.bind(binding.permissionIntro.inflate()).also {
+                permissionIntroBinding = it
+                it.introContinue.setBackgroundTint(colors.accentColor())
+                it.introContinue.clicks()
+                    .autoDisposable(scope(Lifecycle.Event.ON_DESTROY))
+                    .subscribe(permissionIntroContinueIntent)
+            }
+            intro.root.isVisible = true
+        } else {
+            permissionIntroBinding?.root?.isVisible = false
+        }
+
         when (state.syncing) {
             is SyncRepository.SyncProgress.Idle -> {
                 syncingBinding.root.isVisible = false
-                snackbarBinding.root.isVisible = (!state.defaultSms ||
-                        !state.smsPermission ||
-                        !state.contactPermission ||
-                        (!state.notificationPermission && !state.notificationPermissionHintDismissed))
+                snackbarBinding.root.isVisible = showPermissionHint
             }
 
             is SyncRepository.SyncProgress.Running -> {
@@ -422,6 +447,12 @@ class MainActivity : QkThemedActivity(), MainView {
                 state.contactPermission &&
                 !state.notificationPermission
 
+        val allowLabel = if (state.permissionBannerOpensSettings) {
+            R.string.main_permission_open_settings
+        } else {
+            R.string.main_permission_allow
+        }
+
         when {
             !state.defaultSms -> {
                 snackbarBinding.snackbarTitle.setText(R.string.main_default_sms_title)
@@ -432,19 +463,19 @@ class MainActivity : QkThemedActivity(), MainView {
             !state.smsPermission -> {
                 snackbarBinding.snackbarTitle.setText(R.string.main_permission_required)
                 snackbarBinding.snackbarMessage.setText(R.string.main_permission_sms)
-                snackbarBinding.snackbarButton.setText(R.string.main_permission_allow)
+                snackbarBinding.snackbarButton.setText(allowLabel)
             }
 
             !state.contactPermission -> {
                 snackbarBinding.snackbarTitle.setText(R.string.main_permission_required)
                 snackbarBinding.snackbarMessage.setText(R.string.main_permission_contacts)
-                snackbarBinding.snackbarButton.setText(R.string.main_permission_allow)
+                snackbarBinding.snackbarButton.setText(allowLabel)
             }
 
             !state.notificationPermission -> {
                 snackbarBinding.snackbarTitle.setText(R.string.main_permission_required)
                 snackbarBinding.snackbarMessage.setText(R.string.main_permission_notifications)
-                snackbarBinding.snackbarButton.setText(R.string.main_permission_allow)
+                snackbarBinding.snackbarButton.setText(allowLabel)
             }
         }
     }
@@ -467,17 +498,50 @@ class MainActivity : QkThemedActivity(), MainView {
     override fun requestDefaultSms() =
         externalNavigator.showDefaultSmsDialog(this)
 
-    override fun requestPermissions() {
-        val permissions = mutableListOf(
-            Manifest.permission.READ_SMS,
-            Manifest.permission.SEND_SMS,
-            Manifest.permission.READ_CONTACTS
+    override fun requestSmsPermissions() {
+        ActivityCompat.requestPermissions(
+            this,
+            arrayOf(Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS),
+            REQ_SMS,
         )
+    }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-            permissions += Manifest.permission.POST_NOTIFICATIONS
+    override fun requestContactsPermission() {
+        ActivityCompat.requestPermissions(
+            this,
+            arrayOf(Manifest.permission.READ_CONTACTS),
+            REQ_CONTACTS,
+        )
+    }
 
-        ActivityCompat.requestPermissions(this, permissions.toTypedArray(), 0)
+    override fun requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                REQ_NOTIFICATIONS,
+            )
+        }
+    }
+
+    override fun canShowSmsPermissionRationale(): Boolean =
+        ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_SMS) ||
+            ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.SEND_SMS)
+
+    override fun canShowContactsPermissionRationale(): Boolean =
+        ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_CONTACTS)
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        when (requestCode) {
+            REQ_SMS -> activityResumedIntent.onNext(true)
+            REQ_CONTACTS -> activityResumedIntent.onNext(true)
+            REQ_NOTIFICATIONS -> activityResumedIntent.onNext(true)
+        }
     }
 
     override fun clearSearch() {

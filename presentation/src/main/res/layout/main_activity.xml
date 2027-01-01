@@ -187,6 +187,18 @@
             android:layout="@layout/main_syncing"
             app:layout_constraintBottom_toBottomOf="parent" />
 
+        <ViewStub
+            android:id="@+id/permissionIntro"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:inflatedId="@+id/permissionIntro"
+            android:layout="@layout/main_permission_intro"
+            android:elevation="8dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <include

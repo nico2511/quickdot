@@ -47,7 +47,8 @@ class ProRecapScreenTest {
             copy = copy,
         )
         assertTrue(state.actionsVisible)
-        assertEquals("Purchase · €1,00", state.buyLabel)
+        assertEquals("Purchase", state.buyLabel)
+        assertEquals("€1,00", state.priceLabel)
         assertTrue(state.buyEnabled)
         assertTrue(state.restoreVisible)
     }

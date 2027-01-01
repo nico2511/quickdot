@@ -155,11 +155,53 @@ class MainViewModel @Inject constructor(
     override fun bindView(view: MainView) {
         super.bindView(view)
 
-        when {
-            !permissionManager.isDefaultSms() -> view.requestDefaultSms()
-            !permissionManager.hasReadSms() || !permissionManager.hasContacts() -> view.requestPermissions()
+        fun refreshPermissionUi() {
+            val defaultSms = permissionManager.isDefaultSms()
+            val smsPermission = permissionManager.hasReadSms()
+            val contactPermission = permissionManager.hasContacts()
+            val notificationPermission = permissionManager.hasNotifications()
+            val notificationDismissed = prefs.notificationPermissionHintDismissed.get()
+            val introVisible = MainPermissionUi.shouldShowPermissionIntro(
+                prefs.permissionIntroAcknowledged.get(),
+                defaultSms,
+                smsPermission,
+                contactPermission,
+                notificationPermission,
+                notificationDismissed,
+            )
+            val smsNeeds = MainPermissionUi.needsAppSettingsForPermission(
+                smsPermission,
+                prefs.hasAskedForSmsPermission.get(),
+                view.canShowSmsPermissionRationale(),
+            )
+            val contactsNeeds = MainPermissionUi.needsAppSettingsForPermission(
+                contactPermission,
+                prefs.hasAskedForContactsPermission.get(),
+                view.canShowContactsPermissionRationale(),
+            )
+            val bannerOpensSettings = MainPermissionUi.snackbarButtonOpensSettings(
+                defaultSms,
+                smsPermission,
+                contactPermission,
+                notificationPermission,
+                smsNeeds,
+                contactsNeeds,
+                prefs.hasAskedForNotificationPermission.get(),
+            )
+            newState {
+                copy(
+                    defaultSms = defaultSms,
+                    smsPermission = smsPermission,
+                    contactPermission = contactPermission,
+                    notificationPermission = notificationPermission,
+                    notificationPermissionHintDismissed = notificationDismissed,
+                    permissionIntroVisible = introVisible,
+                    smsNeedsSettings = smsNeeds,
+                    contactsNeedsSettings = contactsNeeds,
+                    permissionBannerOpensSettings = bannerOpensSettings,
+                )
+            }
         }
-
 
         // when unreadAtTop preference changes, reload the model view data to refresh view
         prefs.unreadAtTop.asObservable()
@@ -185,7 +227,7 @@ class MainViewModel @Inject constructor(
             .observeOn(Schedulers.io())
             .map { permissionManager.isDefaultSms() }
             .distinctUntilChanged()
-            .doOnNext { defaultSms -> newState { copy(defaultSms = defaultSms) } }
+            .doOnNext { refreshPermissionUi() }
             .autoDisposable(view.scope())
             .subscribe()
 
@@ -195,7 +237,7 @@ class MainViewModel @Inject constructor(
             .observeOn(Schedulers.io())
             .map { permissionManager.hasReadSms() }
             .distinctUntilChanged()
-            .doOnNext { smsPermission -> newState { copy(smsPermission = smsPermission) } }
+            .doOnNext { refreshPermissionUi() }
             .autoDisposable(view.scope())
             .subscribe()
 
@@ -205,7 +247,7 @@ class MainViewModel @Inject constructor(
             .observeOn(Schedulers.io())
             .map { permissionManager.hasContacts() }
             .distinctUntilChanged()
-            .doOnNext { contactPermission -> newState { copy(contactPermission = contactPermission) } }
+            .doOnNext { refreshPermissionUi() }
             .autoDisposable(view.scope())
             .subscribe()
 
@@ -215,7 +257,7 @@ class MainViewModel @Inject constructor(
             .observeOn(Schedulers.io())
             .map { permissionManager.hasNotifications() }
             .distinctUntilChanged()
-            .doOnNext { notificationPermission -> newState { copy(notificationPermission = notificationPermission) } }
+            .doOnNext { refreshPermissionUi() }
             .autoDisposable(view.scope())
             .subscribe()
 
@@ -223,7 +265,22 @@ class MainViewModel @Inject constructor(
         prefs.notificationPermissionHintDismissed.asObservable()
             .distinctUntilChanged()
             .autoDisposable(view.scope())
-            .subscribe { dismissed -> newState { copy(notificationPermissionHintDismissed = dismissed) } }
+            .subscribe {
+                refreshPermissionUi()
+            }
+
+        prefs.permissionIntroAcknowledged.asObservable()
+            .distinctUntilChanged()
+            .autoDisposable(view.scope())
+            .subscribe { refreshPermissionUi() }
+
+        view.activityResumedIntent
+            .filter { resumed -> resumed }
+            .observeOn(AndroidSchedulers.mainThread())
+            .autoDisposable(view.scope())
+            .subscribe { refreshPermissionUi() }
+
+        refreshPermissionUi()
 
         // If we go from not having all SMS permissions to having them, sync messages
         view.activityResumedIntent
@@ -633,24 +690,55 @@ class MainViewModel @Inject constructor(
                     lastArchivedThreadIds = listOf()
                 }
 
-        view.snackbarButtonIntent
-                .withLatestFrom(state) { _, state ->
-                    when {
-                        !state.defaultSms -> view.requestDefaultSms()
-                        !state.smsPermission -> view.requestPermissions()
-                        !state.contactPermission -> view.requestPermissions()
-                        !state.notificationPermission -> {
-                            if (prefs.hasAskedForNotificationPermission.get()) {
-                                externalNavigator.showPermissionsInSettings()
-                            } else {
-                                prefs.hasAskedForNotificationPermission.set(true)
-                                view.requestPermissions()
-                            }
-                        }
+        fun runPermissionBannerAction() {
+            val smsNeeds = MainPermissionUi.needsAppSettingsForPermission(
+                permissionManager.hasReadSms(),
+                prefs.hasAskedForSmsPermission.get(),
+                view.canShowSmsPermissionRationale(),
+            )
+            val contactsNeeds = MainPermissionUi.needsAppSettingsForPermission(
+                permissionManager.hasContacts(),
+                prefs.hasAskedForContactsPermission.get(),
+                view.canShowContactsPermissionRationale(),
+            )
+            when {
+                !permissionManager.isDefaultSms() -> view.requestDefaultSms()
+                !permissionManager.hasReadSms() -> if (smsNeeds) {
+                    externalNavigator.showPermissionsInSettings()
+                } else {
+                    prefs.hasAskedForSmsPermission.set(true)
+                    view.requestSmsPermissions()
+                }
+                !permissionManager.hasContacts() -> if (contactsNeeds) {
+                    externalNavigator.showPermissionsInSettings()
+                } else {
+                    prefs.hasAskedForContactsPermission.set(true)
+                    view.requestContactsPermission()
+                }
+                !permissionManager.hasNotifications() -> {
+                    if (prefs.hasAskedForNotificationPermission.get()) {
+                        externalNavigator.showPermissionsInSettings()
+                    } else {
+                        prefs.hasAskedForNotificationPermission.set(true)
+                        view.requestNotificationPermission()
                     }
                 }
+            }
+        }
+
+        view.permissionIntroContinueIntent
+            .autoDisposable(view.scope())
+            .subscribe {
+                prefs.permissionIntroAcknowledged.set(true)
+                refreshPermissionUi()
+                runPermissionBannerAction()
+            }
+
+        view.snackbarButtonIntent
+                .withLatestFrom(state) { _, latest -> latest }
+                .filter { !it.permissionIntroVisible }
                 .autoDisposable(view.scope())
-                .subscribe()
+                .subscribe { runPermissionBannerAction() }
 
         view.snackbarDismissIntent
                 .autoDisposable(view.scope())

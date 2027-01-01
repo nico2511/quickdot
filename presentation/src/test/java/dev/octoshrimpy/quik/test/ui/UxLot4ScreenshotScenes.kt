@@ -38,7 +38,7 @@ object UxLot4ScreenshotScenes {
         heightPx: Int = UiScreenshotHarness.SCREEN_HEIGHT_PX,
     ): View {
         val binding = MainPermissionIntroBinding.inflate(activity.layoutInflater, null, false)
-        paintIntroContinueButton(activity, binding)
+        paintIntroChrome(activity, binding)
         UiScreenshotHarness.measureExact(
             binding.root,
             UiScreenshotHarness.SCREEN_WIDTH_PX,
@@ -47,12 +47,13 @@ object UxLot4ScreenshotScenes {
         return binding.root
     }
 
-    private fun paintIntroContinueButton(activity: AppCompatActivity, binding: MainPermissionIntroBinding) {
+    private fun paintIntroChrome(activity: AppCompatActivity, binding: MainPermissionIntroBinding) {
         val prefs = QuickdotUiScreenshotScenes.preferencesForScreenshot(activity)
         prefs.theme().set(AccentPresets.COBALT)
         val accent = Colors(activity, prefs, ProBillingHook(prefs, PlayStyleEnforcement())).accentColor()
         binding.introContinue.setBackgroundTint(accent)
         binding.introContinue.setTextColor(textColorOnAccent(accent))
+        binding.introTitle.setTextColor(activity.resolveThemeColor(android.R.attr.textColorPrimary))
     }
 
     fun buildPermissionOpenSettings(activity: AppCompatActivity): View {

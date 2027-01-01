@@ -251,6 +251,7 @@ class MainActivity : QkThemedActivity(), MainView {
                     binding.compose.setBackgroundTint(accent)
                     binding.compose.setTint(theme.textPrimary)
                     snackbarBinding.snackbarButton.setTextColor(accent)
+                    paintPermissionIntroChrome(accent)
                     binding.toolbar.menu.findItem(R.id.unread)?.let { item ->
                         item.icon = QdIconLayers.layeredDrawable(
                             this@MainActivity,
@@ -403,9 +404,7 @@ class MainActivity : QkThemedActivity(), MainView {
         if (state.permissionIntroVisible) {
             val intro = permissionIntroBinding ?: MainPermissionIntroBinding.bind(binding.permissionIntro.inflate()).also {
                 permissionIntroBinding = it
-                val accent = colors.accentColor()
-                it.introContinue.setBackgroundTint(accent)
-                it.introContinue.setTextColor(textColorOnAccent(accent))
+                paintPermissionIntroChrome(colors.accentColor())
                 it.introContinue.clicks()
                     .autoDisposable(scope(Lifecycle.Event.ON_DESTROY))
                     .subscribe(permissionIntroContinueIntent)
@@ -613,6 +612,13 @@ class MainActivity : QkThemedActivity(), MainView {
 
     override fun onOptionsItemSelected(item: MenuItem) =
         optionsItemIntent.onNext(item.itemId).let { true }
+
+    private fun paintPermissionIntroChrome(accent: Int) {
+        val intro = permissionIntroBinding ?: return
+        intro.introContinue.setBackgroundTint(accent)
+        intro.introContinue.setTextColor(textColorOnAccent(accent))
+        intro.introTitle.setTextColor(resolveThemeColor(android.R.attr.textColorPrimary))
+    }
 
     private fun tintAccentMarks(root: View, color: Int) {
         if (root.tag == "accentMark") {

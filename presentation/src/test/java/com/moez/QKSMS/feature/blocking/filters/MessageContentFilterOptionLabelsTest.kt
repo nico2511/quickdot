@@ -32,6 +32,14 @@ class MessageContentFilterOptionLabelsTest {
     }
 
     @Test
+    fun separator_preservesSpacesAroundMiddleDot() {
+        val sep = context.getString(dev.octoshrimpy.quik.R.string.message_content_filter_options_separator)
+        assertEquals(' ', sep.first())
+        assertEquals(' ', sep.last())
+        assertEquals("·", sep.trim())
+    }
+
+    @Test
     fun summarize_nullWhenNoOptions() {
         val filter = MessageContentFilter(1L, "spam", false, false, false)
         assertNull(MessageContentFilterOptionLabels.summarize(context, filter))

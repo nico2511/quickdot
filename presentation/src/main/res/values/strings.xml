@@ -571,7 +571,7 @@
     <string name="message_content_filter_option_case">Case sensitive</string>
     <string name="message_content_filter_option_regex">Regular expression</string>
     <string name="message_content_filter_option_contacts">Contacts included</string>
-    <string name="message_content_filter_options_separator"> · </string>
+    <string name="message_content_filter_options_separator">"\u0020·\u0020"</string>
     <string name="toast_content_filter_removed">Filter removed</string>
     <string name="message_content_filters_dialog_hint">Word, phrase or regular expression</string>
     <string name="message_content_filters_dialog_case_switch">Case sensitive</string>

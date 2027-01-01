@@ -702,7 +702,7 @@
     <string name="message_content_filter_option_case">Sensible à la casse</string>
     <string name="message_content_filter_option_regex">Expression régulière</string>
     <string name="message_content_filter_option_contacts">Contacts inclus</string>
-    <string name="message_content_filter_options_separator"> · </string>
+    <string name="message_content_filter_options_separator">"\u0020·\u0020"</string>
     <string name="toast_content_filter_removed">Filtre supprimé</string>
     <string name="message_content_filters_dialog_hint">Mot, phrase, expression régulière</string>
     <string name="message_content_filters_dialog_case_switch">Sensible à la casse</string>

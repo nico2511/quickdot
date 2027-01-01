@@ -15,6 +15,7 @@ object UxLot4ScreenshotCatalog {
         "first-launch" to { a, _ -> UxLot4ScreenshotScenes.buildFirstLaunchBefore(a) },
         "settings-general" to { a, _ -> QuickdotUiScreenshotScenes.buildSettings(a) },
         "pro-recap" to { a, _ -> QuickdotUiScreenshotMoreScenes.buildProRecap(a) },
+        "drawer-inbox" to { a, _ -> UxLot4ScreenshotScenes.buildDrawerInboxActive(a, legacyForegroundBug = true) },
     )
 
     private fun afterScenes(): List<Pair<String, (AppCompatActivity, UiScreenshotHarness.ThemeVariant) -> View>> =
@@ -24,5 +25,6 @@ object UxLot4ScreenshotCatalog {
             "settings-general" to { a, _ -> QuickdotUiScreenshotScenes.buildSettings(a) },
             "pro-recap-play" to { a, _ -> UxLot4ScreenshotScenes.buildProRecapPlayLocked(a) },
             "conversation-swipe" to { a, v -> UxLot4ScreenshotScenes.buildConversationSwipe(a, v) },
+            "drawer-inbox" to { a, _ -> UxLot4ScreenshotScenes.buildDrawerInboxActive(a, legacyForegroundBug = false) },
         )
 }

@@ -435,6 +435,8 @@ object QuickdotUiScreenshotScenes {
         }
     }
 
+    fun preferencesForScreenshot(activity: Activity): Preferences = preferences(activity)
+
     private fun preferences(activity: Activity): Preferences {
         val shared = PreferenceManager.getDefaultSharedPreferences(activity)
         return Preferences(activity, RxSharedPreferences.create(shared), shared)

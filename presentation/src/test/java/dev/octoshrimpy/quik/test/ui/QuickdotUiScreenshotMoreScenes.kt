@@ -15,7 +15,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
-import androidx.core.widget.TextViewCompat
+import androidx.core.view.updateLayoutParams
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.gridlayout.widget.GridLayout
 import androidx.recyclerview.widget.RecyclerView
@@ -577,9 +577,10 @@ object QuickdotUiScreenshotMoreScenes {
             setText(R.string.backup_failed_title)
             setTextColor(accent)
         }
-        root.findViewById<TextView>(R.id.progressSummary).apply {
+        root.findViewById<View>(R.id.progressSummary).isVisible = false
+        root.findViewById<TextView>(R.id.progressErrorMessage).apply {
+            isVisible = true
             text = activity.getString(R.string.backup_progress_failed)
-            TextViewCompat.setTextAppearance(this, R.style.TextSecondary)
         }
         root.findViewById<View>(R.id.progressBar).isVisible = false
         root.findViewById<View>(R.id.progressActions).isVisible = true
@@ -615,6 +616,17 @@ object QuickdotUiScreenshotMoreScenes {
         activity.getString(R.string.compose_exact_alarm_message),
         activity.getString(R.string.compose_exact_alarm_allow),
         activity.getString(R.string.compose_exact_alarm_continue),
+        stackActionButtons = true,
+    )
+
+    /** Short-label QkDialog; default horizontal button bar (regression guard). */
+    fun buildQkDialogHorizontalReference(activity: Activity): View = qkConfirmationDialog(
+        activity,
+        activity.getString(R.string.button_delete),
+        activity.getString(R.string.compose_shared_draft_message),
+        activity.getString(R.string.button_yes),
+        activity.getString(R.string.button_cancel),
+        stackActionButtons = false,
     )
 
     fun buildSchedulePickerDialog(activity: Activity): View = qkActionListDialog(
@@ -669,6 +681,7 @@ object QuickdotUiScreenshotMoreScenes {
         message: String,
         positive: String,
         negative: String,
+        stackActionButtons: Boolean,
     ): View {
         val inflater = activity.layoutInflater
         val root = inflater.inflate(R.layout.qk_dialog, null, false)
@@ -689,8 +702,24 @@ object QuickdotUiScreenshotMoreScenes {
             isVisible = true
             text = negative
         }
+        applyQkDialogButtonBarOrientation(root, stackActionButtons)
         UiScreenshotHarness.measureExactWidth(root, UiScreenshotHarness.SCREEN_WIDTH_PX)
         return root
+    }
+
+    private fun applyQkDialogButtonBarOrientation(root: View, stackActionButtons: Boolean) {
+        val bar = root.findViewById<LinearLayout>(R.id.buttonBar)
+        bar.orientation = if (stackActionButtons) {
+            LinearLayout.VERTICAL
+        } else {
+            LinearLayout.HORIZONTAL
+        }
+        val gravity = if (stackActionButtons) android.view.Gravity.END else android.view.Gravity.NO_GRAVITY
+        listOf(R.id.negativeButton, R.id.positiveButton).forEach { id ->
+            root.findViewById<TextView>(id).updateLayoutParams<LinearLayout.LayoutParams> {
+                this.gravity = gravity
+            }
+        }
     }
 
 }

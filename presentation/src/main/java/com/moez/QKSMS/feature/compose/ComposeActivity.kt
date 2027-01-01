@@ -727,6 +727,7 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
         if (state.showExactAlarmDialog) {
             if (exactAlarmQkDialog?.isShowing != true) {
                 exactAlarmQkDialog = dev.octoshrimpy.quik.common.widget.QkDialog(this).apply {
+                    stackActionButtons = true
                     titleRes = R.string.compose_exact_alarm_title
                     subtitleRes = R.string.compose_exact_alarm_message
                     positiveButton = R.string.compose_exact_alarm_allow

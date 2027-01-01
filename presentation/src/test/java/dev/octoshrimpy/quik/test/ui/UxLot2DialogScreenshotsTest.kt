@@ -52,6 +52,9 @@ class UxLot2DialogScreenshotsTest {
             "exact-alarm" to { activity: AppCompatActivity ->
                 QuickdotUiScreenshotMoreScenes.buildExactAlarmDialog(activity)
             },
+            "qk-dialog-horizontal" to { activity: AppCompatActivity ->
+                QuickdotUiScreenshotMoreScenes.buildQkDialogHorizontalReference(activity)
+            },
             "schedule-picker" to { activity: AppCompatActivity ->
                 QuickdotUiScreenshotMoreScenes.buildSchedulePickerDialog(activity)
             },

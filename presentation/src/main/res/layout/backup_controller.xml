@@ -51,7 +51,7 @@
                     android:layout_height="24dp"
                     android:layout_marginStart="16dp"
                     app:tint="?android:attr/textColorSecondary"
-                    app:layout_constraintBottom_toBottomOf="@id/progressSummary"
+                    app:layout_constraintBottom_toBottomOf="@id/progressTextBottom"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@id/progressTitle"
                     tools:src="@drawable/qd_download" />
@@ -82,6 +82,26 @@
                     app:textSize="secondary"
                     tools:text="8 minutes remaining" />
 
+                <TextView
+                    android:id="@+id/progressErrorMessage"
+                    style="@style/TextSecondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="@id/progressTitle"
+                    app:layout_constraintStart_toStartOf="@id/progressTitle"
+                    app:layout_constraintTop_toBottomOf="@id/progressTitle"
+                    tools:text="Impossible d’enregistrer la sauvegarde."
+                    tools:visibility="visible" />
+
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/progressTextBottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="progressSummary,progressErrorMessage" />
+
                 <ImageView
                     android:id="@+id/progressCancel"
                     android:layout_width="56dp"
@@ -91,7 +111,7 @@
                     android:padding="16dp"
                     android:src="@drawable/qd_clear"
                     app:tint="?android:attr/textColorSecondary"
-                    app:layout_constraintBottom_toBottomOf="@id/progressSummary"
+                    app:layout_constraintBottom_toBottomOf="@id/progressTextBottom"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/progressTitle" />
 
@@ -106,7 +126,7 @@
                     android:visibility="gone"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@id/progressTitle"
-                    app:layout_constraintTop_toBottomOf="@id/progressSummary" />
+                    app:layout_constraintTop_toBottomOf="@id/progressTextBottom" />
 
                 <LinearLayout
                     android:id="@+id/progressActions"

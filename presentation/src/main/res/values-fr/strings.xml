@@ -234,6 +234,7 @@
     <string name="backup_progress_saving">Enregistrement de la sauvegarde…</string>
     <string name="backup_progress_syncing">Synchronisation des messages…</string>
     <string name="backup_progress_finished">Terminé !</string>
+    <string name="backup_failed_title">Échec de la sauvegarde</string>
     <string name="backup_progress_failed">Impossible d’enregistrer la sauvegarde. Vérifiez que le dossier autorise l’écriture.</string>
     <string name="backup_progress_restore_finished">Restauration terminée : %1$d messages restaurés, %2$d en échec.</string>
     <string name="backup_failed_retry">Réessayer</string>

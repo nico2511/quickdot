@@ -302,6 +302,7 @@
     <string name="backup_progress_saving">Saving backup…</string>
     <string name="backup_progress_syncing">Syncing messages…</string>
     <string name="backup_progress_finished">Finished!</string>
+    <string name="backup_failed_title">Backup failed</string>
     <string name="backup_progress_failed">Backup could not be saved. Check that the folder allows writing.</string>
     <string name="backup_progress_restore_finished">Restore finished: %1$d messages restored, %2$d failed.</string>
     <string name="backup_failed_retry">Retry</string>

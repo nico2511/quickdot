@@ -41,6 +41,7 @@ import dev.octoshrimpy.quik.common.util.extensions.setPositiveButton
 import dev.octoshrimpy.quik.common.util.extensions.setShowing
 import dev.octoshrimpy.quik.common.util.extensions.setTint
 import androidx.core.content.ContextCompat
+import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
 import dev.octoshrimpy.quik.common.widget.PreferenceView
 import dev.octoshrimpy.quik.injection.appComponent
 import dev.octoshrimpy.quik.repository.BackupRepository
@@ -164,9 +165,9 @@ class BackupController : QkController<BackupControllerBinding, BackupView, Backu
         when {
             state.backupProgress is BackupRepository.Progress.Failed -> {
                 binding.progressIcon.setImageResource(R.drawable.qd_upload)
-                binding.progressTitle.setText(R.string.backup_backing_up)
+                binding.progressTitle.setText(R.string.backup_failed_title)
                 binding.progressSummary.text = state.backupProgress.getLabel(activity!!)
-                binding.progressSummary.isVisible = true
+                binding.progressSummary.isVisible = binding.progressSummary.text.isNotEmpty()
                 binding.progressCancel.isVisible = false
                 binding.progressBar.isVisible = false
                 binding.progressActions.isVisible = true
@@ -174,6 +175,7 @@ class BackupController : QkController<BackupControllerBinding, BackupView, Backu
                 binding.fab.isVisible = false
                 activity?.let { act ->
                     binding.progressIcon.setTint(ContextCompat.getColor(act, R.color.accent))
+                    binding.progressTitle.setTextColor(ContextCompat.getColor(act, R.color.accent))
                 }
             }
 
@@ -192,6 +194,11 @@ class BackupController : QkController<BackupControllerBinding, BackupView, Backu
             state.backupProgress.running -> {
                 binding.progressActions.isVisible = false
                 binding.progressIcon.setImageResource(R.drawable.qd_upload)
+                activity?.let { act ->
+                    binding.progressTitle.setTextColor(
+                        act.resolveThemeColor(android.R.attr.textColorPrimary)
+                    )
+                }
                 binding.progressTitle.setText(R.string.backup_backing_up)
                 binding.progressSummary.text = state.backupProgress.getLabel(activity!!)
                 binding.progressSummary.isVisible = binding.progressSummary.text.isNotEmpty()

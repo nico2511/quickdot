@@ -126,20 +126,7 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
     private var replyProLocked = false
     private var replyActionView: View? = null
     private var activeSharedDraftPrompt: SharedDraftPrompt? = null
-
-    private val exactAlarmDialog by lazy {
-        AlertDialog.Builder(this)
-            .setTitle(R.string.compose_exact_alarm_title)
-            .setMessage(R.string.compose_exact_alarm_message)
-            .setPositiveButton(R.string.compose_exact_alarm_allow) { _, _ ->
-                exactAlarmAllowIntent.onNext(Unit)
-            }
-            .setNegativeButton(R.string.compose_exact_alarm_continue) { _, _ ->
-                exactAlarmContinueIntent.onNext(Unit)
-            }
-            .setCancelable(false)
-            .create()
-    }
+    private var exactAlarmQkDialog: dev.octoshrimpy.quik.common.widget.QkDialog? = null
 
     override val activityVisibleIntent: Subject<Boolean> = PublishSubject.create()
     override val chipsSelectedIntent: Subject<HashMap<String, String?>> = PublishSubject.create()
@@ -737,15 +724,34 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
             }
         } ?: run { activeSharedDraftPrompt = null }
 
-        if (state.showExactAlarmDialog && !exactAlarmDialog.isShowing) {
-            exactAlarmDialog.show()
-        } else if (!state.showExactAlarmDialog && exactAlarmDialog.isShowing) {
-            exactAlarmDialog.dismiss()
+        if (state.showExactAlarmDialog) {
+            if (exactAlarmQkDialog?.isShowing != true) {
+                exactAlarmQkDialog = dev.octoshrimpy.quik.common.widget.QkDialog(this).apply {
+                    titleRes = R.string.compose_exact_alarm_title
+                    subtitleRes = R.string.compose_exact_alarm_message
+                    positiveButton = R.string.compose_exact_alarm_allow
+                    negativeButton = R.string.compose_exact_alarm_continue
+                    positiveButtonListener = {
+                        dismiss()
+                        exactAlarmAllowIntent.onNext(Unit)
+                    }
+                    negativeButtonListener = {
+                        dismiss()
+                        exactAlarmContinueIntent.onNext(Unit)
+                    }
+                    setCancelable(false)
+                    setOnDismissListener { exactAlarmQkDialog = null }
+                    show()
+                }
+            }
+        } else {
+            exactAlarmQkDialog?.dismiss()
+            exactAlarmQkDialog = null
         }
     }
 
     private fun showSharedDraftPromptDialog(prompt: SharedDraftPrompt) {
-        AlertDialog.Builder(this)
+        AlertDialog.Builder(this, R.style.QuickdotAlertDialog)
             .setTitle(R.string.compose_shared_draft_title)
             .setMessage(R.string.compose_shared_draft_message)
             .setPositiveButton(R.string.compose_shared_draft_replace) { _, _ ->
@@ -812,7 +818,7 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
 
     override fun requestDatePicker() {
         binding.message.hideKeyboard()
-        AlertDialog.Builder(this)
+        AlertDialog.Builder(this, R.style.QuickdotAlertDialog)
             .setTitle(R.string.compose_schedule_picker_title)
             .setItems(
                 arrayOf(

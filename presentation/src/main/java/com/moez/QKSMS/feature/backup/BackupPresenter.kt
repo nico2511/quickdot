@@ -193,7 +193,7 @@ class BackupPresenter @Inject constructor(
             timestamp <= 0L -> context.getString(R.string.backup_never)
             else -> context.getString(
                 R.string.backup_last_success,
-                dateFormatter.getDetailedTimestamp(timestamp)
+                dateFormatter.getLastBackupTimestamp(timestamp)
             )
         }
     }

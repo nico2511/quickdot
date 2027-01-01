@@ -9,6 +9,7 @@ data class ProRecapScreenState(
     val showUnlockedBadge: Boolean,
     val actionsVisible: Boolean,
     val buyLabel: String,
+    val priceLabel: String,
     val buyEnabled: Boolean,
     val restoreVisible: Boolean,
 )
@@ -39,6 +40,7 @@ fun resolveProRecapScreenState(
             showUnlockedBadge = false,
             actionsVisible = false,
             buyLabel = "",
+            priceLabel = "",
             buyEnabled = false,
             restoreVisible = false,
         )
@@ -50,6 +52,7 @@ fun resolveProRecapScreenState(
             showUnlockedBadge = true,
             actionsVisible = false,
             buyLabel = "",
+            priceLabel = "",
             buyEnabled = false,
             restoreVisible = false,
         )
@@ -59,7 +62,8 @@ fun resolveProRecapScreenState(
         statusSummary = offer.summary,
         showUnlockedBadge = false,
         actionsVisible = offer.actionsVisible,
-        buyLabel = buyButtonLabel(copy.purchaseVerb, offer.storePrice),
+        buyLabel = copy.purchaseVerb,
+        priceLabel = offer.storePrice.orEmpty(),
         buyEnabled = offer.purchaseEnabled,
         restoreVisible = offer.actionsVisible,
     )

@@ -126,7 +126,12 @@ android {
     }
 
     testOptions {
-        unitTests.includeAndroidResources = true
+        unitTests {
+            includeAndroidResources = true
+            all {
+                systemProperty 'uxlot4.phase', System.getProperty('uxlot4.phase', 'after')
+            }
+        }
     }
 
     androidResources {

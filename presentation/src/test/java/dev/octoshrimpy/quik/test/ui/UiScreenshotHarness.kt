@@ -36,6 +36,8 @@ object UiScreenshotHarness {
 
     const val SCREEN_WIDTH_PX = 1080
     const val SCREEN_HEIGHT_PX = 2340
+    /** 360×640 dp at xxhdpi — small-phone intro layout check */
+    const val SMALL_SCREEN_HEIGHT_PX = 1920
 
     enum class ThemeVariant(val fileToken: String, val sheetLabel: String) {
         LIGHT("clair", "Clair"),

@@ -46,9 +46,14 @@ interface MainView : QkView<MainState> {
     val undoArchiveIntent: Observable<Unit>
     val snackbarButtonIntent: Observable<Unit>
     val snackbarDismissIntent: Observable<Unit>
+    val permissionIntroContinueIntent: Observable<Unit>
 
     fun requestDefaultSms()
-    fun requestPermissions()
+    fun requestSmsPermissions()
+    fun requestContactsPermission()
+    fun requestNotificationPermission()
+    fun canShowSmsPermissionRationale(): Boolean
+    fun canShowContactsPermissionRationale(): Boolean
     fun clearSearch()
     fun clearSelection()
     fun toggleSelectAll()

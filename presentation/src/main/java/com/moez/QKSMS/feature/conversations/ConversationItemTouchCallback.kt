@@ -23,6 +23,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
+import android.util.TypedValue
 import androidx.core.graphics.drawable.toBitmap
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
@@ -31,6 +32,7 @@ import dev.octoshrimpy.quik.common.util.Colors
 import dev.octoshrimpy.quik.common.util.QdIconLayers
 import dev.octoshrimpy.quik.common.util.extensions.dpToPx
 import dev.octoshrimpy.quik.util.Preferences
+import dev.octoshrimpy.quik.util.textColorOnAccent
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.rxkotlin.plusAssign
@@ -56,6 +58,8 @@ class ConversationItemTouchCallback @Inject constructor(
     var adapter: RecyclerView.Adapter<*>? = null
 
     private val backgroundPaint = Paint()
+    private val swipeLabelPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private var swipeLabelColor = 0
     private var rightAction = 0
     private var swipeRightIcon: Bitmap? = null
     private var leftAction = 0
@@ -64,8 +68,17 @@ class ConversationItemTouchCallback @Inject constructor(
     private val iconLength = 24.dpToPx(context)
 
     init {
+        swipeLabelPaint.textSize = TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_SP,
+            13f,
+            context.resources.displayMetrics,
+        )
         disposables += colors.themeObservable()
-                .doOnNext { theme -> backgroundPaint.color = theme.theme }
+                .doOnNext { theme ->
+                    backgroundPaint.color = theme.theme
+                    swipeLabelColor = textColorOnAccent(colors.accentColor())
+                    swipeLabelPaint.color = swipeLabelColor
+                }
                 .subscribeOn(Schedulers.io())
                 .subscribe()
 
@@ -114,6 +127,7 @@ class ConversationItemTouchCallback @Inject constructor(
                         val dstTop = itemView.top + (itemView.bottom - itemView.top - icon.height) / 2
                         val dst = Rect(iconLength, dstTop, iconLength + src.width(), dstTop + src.height())
                         c.drawBitmap(icon, src, dst, null)
+                        drawSwipeLabel(c, rightAction, iconLength + dst.width() + iconLength / 2, dstTop, dst.height())
                     }
                 }
             } else if (dX < 0) {
@@ -128,6 +142,8 @@ class ConversationItemTouchCallback @Inject constructor(
                         val dst = Rect(itemView.right - iconLength - src.width(), dstTop,
                                 itemView.right - iconLength, dstTop + src.height())
                         c.drawBitmap(icon, src, dst, null)
+                        val labelX = dst.left - iconLength / 2
+                        drawSwipeLabel(c, leftAction, labelX, dstTop, dst.height(), alignEnd = true)
                     }
                 }
             }
@@ -144,6 +160,21 @@ class ConversationItemTouchCallback @Inject constructor(
         if (action != Preferences.SWIPE_ACTION_ARCHIVE) {
             adapter?.notifyItemChanged(viewHolder.adapterPosition)
         }
+    }
+
+    private fun drawSwipeLabel(
+        canvas: Canvas,
+        action: Int,
+        anchorX: Int,
+        top: Int,
+        height: Int,
+        alignEnd: Boolean = false,
+    ) {
+        val label = SwipeActionLabels.labelForAction(context, action) ?: return
+        val textWidth = swipeLabelPaint.measureText(label)
+        val x = if (alignEnd) anchorX - textWidth else anchorX.toFloat()
+        val y = top + height / 2f - (swipeLabelPaint.descent() + swipeLabelPaint.ascent()) / 2f
+        canvas.drawText(label, x, y, swipeLabelPaint)
     }
 
     private fun iconForAction(action: Int, tint: Int): Bitmap? {

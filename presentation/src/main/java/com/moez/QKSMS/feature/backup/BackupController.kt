@@ -41,6 +41,7 @@ import dev.octoshrimpy.quik.common.util.extensions.setPositiveButton
 import dev.octoshrimpy.quik.common.util.extensions.setShowing
 import dev.octoshrimpy.quik.common.util.extensions.setTint
 import androidx.core.content.ContextCompat
+import androidx.core.widget.TextViewCompat
 import dev.octoshrimpy.quik.common.util.extensions.resolveThemeColor
 import dev.octoshrimpy.quik.common.widget.PreferenceView
 import dev.octoshrimpy.quik.injection.appComponent
@@ -167,6 +168,7 @@ class BackupController : QkController<BackupControllerBinding, BackupView, Backu
                 binding.progressIcon.setImageResource(R.drawable.qd_upload)
                 binding.progressTitle.setText(R.string.backup_failed_title)
                 binding.progressSummary.text = state.backupProgress.getLabel(activity!!)
+                TextViewCompat.setTextAppearance(binding.progressSummary, R.style.TextSecondary)
                 binding.progressSummary.isVisible = binding.progressSummary.text.isNotEmpty()
                 binding.progressCancel.isVisible = false
                 binding.progressBar.isVisible = false
@@ -199,6 +201,7 @@ class BackupController : QkController<BackupControllerBinding, BackupView, Backu
                         act.resolveThemeColor(android.R.attr.textColorPrimary)
                     )
                 }
+                TextViewCompat.setTextAppearance(binding.progressSummary, R.style.TextStamp)
                 binding.progressTitle.setText(R.string.backup_backing_up)
                 binding.progressSummary.text = state.backupProgress.getLabel(activity!!)
                 binding.progressSummary.isVisible = binding.progressSummary.text.isNotEmpty()
@@ -216,6 +219,7 @@ class BackupController : QkController<BackupControllerBinding, BackupView, Backu
             state.restoreProgress.running -> {
                 binding.progressActions.isVisible = false
                 binding.progressIcon.setImageResource(R.drawable.qd_download)
+                TextViewCompat.setTextAppearance(binding.progressSummary, R.style.TextStamp)
                 binding.progressTitle.setText(R.string.backup_restoring)
                 binding.progressSummary.text = state.restoreProgress.getLabel(activity!!)
                 binding.progressSummary.isVisible = binding.progressSummary.text.isNotEmpty()
@@ -232,6 +236,7 @@ class BackupController : QkController<BackupControllerBinding, BackupView, Backu
 
             state.backupProgress is BackupRepository.Progress.Finished ||
                 state.restoreProgress is BackupRepository.Progress.Finished -> {
+                TextViewCompat.setTextAppearance(binding.progressSummary, R.style.TextStamp)
                 val isRestore = state.restoreProgress is BackupRepository.Progress.Finished
                 binding.progressIcon.setImageResource(
                     if (isRestore) R.drawable.qd_download else R.drawable.qd_upload

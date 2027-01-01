@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.core.widget.TextViewCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.gridlayout.widget.GridLayout
 import androidx.recyclerview.widget.RecyclerView
@@ -576,8 +577,10 @@ object QuickdotUiScreenshotMoreScenes {
             setText(R.string.backup_failed_title)
             setTextColor(accent)
         }
-        root.findViewById<TextView>(R.id.progressSummary).text =
-            activity.getString(R.string.backup_progress_failed)
+        root.findViewById<TextView>(R.id.progressSummary).apply {
+            text = activity.getString(R.string.backup_progress_failed)
+            TextViewCompat.setTextAppearance(this, R.style.TextSecondary)
+        }
         root.findViewById<View>(R.id.progressBar).isVisible = false
         root.findViewById<View>(R.id.progressActions).isVisible = true
         root.findViewById<View>(R.id.fab).isVisible = false

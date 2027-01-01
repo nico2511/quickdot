@@ -131,6 +131,11 @@ class PlayProBillingClient @Inject constructor(
             queryPurchases()
             return
         }
+        if (PlayProBillingResponses.shouldShowPurchaseIncompleteToast(result.responseCode)) {
+            toast(R.string.settings_pro_purchase_incomplete)
+            queryPurchases()
+            return
+        }
         // This callback lists the purchases that just changed, not the full
         // inventory. Revoking from it would lock a paying user. Grant a
         // PURCHASED row, ignore PENDING, then query the full in-app list.

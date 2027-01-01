@@ -53,12 +53,38 @@
             android:textColor="?android:attr/textColorTertiary" />
 
         <dev.octoshrimpy.quik.common.widget.QkTextView
+            android:id="@+id/emptyTitle"
             style="@style/TextSecondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:gravity="center"
             android:text="@string/blocked_numbers_empty" />
+
+        <dev.octoshrimpy.quik.common.widget.QkTextView
+            android:id="@+id/emptyHelp"
+            style="@style/TextSecondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="@string/blocked_numbers_empty_help" />
+
+        <dev.octoshrimpy.quik.common.widget.QkTextView
+            android:id="@+id/emptyAdd"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/square_key"
+            android:backgroundTint="@color/accent"
+            android:gravity="center"
+            android:minWidth="120dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:text="@string/blocked_numbers_empty_add"
+            android:textColor="@color/white"
+            app:textFont="body"
+            app:textSize="secondary" />
 
     </LinearLayout>
 

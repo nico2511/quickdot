@@ -121,14 +121,33 @@
             android:paddingBottom="16dp"
             app:layout_constraintBottom_toTopOf="@id/bottom">
 
-            <dev.octoshrimpy.quik.common.widget.QkEditText
-                android:id="@+id/toolbarSearch"
-                style="@style/SearchPill"
+            <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="48dp"
-                android:layout_weight="1"
-                android:focusable="true"
-                android:nextFocusRight="@id/compose" />
+                android:layout_weight="1">
+
+                <dev.octoshrimpy.quik.common.widget.QkEditText
+                    android:id="@+id/toolbarSearch"
+                    style="@style/SearchPill"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:focusable="true"
+                    android:nextFocusRight="@id/compose" />
+
+                <ImageView
+                    android:id="@+id/searchClear"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="center_vertical|end"
+                    android:layout_marginEnd="4dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/contacts_clear"
+                    android:padding="12dp"
+                    android:src="@drawable/qd_clear"
+                    android:visibility="gone"
+                    app:tint="?android:attr/textColorSecondary"
+                    tools:visibility="visible" />
+            </FrameLayout>
 
             <ImageView
                 android:id="@+id/compose"

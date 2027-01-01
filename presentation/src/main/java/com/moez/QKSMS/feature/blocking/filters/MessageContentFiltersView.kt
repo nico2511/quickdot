@@ -25,9 +25,13 @@ import io.reactivex.Observable
 interface MessageContentFiltersView : QkViewContract<MessageContentFiltersState> {
 
     fun removeFilter(): Observable<Long>
+    fun editFilter(): Observable<Long>
     fun addFilter(): Observable<*>
+    fun emptyAddFilter(): Observable<*>
     fun saveFilter(): Observable<MessageContentFilterData>
+    fun updateFilter(): Observable<Pair<Long, MessageContentFilterData>>
 
-    fun showAddDialog()
+    fun showFilterDialog(filterId: Long?, existing: MessageContentFilterData?)
+    fun showUndoSnackbar(onUndo: () -> Unit)
 
 }

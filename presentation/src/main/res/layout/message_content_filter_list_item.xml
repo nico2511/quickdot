@@ -40,29 +40,20 @@
         android:textDirection="ltr"
         tools:text="value" />
 
-    <ImageView
-        android:id="@+id/caseIcon"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:padding="12dp"
-        android:src="@drawable/qd_size"
-        app:tint="?android:attr/textColorSecondary" />
-
-    <ImageView
-        android:id="@+id/regexIcon"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:padding="12dp"
-        android:src="@drawable/qd_regex"
-        app:tint="?android:attr/textColorSecondary" />
-
-    <ImageView
-        android:id="@+id/contactsIcon"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:padding="12dp"
-        android:src="@drawable/qd_person"
-        app:tint="?android:attr/textColorSecondary" />
+    <dev.octoshrimpy.quik.common.widget.QkTextView
+        android:id="@+id/optionsLine"
+        style="@style/TextSecondary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:maxWidth="180dp"
+        android:paddingEnd="8dp"
+        android:textAlignment="viewEnd"
+        android:visibility="gone"
+        app:textFont="body"
+        app:textSize="tertiary"
+        tools:text="Regular expression · Contacts included"
+        tools:visibility="visible" />
 
     <ImageView
         android:id="@+id/removeFilter"

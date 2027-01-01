@@ -19,8 +19,8 @@
 package dev.octoshrimpy.quik.feature.blocking.filters
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.base.QkRealmAdapter
 import dev.octoshrimpy.quik.common.base.QkBindingViewHolder
@@ -32,10 +32,15 @@ import dev.octoshrimpy.quik.databinding.MessageContentFilterListItemBinding
 class MessageContentFiltersAdapter : QkRealmAdapter<MessageContentFilter, QkBindingViewHolder<MessageContentFilterListItemBinding>>() {
 
     val removeMessageContentFilter: Subject<Long> = PublishSubject.create()
+    val editMessageContentFilter: Subject<Long> = PublishSubject.create()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): QkBindingViewHolder<MessageContentFilterListItemBinding> {
         val binding = MessageContentFilterListItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return QkBindingViewHolder(binding).apply {
+            binding.root.setOnClickListener {
+                val filter = getItem(adapterPosition) ?: return@setOnClickListener
+                editMessageContentFilter.onNext(filter.id)
+            }
             binding.removeFilter.setOnClickListener {
                 val filter = getItem(adapterPosition) ?: return@setOnClickListener
                 removeMessageContentFilter.onNext(filter.id)
@@ -45,10 +50,10 @@ class MessageContentFiltersAdapter : QkRealmAdapter<MessageContentFilter, QkBind
 
     override fun onBindViewHolder(holder: QkBindingViewHolder<MessageContentFilterListItemBinding>, position: Int) {
         val item = getItem(position)!!
-        holder.binding.caseIcon.visibility = if (item.caseSensitive) View.VISIBLE else View.GONE
-        holder.binding.regexIcon.visibility = if (item.isRegex) View.VISIBLE else View.GONE
-        holder.binding.contactsIcon.visibility = if (item.includeContacts) View.VISIBLE else View.GONE
         holder.binding.filter.text = item.value
+        val summary = MessageContentFilterOptionLabels.summarize(holder.binding.root.context, item)
+        holder.binding.optionsLine.text = summary
+        holder.binding.optionsLine.isVisible = summary != null
     }
 
 }

@@ -25,8 +25,10 @@ interface BlockedNumbersView : QkViewContract<BlockedNumbersState> {
 
     fun unblockAddress(): Observable<Long>
     fun addAddress(): Observable<*>
+    fun emptyAddAddress(): Observable<*>
     fun saveAddress(): Observable<String>
 
     fun showAddDialog()
+    fun showUndoSnackbar(onUndo: () -> Unit)
 
 }

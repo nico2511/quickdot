@@ -79,6 +79,11 @@ class ThemePickerPresenter @Inject constructor(
                 .autoDisposable(view.scope())
                 .subscribe { input -> onHexInput(view, input) }
 
+        view.hexInputCommitted()
+                .observeOn(AndroidSchedulers.mainThread())
+                .autoDisposable(view.scope())
+                .subscribe { input -> onHexCommitted(view, input) }
+
         view.resetAccentClicks()
                 .autoDisposable(view.scope())
                 .subscribe { resetConversationAccent(view) }
@@ -119,6 +124,7 @@ class ThemePickerPresenter @Inject constructor(
         if (isHexAccentLocked(proBillingHook.enforcementEnabled, proBillingHook.isUnlocked())) {
             return
         }
+        view.setHexInputError(false)
         val parsed = parseAccentHex(input)
         if (parsed == null) {
             if (input.isEmpty()) {
@@ -135,6 +141,18 @@ class ThemePickerPresenter @Inject constructor(
         if (input.length == 6) {
             apply(view, snapped)
         }
+    }
+
+    private fun onHexCommitted(view: ThemePickerView, input: String) {
+        if (isHexAccentLocked(proBillingHook.enforcementEnabled, proBillingHook.isUnlocked())) {
+            return
+        }
+        val trimmed = input.trim()
+        if (trimmed.isEmpty()) {
+            view.setHexInputError(false)
+            return
+        }
+        view.setHexInputError(ThemePickerHexValidation.shouldShowIncompleteError(trimmed))
     }
 
     private fun apply(view: ThemePickerView, color: Int) {

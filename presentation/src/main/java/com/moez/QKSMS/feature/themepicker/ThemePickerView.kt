@@ -13,6 +13,8 @@ interface ThemePickerView : QkViewContract<ThemePickerState> {
 
     fun hexInputChanges(): Observable<String>
 
+    fun hexInputCommitted(): Observable<String>
+
     fun hexPickerClicks(): Observable<*>
 
     fun lockedAccentClicks(): Observable<Int>
@@ -22,6 +24,8 @@ interface ThemePickerView : QkViewContract<ThemePickerState> {
     fun setHexField(hexBody: String?, selected: Boolean)
 
     fun setHexPreview(color: Int, showContrastWarning: Boolean)
+
+    fun setHexInputError(show: Boolean)
 
     fun setAccentLocks(showLocks: Boolean)
 

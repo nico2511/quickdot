@@ -27,6 +27,7 @@ import com.uber.autodispose.autoDisposable
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.base.QkController
 import dev.octoshrimpy.quik.common.util.Colors
+import dev.octoshrimpy.quik.common.util.UndoSnackbar
 import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 import dev.octoshrimpy.quik.common.util.extensions.setTint
 import dev.octoshrimpy.quik.common.widget.PreferenceView
@@ -48,6 +49,7 @@ class MessageContentFiltersController : QkController<MessageContentFiltersContro
 
     private val adapter = MessageContentFiltersAdapter()
     private val saveFilterSubject: Subject<MessageContentFilterData> = PublishSubject.create()
+    private val updateFilterSubject: Subject<Pair<Long, MessageContentFilterData>> = PublishSubject.create()
 
     init {
         appComponent.inject(this)
@@ -77,11 +79,21 @@ class MessageContentFiltersController : QkController<MessageContentFiltersContro
     }
 
     override fun removeFilter(): Observable<Long> = adapter.removeMessageContentFilter
+    override fun editFilter(): Observable<Long> = adapter.editMessageContentFilter
     override fun addFilter(): Observable<*> = binding.add.clicks()
+    override fun emptyAddFilter(): Observable<*> = binding.emptyAdd.clicks()
     override fun saveFilter(): Observable<MessageContentFilterData> = saveFilterSubject
+    override fun updateFilter(): Observable<Pair<Long, MessageContentFilterData>> = updateFilterSubject
 
-    override fun showAddDialog() {
+    override fun showFilterDialog(filterId: Long?, existing: MessageContentFilterData?) {
         val layout = MessageContentFiltersAddDialogBinding.inflate(LayoutInflater.from(activity))
+        if (existing != null) {
+            layout.input.setText(existing.value)
+            layout.caseSensitivity.checkbox?.isChecked = existing.caseSensitive
+            layout.regexp.checkbox?.isChecked = existing.isRegex
+            layout.contacts.checkbox?.isChecked = existing.includeContacts
+            layout.caseSensitivity.isEnabled = !existing.isRegex
+        }
 
         (0 until layout.addDialog.childCount)
             .map { index -> layout.addDialog.getChildAt(index) }
@@ -97,35 +109,54 @@ class MessageContentFiltersController : QkController<MessageContentFiltersContro
 
         val dialog = AlertDialog.Builder(activity!!)
                 .setView(layout.root)
-                .setPositiveButton(R.string.message_content_filters_dialog_create, null)
+                .setPositiveButton(
+                    if (filterId == null) R.string.message_content_filters_dialog_create
+                    else R.string.message_content_filters_dialog_save,
+                    null,
+                )
                 .setNegativeButton(R.string.button_cancel) { _, _ -> }
                 .show()
 
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener { saveFilterIfValid(layout, dialog) }
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            if (saveFilterIfValid(layout, filterId)) {
+                dialog.dismiss()
+            }
+        }
     }
 
-    private fun saveFilterIfValid(layout: MessageContentFiltersAddDialogBinding, dialog: AlertDialog) {
+    override fun showUndoSnackbar(onUndo: () -> Unit) {
+        UndoSnackbar.show(binding.root, colors.theme().theme, R.string.toast_content_filter_removed, onUndo)
+    }
+
+    private fun saveFilterIfValid(layout: MessageContentFiltersAddDialogBinding, filterId: Long?): Boolean {
         val regexChecked = layout.regexp.checkbox?.isChecked ?: false
         val text = layout.input.text.toString().trim()
         when {
-            text.isBlank() -> layout.input.error = activity!!.getString(
-                R.string.message_content_filters_dialog_error_empty)
+            text.isBlank() -> {
+                layout.input.error = activity!!.getString(
+                    R.string.message_content_filters_dialog_error_empty)
+                return false
+            }
 
-            // Check if regex is valid. We must use tryOrNull or otherwise risk leaking PII
-            regexChecked && tryOrNull(logOnError = false) { Regex(text) } == null ->
+            regexChecked && tryOrNull(logOnError = false) { Regex(text) } == null -> {
                 layout.input.error = activity!!.getString(
                     R.string.message_content_filters_dialog_error_invalid_regex)
+                return false
+            }
 
             else -> {
-                saveFilterSubject.onNext(
-                    MessageContentFilterData(
-                        text,
-                        (layout.caseSensitivity.checkbox?.isChecked == true) && !regexChecked,
-                        regexChecked,
-                        layout.contacts.checkbox?.isChecked == true
-                    )
+                val data = MessageContentFilterData(
+                    text,
+                    (layout.caseSensitivity.checkbox?.isChecked == true) && !regexChecked,
+                    regexChecked,
+                    layout.contacts.checkbox?.isChecked == true,
                 )
-                dialog.dismiss()
+                if (filterId != null) {
+                    updateFilterSubject.onNext(filterId to data)
+                } else {
+                    saveFilterSubject.onNext(data)
+                }
+                return true
             }
         }
     }

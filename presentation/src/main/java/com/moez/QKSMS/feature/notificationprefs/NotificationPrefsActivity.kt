@@ -19,11 +19,13 @@
 package dev.octoshrimpy.quik.feature.notificationprefs
 
 import android.app.Activity
+import android.app.NotificationManager
 import android.content.Intent
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelProviders
@@ -38,6 +40,7 @@ import dev.octoshrimpy.quik.common.util.extensions.animateLayoutChanges
 import dev.octoshrimpy.quik.common.util.extensions.setVisible
 import dev.octoshrimpy.quik.common.widget.PreferenceView
 import dev.octoshrimpy.quik.databinding.NotificationPrefsActivityBinding
+import dev.octoshrimpy.quik.manager.NotificationManager as AppNotificationManager
 import io.reactivex.Observable
 import io.reactivex.subjects.PublishSubject
 import io.reactivex.subjects.Subject
@@ -46,10 +49,13 @@ import javax.inject.Inject
 class NotificationPrefsActivity : QkThemedActivity(), NotificationPrefsView {
 
     private lateinit var binding: NotificationPrefsActivityBinding
+    private val prefsThreadId: Long by lazy { intent.extras?.getLong("threadId") ?: 0L }
+    private var showSystemDisabledBanner = false
 
     @Inject lateinit var previewModeDialog: QkDialog
     @Inject lateinit var actionsDialog: QkDialog
     @Inject lateinit var viewModelFactory: ViewModelProvider.Factory
+    @Inject lateinit var notificationManager: AppNotificationManager
 
     override val preferenceClickIntent: Subject<PreferenceView> = PublishSubject.create()
     override val previewModeSelectedIntent by lazy { previewModeDialog.adapter.menuItemClicks }
@@ -92,7 +98,31 @@ class NotificationPrefsActivity : QkThemedActivity(), NotificationPrefsView {
                 .subscribe(preferenceClickIntent)
     }
 
+    override fun onResume() {
+        super.onResume()
+        refreshSystemNotificationBanner()
+    }
+
+    private fun refreshSystemNotificationBanner() {
+        showSystemDisabledBanner = notificationsDisabledInAndroid()
+        binding.systemDisabledBanner.isVisible = showSystemDisabledBanner
+    }
+
+    private fun notificationsDisabledInAndroid(): Boolean {
+        val compat = NotificationManagerCompat.from(this)
+        if (!compat.areNotificationsEnabled()) return true
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channelId = notificationManager.buildNotificationChannelId(prefsThreadId)
+            val channel = getSystemService(NotificationManager::class.java).getNotificationChannel(channelId)
+            if (channel != null && channel.importance == NotificationManager.IMPORTANCE_NONE) {
+                return true
+            }
+        }
+        return false
+    }
+
     override fun render(state: NotificationPrefsState) {
+        binding.systemDisabledBanner.isVisible = showSystemDisabledBanner
         if (state.threadId != 0L) {
             title = state.conversationTitle
         }

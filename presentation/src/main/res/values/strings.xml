@@ -397,6 +397,7 @@
     <string name="accent_graphite">Graphite</string>
     <string name="accent_stone">Stone</string>
     <string name="theme_hex_contrast_warning">Low contrast on this background. Text on the accent may be hard to read.</string>
+    <string name="theme_hex_incomplete_error">Enter 6 characters, for example D71921</string>
     <string name="theme_hex_locked_cd">Custom hex colour (Quickdot Pro)</string>
     <string name="theme_accent_locked_cd">Accent colour (Quickdot Pro)</string>
     <string name="theme_section_preview">Preview</string>
@@ -430,6 +431,7 @@
     <string name="settings_pro_nothing_to_restore">No purchase to restore.</string>
     <string name="settings_pro_restore_offline">Could not reach Play. The saved unlock is unchanged.</string>
     <string name="settings_pro_product_missing">Quickdot Pro is not available from Play yet.</string>
+    <string name="settings_pro_purchase_incomplete">Purchase not completed. Try again or use Restore if you already paid.</string>
     <string name="pro_recap_title">Quickdot Pro</string>
     <string name="pro_recap_features_title">With Pro</string>
     <string name="pro_recap_foss_title">Everything is included</string>
@@ -456,7 +458,9 @@
     <string name="settings_system_show_stt_title">Show the speech-to-text button</string>
     <string name="settings_auto_emoji_title">Automatic emoji</string>
     <string name="settings_notifications_title">Notifications</string>
+    <string name="settings_notifications_o_title">Sound, vibration &amp; Android settings</string>
     <string name="settings_notifications_o_summary">Tap to customize</string>
+    <string name="notification_prefs_system_disabled">Notifications are turned off in Android. Turn them on to get message alerts.</string>
     <string name="settings_notification_actions_title">Actions</string>
     <string name="settings_notification_action_1">Button 1</string>
     <string name="settings_notification_action_2">Button 2</string>
@@ -547,16 +551,28 @@
     <string name="blocking_manager_copy_summary">Continue to %s and copy over your existing blocked numbers</string>
 
     <string name="blocked_numbers_title">Blocked numbers</string>
-    <string name="blocked_numbers_empty">Your blocked numbers will appear here</string>
+    <string name="blocked_numbers_empty">No blocked numbers yet</string>
+    <string name="blocked_numbers_empty_help">Block a number to stop messages from it.</string>
+    <string name="blocked_numbers_empty_add">Block number</string>
+    <string name="blocked_numbers_dialog_error_empty">Enter a phone number</string>
+    <string name="toast_blocked_number_removed">Number unblocked</string>
     <string name="blocked_numbers_add_cd">Block a new number</string>
     <string name="blocked_numbers_dialog_title">Block texts from</string>
     <string name="blocked_numbers_dialog_hint">Phone number</string>
     <string name="blocked_numbers_dialog_block">Block</string>
 
     <string name="message_content_filters_title">Message content filters</string>
-    <string name="message_content_filters_empty">Your message content filters will appear here</string>
+    <string name="message_content_filters_empty">No content filters yet</string>
+    <string name="message_content_filters_empty_help">Add a word to block messages that contain it.</string>
+    <string name="message_content_filters_empty_add">Add filter</string>
     <string name="message_content_filters_add_cd">Create a new filter</string>
-    <string name="message_content_filters_dialog_title">Drop messages matching</string>
+    <string name="message_content_filters_dialog_title">Block messages containing</string>
+    <string name="message_content_filters_dialog_save">Save</string>
+    <string name="message_content_filter_option_case">Case sensitive</string>
+    <string name="message_content_filter_option_regex">Regular expression</string>
+    <string name="message_content_filter_option_contacts">Contacts included</string>
+    <string name="message_content_filter_options_separator"> · </string>
+    <string name="toast_content_filter_removed">Filter removed</string>
     <string name="message_content_filters_dialog_hint">Word, phrase or regular expression</string>
     <string name="message_content_filters_dialog_case_switch">Case sensitive</string>
     <string name="message_content_filters_dialog_regex_switch">Regular expression</string>

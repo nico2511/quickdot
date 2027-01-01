@@ -21,7 +21,11 @@ package dev.octoshrimpy.quik.feature.blocking.filters
 import com.uber.autodispose.android.lifecycle.scope
 import com.uber.autodispose.autoDisposable
 import dev.octoshrimpy.quik.common.base.QkPresenter
+import dev.octoshrimpy.quik.model.MessageContentFilterData
+import dev.octoshrimpy.quik.extensions.mapNotNull
 import dev.octoshrimpy.quik.repository.MessageContentFilterRepository
+import io.reactivex.Observable
+import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import javax.inject.Inject
 
@@ -35,21 +39,61 @@ class MessageContentFiltersPresenter @Inject constructor(
         super.bindIntents(view)
 
         view.removeFilter()
+            .observeOn(AndroidSchedulers.mainThread())
+            .map { id ->
+                val existing = filterRepo.getMessageContentFilter(id) ?: return@map null
+                val snapshot = MessageContentFilterData(
+                    existing.value,
+                    existing.caseSensitive,
+                    existing.isRegex,
+                    existing.includeContacts,
+                )
+                id to snapshot
+            }
+            .filter { it != null }
+            .map { checkNotNull(it) }
             .observeOn(Schedulers.io())
-            .doOnNext(filterRepo::removeFilter)
-            .subscribeOn(Schedulers.io())
+            .doOnNext { (id, _) -> filterRepo.removeFilter(id) }
+            .observeOn(AndroidSchedulers.mainThread())
             .autoDisposable(view.scope())
-            .subscribe()
+            .subscribe { (_, snapshot) ->
+                view.showUndoSnackbar {
+                    filterRepo.createFilter(snapshot)
+                }
+            }
 
-        view.addFilter()
+        view.editFilter()
+            .observeOn(AndroidSchedulers.mainThread())
+            .mapNotNull { id ->
+                val filter = filterRepo.getMessageContentFilter(id) ?: return@mapNotNull null
+                id to MessageContentFilterData(
+                    filter.value,
+                    filter.caseSensitive,
+                    filter.isRegex,
+                    filter.includeContacts,
+                )
+            }
             .autoDisposable(view.scope())
-            .subscribe { view.showAddDialog() }
+            .subscribe { (id, data) -> view.showFilterDialog(id, data) }
+
+        Observable.merge(
+            view.addFilter().map { },
+            view.emptyAddFilter().map { },
+        )
+            .autoDisposable(view.scope())
+            .subscribe { view.showFilterDialog(null, null) }
 
         view.saveFilter()
             .observeOn(Schedulers.io())
             .subscribeOn(Schedulers.io())
             .autoDisposable(view.scope())
             .subscribe { filterData -> filterRepo.createFilter(filterData) }
+
+        view.updateFilter()
+            .observeOn(Schedulers.io())
+            .subscribeOn(Schedulers.io())
+            .autoDisposable(view.scope())
+            .subscribe { (id, filterData) -> filterRepo.updateFilter(id, filterData) }
     }
 
 }

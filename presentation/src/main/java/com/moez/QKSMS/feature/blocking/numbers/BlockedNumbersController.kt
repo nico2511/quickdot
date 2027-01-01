@@ -26,6 +26,7 @@ import com.jakewharton.rxbinding2.view.clicks
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.base.QkController
 import dev.octoshrimpy.quik.common.util.Colors
+import dev.octoshrimpy.quik.common.util.UndoSnackbar
 import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 import dev.octoshrimpy.quik.common.util.extensions.setTint
 import dev.octoshrimpy.quik.injection.appComponent
@@ -76,6 +77,7 @@ class BlockedNumbersController : QkController<BlockedNumbersControllerBinding, B
 
     override fun unblockAddress(): Observable<Long> = adapter.unblockAddress
     override fun addAddress(): Observable<*> = binding.add.clicks()
+    override fun emptyAddAddress(): Observable<*> = binding.emptyAdd.clicks()
     override fun saveAddress(): Observable<String> = saveAddressSubject
 
     override fun showAddDialog() {
@@ -83,12 +85,24 @@ class BlockedNumbersController : QkController<BlockedNumbersControllerBinding, B
         val textWatcher = BlockedNumberTextWatcher(layout.input, phoneNumberUtils)
         val dialog = AlertDialog.Builder(activity!!)
                 .setView(layout.root)
-                .setPositiveButton(R.string.blocked_numbers_dialog_block) { _, _ ->
-                    saveAddressSubject.onNext(layout.input.text.toString())
-                }
+                .setPositiveButton(R.string.blocked_numbers_dialog_block, null)
                 .setNegativeButton(R.string.button_cancel) { _, _ -> }
                 .setOnDismissListener { textWatcher.dispose() }
-        dialog.show()
+                .show()
+
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val address = layout.input.text.toString().trim()
+            if (BlockedNumberDialogValidation.isBlank(address)) {
+                layout.input.error = activity!!.getString(R.string.blocked_numbers_dialog_error_empty)
+            } else {
+                saveAddressSubject.onNext(address)
+                dialog.dismiss()
+            }
+        }
+    }
+
+    override fun showUndoSnackbar(onUndo: () -> Unit) {
+        UndoSnackbar.show(binding.root, colors.theme().theme, R.string.toast_blocked_number_removed, onUndo)
     }
 
 }

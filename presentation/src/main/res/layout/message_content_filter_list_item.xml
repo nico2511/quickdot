@@ -23,57 +23,52 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
-    android:gravity="center_vertical"
-    android:minHeight="56dp"
-    android:orientation="horizontal"
-    android:paddingTop="4dp"
-    android:paddingBottom="4dp">
+    android:orientation="vertical"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="40dp"
+        android:orientation="horizontal">
+
+        <dev.octoshrimpy.quik.common.widget.QkTextView
+            android:id="@+id/filter"
+            style="@style/TextPrimary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingStart="24dp"
+            android:paddingEnd="8dp"
+            android:textDirection="ltr"
+            tools:text="Pharmacie" />
+
+        <ImageView
+            android:id="@+id/removeFilter"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:contentDescription="@string/message_content_filter_remove_cd"
+            android:padding="12dp"
+            android:src="@drawable/qd_clear"
+            app:tint="?android:attr/textColorSecondary" />
+
+    </LinearLayout>
 
     <dev.octoshrimpy.quik.common.widget.QkTextView
-        android:id="@+id/filter"
-        style="@style/TextPrimary"
-        android:layout_width="0dp"
+        android:id="@+id/optionsLine"
+        style="@style/TextSecondary"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
         android:paddingStart="24dp"
-        android:paddingEnd="4dp"
-        android:textDirection="ltr"
-        tools:text="value" />
-
-    <ImageView
-        android:id="@+id/caseIcon"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:padding="12dp"
-        android:src="@drawable/qd_size"
-        app:tint="?android:attr/textColorSecondary" />
-
-    <ImageView
-        android:id="@+id/regexIcon"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:padding="12dp"
-        android:src="@drawable/qd_regex"
-        app:tint="?android:attr/textColorSecondary" />
-
-    <ImageView
-        android:id="@+id/contactsIcon"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:padding="12dp"
-        android:src="@drawable/qd_person"
-        app:tint="?android:attr/textColorSecondary" />
-
-    <ImageView
-        android:id="@+id/removeFilter"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginEnd="8dp"
-        android:background="?android:attr/selectableItemBackground"
-        android:contentDescription="@string/message_content_filter_remove_cd"
-        android:padding="12dp"
-        android:src="@drawable/qd_clear"
-        app:tint="?android:attr/textColorSecondary" />
+        android:paddingEnd="64dp"
+        android:visibility="gone"
+        app:textFont="body"
+        app:textSize="tertiary"
+        tools:text="Regular expression · Contacts included"
+        tools:visibility="visible" />
 
 </LinearLayout>

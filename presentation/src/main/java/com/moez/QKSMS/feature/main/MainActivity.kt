@@ -96,6 +96,7 @@ class MainActivity : QkThemedActivity(), MainView {
     override val onNewIntentIntent: Subject<Intent> = PublishSubject.create()
     override val activityResumedIntent: Subject<Boolean> = PublishSubject.create()
     override val queryChangedIntent by lazy { binding.toolbarSearch.textChanges() }
+    override val queryClearedIntent by lazy { binding.searchClear.clicks() }
     override val composeIntent by lazy { binding.compose.clicks() }
     override val drawerToggledIntent: Observable<Boolean> by lazy {
         binding.drawerLayout.drawerOpen(Gravity.START)
@@ -292,6 +293,7 @@ class MainActivity : QkThemedActivity(), MainView {
         }
         val showSearch = (state.page is Inbox && selectedConversations == 0) || state.page is Searching
         binding.toolbarSearch.setVisible(showSearch)
+        binding.searchClear.isVisible = showSearch && binding.toolbarSearch.text?.length ?: 0 > 1
         binding.screenTitle.setVisible(selectedConversations == 0)
         binding.toolbarTitle.setVisible(selectedConversations > 0)
         binding.emptyMark.setVisible(state.page !is Searching)

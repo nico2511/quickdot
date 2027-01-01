@@ -288,6 +288,10 @@ class MainViewModel @Inject constructor(
                 .autoDisposable(view.scope())
                 .subscribe { data -> newState { copy(page = Searching(loading = false, data = data)) } }
 
+        view.queryClearedIntent
+                .autoDisposable(view.scope())
+                .subscribe { view.clearSearch() }
+
         view.activityResumedIntent
                 .filter { resumed -> !resumed }
                 .switchMap {

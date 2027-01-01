@@ -291,6 +291,8 @@
     <string name="settings_system_show_stt_title">Afficher le bouton de saisie vocale</string>
     <string name="settings_auto_emoji_title">Émoticône automatique</string>
     <string name="settings_notifications_title">Notifications</string>
+    <string name="settings_notifications_o_title">Son, vibration et réglages Android</string>
+    <string name="notification_prefs_system_disabled">Les notifications sont désactivées dans Android. Activez-les pour être alerté des messages.</string>
     <string name="settings_notifications_o_summary">Appuyer pour personnaliser</string>
     <string name="settings_notification_actions_title">Actions</string>
     <string name="settings_notification_action_1">Bouton 1</string>
@@ -393,7 +395,11 @@
     <string name="blocking_manager_copy_title">Copier les numéros bloqués</string>
     <string name="blocking_manager_copy_summary">Utiliser %s et écraser vos numéros bloqués existants</string>
     <string name="blocked_numbers_title">Numéros bloqués</string>
-    <string name="blocked_numbers_empty">Vos numéros bloqués apparaîtront ici</string>
+    <string name="blocked_numbers_empty">Aucun numéro bloqué</string>
+    <string name="blocked_numbers_empty_help">Ajoutez un numéro pour bloquer ses messages.</string>
+    <string name="blocked_numbers_empty_add">Bloquer un numéro</string>
+    <string name="blocked_numbers_dialog_error_empty">Saisissez un numéro de téléphone</string>
+    <string name="toast_blocked_number_removed">Numéro débloqué</string>
     <string name="blocked_numbers_add_cd">Bloquer un nouveau numéro</string>
     <string name="blocked_numbers_dialog_title">Bloquer les messages de</string>
     <string name="blocked_numbers_dialog_hint">Numéro de téléphone</string>
@@ -471,6 +477,7 @@
     <string name="accent_graphite">Graphite</string>
     <string name="accent_stone">Pierre</string>
     <string name="theme_hex_contrast_warning">Contraste faible sur ce fond. Le texte sur l’accent peut être difficile à lire.</string>
+    <string name="theme_hex_incomplete_error">Saisissez 6 caractères, par exemple D71921</string>
     <string name="theme_hex_locked_cd">Couleur hex personnalisée (Quickdot Pro)</string>
     <string name="theme_accent_locked_cd">Couleur d’accent (Quickdot Pro)</string>
     <string name="theme_section_preview">Aperçu</string>
@@ -505,6 +512,7 @@
     <string name="settings_pro_nothing_to_restore">Aucun achat à restaurer.</string>
     <string name="settings_pro_restore_offline">Impossible de joindre Play. Le déblocage enregistré est inchangé.</string>
     <string name="settings_pro_product_missing">Quickdot Pro n’est pas encore disponible sur Play.</string>
+    <string name="settings_pro_purchase_incomplete">Achat non terminé. Réessayez ou utilisez Restaurer l’achat si vous avez déjà payé.</string>
     <string name="pro_recap_title">Quickdot Pro</string>
     <string name="pro_recap_features_title">Avec Pro</string>
     <string name="pro_recap_foss_title">Tout est inclus</string>
@@ -685,9 +693,17 @@
     <string name="compose_scheduled_view">Messages programmés pour cette conversation</string>
     <string name="scheduled_send_cd">Programmer l\'envoi de ce message</string>
     <string name="message_content_filters_title">Filtres de contenu des messages</string>
-    <string name="message_content_filters_empty">Les filtres de contenu des messages apparaîtront ici</string>
+    <string name="message_content_filters_empty">Aucun filtre de contenu</string>
+    <string name="message_content_filters_empty_help">Ajoutez un mot pour bloquer les messages qui le contiennent.</string>
+    <string name="message_content_filters_empty_add">Ajouter un filtre</string>
     <string name="message_content_filters_add_cd">Créer un nouveau filtre</string>
-    <string name="message_content_filters_dialog_title">Ne pas récupérer les messages contenant</string>
+    <string name="message_content_filters_dialog_title">Bloquer les messages contenant</string>
+    <string name="message_content_filters_dialog_save">Enregistrer</string>
+    <string name="message_content_filter_option_case">Sensible à la casse</string>
+    <string name="message_content_filter_option_regex">Expression régulière</string>
+    <string name="message_content_filter_option_contacts">Contacts inclus</string>
+    <string name="message_content_filter_options_separator">"\u0020·\u0020"</string>
+    <string name="toast_content_filter_removed">Filtre supprimé</string>
     <string name="message_content_filters_dialog_hint">Mot, phrase, expression régulière</string>
     <string name="message_content_filters_dialog_case_switch">Sensible à la casse</string>
     <string name="message_content_filters_dialog_regex_switch">Expression régulière</string>

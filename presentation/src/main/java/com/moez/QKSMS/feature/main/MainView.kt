@@ -28,6 +28,7 @@ interface MainView : QkView<MainState> {
     val onNewIntentIntent: Observable<Intent>
     val activityResumedIntent: Observable<Boolean>
     val queryChangedIntent: Observable<CharSequence>
+    val queryClearedIntent: Observable<*>
     val composeIntent: Observable<Unit>
     val drawerToggledIntent: Observable<Boolean>
     val homeIntent: Observable<*>

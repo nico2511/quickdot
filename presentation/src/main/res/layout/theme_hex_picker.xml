@@ -125,6 +125,18 @@
                 </LinearLayout>
 
                 <dev.octoshrimpy.quik.common.widget.QkTextView
+                    android:id="@+id/hexInputError"
+                    style="@style/TextSecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/theme_hex_incomplete_error"
+                    android:visibility="gone"
+                    app:textFont="body"
+                    app:textSize="tertiary"
+                    tools:visibility="visible" />
+
+                <dev.octoshrimpy.quik.common.widget.QkTextView
                     android:id="@+id/hexContrastWarning"
                     style="@style/TextSecondary"
                     android:layout_width="match_parent"

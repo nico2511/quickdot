@@ -24,6 +24,8 @@ import dev.octoshrimpy.quik.common.base.QkPresenter
 import dev.octoshrimpy.quik.interactor.MarkUnblocked
 import dev.octoshrimpy.quik.repository.BlockingRepository
 import dev.octoshrimpy.quik.repository.ConversationRepository
+import io.reactivex.Observable
+import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import javax.inject.Inject
 
@@ -39,18 +41,31 @@ class BlockedNumbersPresenter @Inject constructor(
         super.bindIntents(view)
 
         view.unblockAddress()
-            .observeOn(Schedulers.io())
-            .doOnNext { id ->
-                blockingRepo.getBlockedNumber(id)?.address
-                    ?.let { address -> conversationRepo.getConversation(listOf(address)) }
-                    ?.let { conversation -> markUnblocked.execute(listOf(conversation.id)) }
+            .observeOn(AndroidSchedulers.mainThread())
+            .map { id ->
+                val blocked = blockingRepo.getBlockedNumber(id) ?: return@map null
+                id to blocked.address
             }
-            .doOnNext(blockingRepo::unblockNumber)
-            .subscribeOn(Schedulers.io())
+            .filter { it != null }
+            .map { checkNotNull(it) }
+            .observeOn(Schedulers.io())
+            .doOnNext { (id, address) ->
+                conversationRepo.getConversation(listOf(address))
+                    ?.let { conversation -> markUnblocked.execute(listOf(conversation.id)) }
+                blockingRepo.unblockNumber(id)
+            }
+            .observeOn(AndroidSchedulers.mainThread())
             .autoDisposable(view.scope())
-            .subscribe()
+            .subscribe { (_, address) ->
+                view.showUndoSnackbar {
+                    blockingRepo.blockNumber(address)
+                }
+            }
 
-        view.addAddress()
+        Observable.merge(
+            view.addAddress().map { },
+            view.emptyAddAddress().map { },
+        )
             .autoDisposable(view.scope())
             .subscribe { view.showAddDialog() }
 

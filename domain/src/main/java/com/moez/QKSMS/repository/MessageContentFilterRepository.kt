@@ -34,4 +34,6 @@ interface MessageContentFilterRepository {
 
     fun removeFilter(id: Long)
 
+    fun updateFilter(id: Long, data: MessageContentFilterData)
+
 }

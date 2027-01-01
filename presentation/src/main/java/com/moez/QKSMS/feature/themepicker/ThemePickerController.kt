@@ -5,6 +5,8 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import com.jakewharton.rxbinding2.view.clicks
+import android.view.inputmethod.EditorInfo
+import com.jakewharton.rxbinding2.widget.editorActions
 import com.jakewharton.rxbinding2.widget.textChanges
 import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.Navigator
@@ -33,6 +35,7 @@ class ThemePickerController(
     private val themeSelected: Subject<Int> = PublishSubject.create()
     private val hsvSelected: Subject<Int> = PublishSubject.create()
     private val lockedAccentClicksSubject: Subject<Int> = PublishSubject.create()
+    private val hexCommittedSubject: Subject<String> = PublishSubject.create()
     private val hexBinding = ThemePickerUiBinder.HexBinding()
     private var hsvBridgeDisposable: Disposable? = null
 
@@ -57,6 +60,11 @@ class ThemePickerController(
         hsvBridgeDisposable = binding.hexPicker.hsvPicker.selectedColor.subscribe { color ->
             if (!hexBinding.suppress) {
                 hsvSelected.onNext(color)
+            }
+        }
+        binding.hexPicker.hexInput.setOnFocusChangeListener { _, hasFocus ->
+            if (!hasFocus) {
+                hexCommittedSubject.onNext(binding.hexPicker.hexInput.text?.toString().orEmpty())
             }
         }
     }
@@ -84,6 +92,13 @@ class ThemePickerController(
         binding.hexPicker.hexInput.textChanges()
             .filter { !hexBinding.suppress }
             .map { it.toString() }
+
+    override fun hexInputCommitted(): Observable<String> = Observable.merge(
+        hexCommittedSubject,
+        binding.hexPicker.hexInput.editorActions()
+            .filter { action -> action == EditorInfo.IME_ACTION_DONE }
+            .map { binding.hexPicker.hexInput.text?.toString().orEmpty() },
+    )
 
     override fun hexPickerClicks(): Observable<*> = Observable.merge(
         binding.hexPicker.hexPreviewFrame.clicks(),
@@ -113,6 +128,10 @@ class ThemePickerController(
 
     override fun setHexPreview(color: Int, showContrastWarning: Boolean) {
         ThemePickerUiBinder.setHexPreview(binding, colors, color, showContrastWarning)
+    }
+
+    override fun setHexInputError(show: Boolean) {
+        binding.hexPicker.hexInputError.isVisible = show
     }
 
     override fun showResetConversationAccent(show: Boolean) {

@@ -37,6 +37,9 @@ import dev.octoshrimpy.quik.common.widget.AvatarView
 import dev.octoshrimpy.quik.common.widget.GroupAvatarView
 import dev.octoshrimpy.quik.common.widget.RadioPreferenceView
 import dev.octoshrimpy.quik.databinding.ComposeActivityBinding
+import dev.octoshrimpy.quik.databinding.ThemePickerControllerBinding
+import dev.octoshrimpy.quik.common.widget.PreferenceView
+import dev.octoshrimpy.quik.feature.blocking.filters.MessageContentFilterOptionLabels
 import dev.octoshrimpy.quik.databinding.ProRecapControllerBinding
 import dev.octoshrimpy.quik.databinding.ProRecapFeatureRowBinding
 import dev.octoshrimpy.quik.databinding.ProRecapPreviewAccentBinding
@@ -720,6 +723,74 @@ object QuickdotUiScreenshotMoreScenes {
                 this.gravity = gravity
             }
         }
+    }
+
+    fun buildMainInboxSearch(activity: Activity): View {
+        val inflater = activity.layoutInflater
+        val drawerHost = inflater.inflate(R.layout.main_activity, null, false) as DrawerLayout
+        val mainRoot = drawerHost.getChildAt(0) as ViewGroup
+        mainRoot.findViewById<View>(R.id.empty).isVisible = false
+        mainRoot.findViewById<View>(R.id.recyclerView).isVisible = false
+        mainRoot.findViewById<android.widget.EditText>(R.id.toolbarSearch).setText("Alex")
+        mainRoot.findViewById<View>(R.id.searchClear)?.isVisible = true
+        val maxH = (UiScreenshotHarness.SCREEN_HEIGHT_PX * 0.42f).toInt()
+        UiScreenshotHarness.clampMaxHeight(mainRoot, UiScreenshotHarness.SCREEN_WIDTH_PX, maxH)
+        return mainRoot
+    }
+
+    fun buildContentFiltersEmpty(activity: Activity): View =
+        UiScreenshotHarness.inflateScrollableScreen(activity, R.layout.message_content_filters_controller)
+
+    fun buildBlockedNumbersEmpty(activity: Activity): View =
+        UiScreenshotHarness.inflateScrollableScreen(activity, R.layout.blocked_numbers_controller)
+
+    fun buildContentFilterRow(activity: Activity): View {
+        val inflater = activity.layoutInflater
+        val wrapper = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(activity.resolveThemeColor(android.R.attr.windowBackground))
+        }
+        val row = inflater.inflate(R.layout.message_content_filter_list_item, wrapper, false)
+        row.findViewById<TextView>(R.id.filter).text = "Pharmacie"
+        val filter = dev.octoshrimpy.quik.model.MessageContentFilter(1L, "Pharmacie", false, true, true)
+        val options = MessageContentFilterOptionLabels.summarize(activity, filter)
+        row.findViewById<TextView>(R.id.optionsLine).apply {
+            text = options
+            isVisible = options != null
+        }
+        wrapper.addView(row)
+        val height = (UiScreenshotHarness.SCREEN_HEIGHT_PX * 0.12f).toInt().coerceAtLeast(280)
+        UiScreenshotHarness.measureExact(wrapper, UiScreenshotHarness.SCREEN_WIDTH_PX, height)
+        return wrapper
+    }
+
+    fun buildNotificationsPrefsUxLot3(activity: Activity): View {
+        val root = buildNotifications(activity)
+        root.findViewById<PreferenceView>(R.id.notificationsO)?.title =
+            activity.getString(R.string.settings_notifications_o_title)
+        root.findViewById<View>(R.id.systemDisabledBanner)?.isVisible = true
+        return root
+    }
+
+    fun buildThemeHexUxLot3(activity: Activity, variant: UiScreenshotHarness.ThemeVariant): View {
+        val root = QuickdotUiScreenshotScenes.buildThemePicker(activity, variant)
+        val binding = ThemePickerControllerBinding.bind(root)
+        binding.hexPicker.hexInput.setText("D719")
+        binding.hexPicker.hexInputError.isVisible = true
+        return root
+    }
+
+    fun buildContentFilterDialog(activity: Activity): View {
+        val column = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(activity.resolveThemeColor(android.R.attr.windowBackground))
+        }
+        val dialog = activity.layoutInflater.inflate(R.layout.message_content_filters_add_dialog, column, false)
+        dialog.findViewById<android.widget.EditText>(R.id.input).setText("spam")
+        column.addView(dialog)
+        val height = (UiScreenshotHarness.SCREEN_HEIGHT_PX * 0.55f).toInt()
+        UiScreenshotHarness.measureExact(column, UiScreenshotHarness.SCREEN_WIDTH_PX, height)
+        return column
     }
 
 }

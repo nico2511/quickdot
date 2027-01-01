@@ -37,11 +37,33 @@
 
     </androidx.appcompat.widget.Toolbar>
 
+    <dev.octoshrimpy.quik.common.widget.QkTextView
+        android:id="@+id/systemDisabledBanner"
+        style="@style/TextSecondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/square_outline"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp"
+        android:text="@string/notification_prefs_system_disabled"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:textFont="body"
+        app:textSize="secondary"
+        tools:visibility="visible" />
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar">
+        app:layout_constraintTop_toBottomOf="@id/systemDisabledBanner">
 
         <LinearLayout
             android:id="@+id/preferences"
@@ -56,7 +78,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:summary="@string/settings_notifications_o_summary"
-                app:title="@string/settings_notifications_title"
+                app:title="@string/settings_notifications_o_title"
                 tools:visibility="gone" />
 
             <dev.octoshrimpy.quik.common.widget.PreferenceView

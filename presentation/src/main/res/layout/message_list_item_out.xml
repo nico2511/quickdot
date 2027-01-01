@@ -32,8 +32,7 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:contentDescription="@string/compose_message_item">
+            android:layout_height="wrap_content">
 
             <dev.octoshrimpy.quik.common.widget.QkTextView
                 android:id="@+id/timestamp"
@@ -321,7 +320,6 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="12dp"
-                android:contentDescription="@string/compose_message_attachment"
                 style="@style/TextStamp"
                 android:textAllCaps="false"
                 tools:text="Sending..." />
@@ -332,7 +330,7 @@
                 android:layout_height="48dp"
                 android:background="@drawable/square_outline"
                 android:baselineAlignBottom="false"
-                android:contentDescription="@string/compose_message_send_now"
+                android:contentDescription="@string/compose_message_resend_cd"
                 android:foreground="?attr/selectableItemBackground"
                 android:padding="12dp"
                 android:src="@drawable/qd_sync"

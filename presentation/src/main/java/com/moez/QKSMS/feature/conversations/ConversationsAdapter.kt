@@ -22,6 +22,8 @@ import android.content.Context
 import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import io.reactivex.subjects.PublishSubject
+import io.reactivex.subjects.Subject
 import androidx.core.text.buildSpannedString
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
@@ -53,6 +55,11 @@ class ConversationsAdapter @Inject constructor(
             field = value
             notifyDataSetChanged()
         }
+
+    var isArchivedPage: Boolean = false
+
+    val conversationArchiveIntent: Subject<Long> = PublishSubject.create()
+    val conversationToggleReadIntent: Subject<Long> = PublishSubject.create()
 
     init {
         // This is how we access the threadId for the swipe actions
@@ -127,10 +134,46 @@ class ConversationsAdapter @Inject constructor(
             binding.snippet.setTextColor(context.getColorCompat(R.color.conversationSnippet))
         }
 
-        binding.scheduled.isVisible = conversation.id in hasScheduledConversation
+        val hasScheduled = conversation.id in hasScheduledConversation
+        binding.scheduled.isVisible = hasScheduled
 
         binding.pinned.isVisible = conversation.pinned
+        binding.unread.isVisible = conversation.unread
         binding.unread.setTint(colors.accentColor())
+
+        val snippetForA11y = binding.snippet.text
+        val rowDescription = buildString {
+            append(binding.title.text)
+            append(", ")
+            append(snippetForA11y)
+            binding.date.text?.takeIf { it.isNotBlank() }?.let { append(", $it") }
+            if (conversation.unread) {
+                append(", ")
+                append(context.getString(R.string.a11y_conversation_unread))
+            }
+            if (conversation.pinned) {
+                append(", ")
+                append(context.getString(R.string.a11y_conversation_pinned))
+            }
+            if (hasScheduled) {
+                append(", ")
+                append(context.getString(R.string.a11y_conversation_scheduled))
+            }
+        }
+        val archiveLabel = context.getString(
+            if (isArchivedPage) R.string.main_menu_unarchive else R.string.main_menu_archive,
+        )
+        val readLabel = context.getString(
+            if (conversation.unread) R.string.main_menu_read else R.string.main_menu_unread,
+        )
+        bindConversationListAccessibility(
+            row = binding.root,
+            contentDescription = rowDescription,
+            archiveLabel = archiveLabel,
+            readLabel = readLabel,
+            onArchive = { conversationArchiveIntent.onNext(conversation.id) },
+            onToggleRead = { conversationToggleReadIntent.onNext(conversation.id) },
+        )
     }
 
     override fun getItemId(position: Int): Long {

@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <item name="cameraPillOverlay" type="id" />
+    <item name="accessibility_action_archive" type="id" />
+    <item name="accessibility_action_toggle_read" type="id" />
+    <item name="accessibility_hue" type="id" />
+    <item name="accessibility_saturation" type="id" />
+    <item name="accessibility_brightness" type="id" />
 </resources>

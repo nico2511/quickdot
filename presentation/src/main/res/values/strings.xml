@@ -78,7 +78,10 @@
     <string name="menu_mms_part_open">Open externally</string>
 
     <string name="main_drawer_open_cd">Open navigation drawer</string>
-    <string name="main_title_selected">%d selected</string>
+    <plurals name="main_title_selected">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
     <string name="main_menu_clear">Clear</string>
     <string name="main_menu_select_all">Select all</string>
     <string name="main_menu_archive">Archive</string>
@@ -98,7 +101,10 @@
     <string name="main_sender_you">You: %s</string>
     <string name="main_sender_draft">Draft: %s</string>
     <string name="main_message_results_title">Results in messages</string>
-    <string name="main_message_results">%d messages</string>
+    <plurals name="main_message_results">
+        <item quantity="one">%d message</item>
+        <item quantity="other">%d messages</item>
+    </plurals>
     <string name="inbox_empty_text">Your conversations will appear here</string>
     <string name="inbox_search_empty_text">No results</string>
     <string name="archived_empty_text">Your archived conversations will appear here</string>
@@ -121,7 +127,7 @@
     <string name="drawer_section_app">App</string>
     <string name="drawer_inbox">Inbox</string>
     <string name="drawer_archived">Archived</string>
-    <string name="drawer_scheduled">Scheduled</string>
+    <string name="drawer_scheduled">Scheduled messages</string>
     <string name="drawer_blocking">Blocking</string>
     <string name="drawer_more">More</string>
     <string name="message_management_title">Message Management</string>
@@ -130,7 +136,7 @@
     <string name="drawer_invite">Invite friends</string>
 
     <string name="rate_title">Enjoying Quickdot?</string>
-    <string name="rate_summary">Share some love and leave us a Star on GitHub!</string>
+    <string name="rate_summary">Leave a star for Quickdot on GitHub.</string>
     <string name="rate_okay">OKAY!</string>
     <string name="rate_dismiss">DISMISS</string>
 
@@ -165,7 +171,10 @@
     <string name="compose_number_picker_default">%s ∙ Default</string>
     <string name="compose_number_picker_once">Just once</string>
     <string name="compose_number_picker_always">Always</string>
-    <string name="compose_title_selected">%d selected</string>
+    <plurals name="compose_title_selected">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
     <string name="compose_subtitle_results">%1$d of %2$d results</string>
     <string name="compose_send_group_title">Send as group message</string>
     <string name="compose_send_group_summary_on">Recipients and replies will be visible to everyone</string>
@@ -241,6 +250,7 @@
 
     <string name="compose_message_cancel">Cancel</string>
     <string name="compose_message_send_now">Send now</string>
+    <string name="compose_message_resend_cd">Resend message</string>
     <string name="compose_message_sim">SIM number</string>
     <string name="compose_message_item">Message item</string>
     <string name="compose_message_attachment">Attachment</string>
@@ -249,7 +259,7 @@
 
     <string name="message_status_sending">Sending…</string>
     <string name="message_status_delivered">Delivered %s</string>
-    <string name="message_status_failed">Failed. Tap to retry</string>
+    <string name="message_status_failed">Send failed. Tap Resend.</string>
     <string name="message_status_sim">SIM %1$d</string>
     <string name="message_body_too_long_to_display">⚠ Message is long. Copy or Save for the full text</string>
 
@@ -391,6 +401,13 @@
     <string name="theme_accent_locked_cd">Accent colour (Quickdot Pro)</string>
     <string name="theme_section_preview">Preview</string>
     <string name="theme_section_accent">Accent</string>
+    <string name="theme_swatch_selected_state">Selected</string>
+    <string name="theme_a11y_hue">Hue</string>
+    <string name="theme_a11y_saturation">Saturation</string>
+    <string name="theme_a11y_brightness">Brightness</string>
+    <string name="a11y_conversation_unread">Unread</string>
+    <string name="a11y_conversation_pinned">Pinned</string>
+    <string name="a11y_conversation_scheduled">Scheduled message</string>
     <string name="theme_section_custom_color">Custom color</string>
     <string name="theme_preview_initials">AL</string>
     <string name="theme_preview_in">On the way</string>

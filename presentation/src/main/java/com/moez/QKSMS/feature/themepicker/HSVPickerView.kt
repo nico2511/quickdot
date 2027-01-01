@@ -6,8 +6,14 @@ import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.MotionEvent
+import android.view.View
+import android.widget.SeekBar
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.view.AccessibilityDelegateCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.doOnLayout
+import dev.octoshrimpy.quik.R
 import dev.octoshrimpy.quik.common.util.extensions.setTint
 import dev.octoshrimpy.quik.common.util.extensions.within
 import dev.octoshrimpy.quik.databinding.HsvPickerViewBinding
@@ -80,6 +86,98 @@ class HSVPickerView @JvmOverloads constructor(
                 cornerRadius = 6f * resources.displayMetrics.density
             },
         )
+
+        bindSliderAccessibility(
+            host = binding.hueGroup,
+            labelRes = R.string.theme_a11y_hue,
+            current = { hue },
+            range = 0f to 360f,
+            step = 6f,
+            onChange = { next ->
+                hue = next
+                val track = binding.hueTrack
+                if (track.width > 0) {
+                    val thumbX = next / 360f * track.width
+                    binding.hueThumb.x = track.x + thumbX - binding.hueThumb.width / 2f
+                }
+                updateSelectedColorFromSwatch()
+            },
+        )
+
+        bindSliderAccessibility(
+            host = binding.saturation,
+            labelRes = R.string.theme_a11y_saturation,
+            current = { panelFractionsFromSwatch()[0] * 100f },
+            range = 0f to 100f,
+            step = 5f,
+            onChange = { next ->
+                val (_, value) = panelFractionsFromSwatch()
+                val panel = binding.saturation
+                val px = (next / 100f) * panel.width
+                val py = (1f - value) * panel.height
+                placeSwatchOnPanel(px, py)
+                updateSelectedColor(hue, next / 100f, value)
+            },
+        )
+
+        bindSliderAccessibility(
+            host = binding.swatch,
+            labelRes = R.string.theme_a11y_brightness,
+            current = { panelFractionsFromSwatch()[1] * 100f },
+            range = 0f to 100f,
+            step = 5f,
+            onChange = { next ->
+                val (sat, _) = panelFractionsFromSwatch()
+                val panel = binding.saturation
+                val px = sat * panel.width
+                val py = (1f - next / 100f) * panel.height
+                placeSwatchOnPanel(px, py)
+                updateSelectedColor(hue, sat, next / 100f)
+            },
+        )
+        binding.swatch.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
+    }
+
+    private fun bindSliderAccessibility(
+        host: View,
+        labelRes: Int,
+        current: () -> Float,
+        range: Pair<Float, Float>,
+        step: Float,
+        onChange: (Float) -> Unit,
+    ) {
+        host.isFocusable = true
+        ViewCompat.setAccessibilityDelegate(host, object : AccessibilityDelegateCompat() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = SeekBar::class.java.name
+                info.contentDescription = host.context.getString(labelRes)
+                info.rangeInfo = AccessibilityNodeInfoCompat.RangeInfoCompat(
+                    AccessibilityNodeInfoCompat.RangeInfoCompat.RANGE_TYPE_FLOAT,
+                    range.first,
+                    range.second,
+                    current(),
+                )
+                info.addAction(AccessibilityNodeInfoCompat.ACTION_SCROLL_FORWARD)
+                info.addAction(AccessibilityNodeInfoCompat.ACTION_SCROLL_BACKWARD)
+            }
+
+            override fun performAccessibilityAction(host: View, action: Int, args: android.os.Bundle?): Boolean {
+                return when (action) {
+                    AccessibilityNodeInfoCompat.ACTION_SCROLL_FORWARD -> {
+                        onChange((current() + step).coerceAtMost(range.second))
+                        host.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_SELECTED)
+                        true
+                    }
+                    AccessibilityNodeInfoCompat.ACTION_SCROLL_BACKWARD -> {
+                        onChange((current() - step).coerceAtLeast(range.first))
+                        host.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_SELECTED)
+                        true
+                    }
+                    else -> super.performAccessibilityAction(host, action, args)
+                }
+            }
+        })
     }
 
     private fun disallowParentIntercept(disallow: Boolean) {

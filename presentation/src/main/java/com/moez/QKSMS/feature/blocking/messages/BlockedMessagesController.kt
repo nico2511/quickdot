@@ -100,7 +100,11 @@ class BlockedMessagesController : QkController<BlockedMessagesControllerBinding,
 
         setTitle(when (state.selected) {
             0 -> context.getString(R.string.blocked_messages_title)
-            else -> context.getString(R.string.main_title_selected, state.selected)
+            else -> context.resources.getQuantityString(
+                R.plurals.main_title_selected,
+                state.selected,
+                state.selected,
+            )
         })
     }
 

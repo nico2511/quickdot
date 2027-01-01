@@ -548,7 +548,11 @@ class ComposeActivity : QkThemedActivity(), ComposeView {
         threadId.onNext(state.threadId)
 
         title = when {
-            state.selectedMessages > 0 -> getString(R.string.compose_title_selected, state.selectedMessages)
+            state.selectedMessages > 0 -> resources.getQuantityString(
+                R.plurals.compose_title_selected,
+                state.selectedMessages,
+                state.selectedMessages,
+            )
             state.query.isNotEmpty() -> state.query
             else -> state.conversationtitle
         }

@@ -16,7 +16,6 @@ import dev.octoshrimpy.quik.databinding.MainPermissionHintBinding
 import dev.octoshrimpy.quik.databinding.MainPermissionIntroBinding
 import dev.octoshrimpy.quik.util.AccentPresets
 import dev.octoshrimpy.quik.util.ProBillingHook
-import dev.octoshrimpy.quik.util.textColorOnAccent
 import dev.octoshrimpy.quik.common.util.extensions.setBackgroundTint
 
 object UxLot4ScreenshotScenes {
@@ -52,8 +51,8 @@ object UxLot4ScreenshotScenes {
         prefs.theme().set(AccentPresets.COBALT)
         val accent = Colors(activity, prefs, ProBillingHook(prefs, PlayStyleEnforcement())).accentColor()
         binding.introContinue.setBackgroundTint(accent)
-        binding.introContinue.setTextColor(textColorOnAccent(accent))
-        binding.introTitle.setTextColor(activity.resolveThemeColor(android.R.attr.textColorPrimary))
+        val primary = activity.resolveThemeColor(android.R.attr.textColorPrimary)
+        binding.introTitle.post { binding.introTitle.setTextColor(primary) }
     }
 
     fun buildPermissionOpenSettings(activity: AppCompatActivity): View {

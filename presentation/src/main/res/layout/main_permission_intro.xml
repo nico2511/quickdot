@@ -36,11 +36,12 @@
 
             <dev.octoshrimpy.quik.common.widget.QkTextView
                 android:id="@+id/introTitle"
-                style="@style/IntroPermissionTitle"
+                style="@style/TextSection"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="@string/main_permission_intro_title" />
+                android:text="@string/main_permission_intro_title"
+                android:textColor="?android:attr/textColorPrimary" />
 
             <dev.octoshrimpy.quik.common.widget.QkTextView
                 android:id="@+id/introBody"
@@ -58,17 +59,18 @@
 
     <dev.octoshrimpy.quik.common.widget.QkTextView
         android:id="@+id/introContinue"
-        style="@style/IntroPermissionContinue"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="48dp"
         android:layout_marginTop="12dp"
         android:background="@drawable/square_key"
         android:backgroundTint="@color/accent"
-        android:paddingTop="14dp"
-        android:paddingBottom="14dp"
+        android:gravity="center"
         android:text="@string/main_permission_intro_continue"
+        android:textColor="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:textFont="body"
+        app:textSize="secondary" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

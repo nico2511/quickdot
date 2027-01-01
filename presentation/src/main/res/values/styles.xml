@@ -48,27 +48,6 @@
         <item name="android:letterSpacing">0.14</item>
     </style>
 
-    <!-- Permission intro: Doto section title on the page background, not accent ink -->
-    <style name="IntroPermissionTitle">
-        <item name="android:fontFamily">@font/doto_bold</item>
-        <item name="android:letterSpacing">0.14</item>
-        <item name="android:textAllCaps">true</item>
-        <item name="android:textColor">?android:attr/textColorPrimary</item>
-        <item name="fontFamily">@font/doto_bold</item>
-        <item name="textFont">display</item>
-        <item name="textSize">secondary</item>
-    </style>
-
-    <!-- Filled accent button: label colour is set at runtime via textColorOnAccent -->
-    <style name="IntroPermissionContinue">
-        <item name="android:fontFamily">@font/doto_bold</item>
-        <item name="android:gravity">center</item>
-        <item name="android:textAllCaps">true</item>
-        <item name="fontFamily">@font/doto_bold</item>
-        <item name="textFont">display</item>
-        <item name="textSize">secondary</item>
-    </style>
-
     <!-- Screen titles. fontFamily is the same pin as the thread title: Android 14
          otherwise resolves this bold display face back to the system sans. -->
     <style name="TextDisplay">

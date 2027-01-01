@@ -11,6 +11,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -87,6 +88,7 @@ class UxLot4ScreenshotsTest {
         if (view.measuredWidth != UiScreenshotHarness.SCREEN_WIDTH_PX || view.measuredHeight <= 1) {
             UiScreenshotHarness.measureExactWidth(view, UiScreenshotHarness.SCREEN_WIDTH_PX)
         }
+        ShadowLooper.idleMainLooper()
         return UiScreenshotHarness.renderToBitmap(view)
     }
 }

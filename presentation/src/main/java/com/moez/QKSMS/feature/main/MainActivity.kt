@@ -48,7 +48,6 @@ import dev.octoshrimpy.quik.R
 import android.content.res.Configuration
 import dev.octoshrimpy.quik.common.util.AccentPaint
 import dev.octoshrimpy.quik.util.accentTextOnSurface
-import dev.octoshrimpy.quik.util.textColorOnAccent
 import dev.octoshrimpy.quik.common.ExternalNavigator
 import dev.octoshrimpy.quik.common.androidxcompat.drawerOpen
 import dev.octoshrimpy.quik.common.base.QkThemedActivity
@@ -616,8 +615,8 @@ class MainActivity : QkThemedActivity(), MainView {
     private fun paintPermissionIntroChrome(accent: Int) {
         val intro = permissionIntroBinding ?: return
         intro.introContinue.setBackgroundTint(accent)
-        intro.introContinue.setTextColor(textColorOnAccent(accent))
-        intro.introTitle.setTextColor(resolveThemeColor(android.R.attr.textColorPrimary))
+        val primary = resolveThemeColor(android.R.attr.textColorPrimary)
+        intro.introTitle.post { intro.introTitle.setTextColor(primary) }
     }
 
     private fun tintAccentMarks(root: View, color: Int) {
